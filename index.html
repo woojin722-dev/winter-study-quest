@@ -1056,6 +1056,7 @@ body.in-quiz .players, body.in-quiz .tabs { display: none; }
       </div>
     </div>
     <div class="top-right">
+      <div class="coin-chip" id="who-chip" aria-label="공부 중인 학생" style="display:none;background:#FFF3D6;"></div>
       <div class="coin-chip" aria-label="내 코인"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ctext%20x%3D%2232%22%20y%3D%2250%22%20font-size%3D%2248%22%20text-anchor%3D%22middle%22%3E%F0%9F%AA%99%3C/text%3E%3C/svg%3E" alt=""><span id="coin-count">0</span></div>
       <button class="icon-btn" id="mute-btn" data-action="toggle-mute" aria-label="소리 끄기" aria-pressed="false"></button>
     </div>
@@ -1924,6 +1925,16 @@ function answerLabel(q) {
 function renderChrome() {
   var d = loadProfile(app.profile);
   $('coin-count').textContent = d.stats.coins;
+  var wc = $('who-chip');
+  if (wc) {
+    if (app.needsProfilePick) {
+      wc.style.display = 'none';
+    } else {
+      var profNow = PROFILES[app.profile] || PROFILES.dowoon;
+      wc.style.display = 'inline-flex';
+      wc.innerHTML = '<img src="' + picSrc(profNow.token) + '" alt=""><span>' + profNow.name + '</span>';
+    }
+  }
   var mb = $('mute-btn');
   mb.setAttribute('aria-pressed', app.muted ? 'true' : 'false');
   mb.setAttribute('aria-label', app.muted ? '소리 켜기' : '소리 끄기');
