@@ -1853,6 +1853,7 @@ function startRetryWait() {
 var app = {
   tab: 'home',
   profile: 'dowoon',
+  needsProfilePick: false,
   muted: false,
   quiz: null,
   modal: null,
@@ -2464,9 +2465,41 @@ function renderDad() {
 /* ============================================================
    메인 렌더
    ============================================================ */
+function renderProfileGate() {
+  var cards = ['dowoon', 'seungwoon'].map(function (id) {
+    var prof = PROFILES[id];
+    var d = loadProfile(id);
+    return '<button data-action="pick-profile" data-profile="' + id + '" style="width:100%;display:flex;align-items:center;gap:16px;padding:20px 22px;border-radius:20px;border:2px solid #F3E5CE;background:#FFFFFF;box-shadow:0 6px 18px rgba(120,85,40,.08);cursor:pointer;text-align:left;">' +
+      '<img src="' + picSrc(prof.token) + '" alt="" style="width:58px;height:58px;flex-shrink:0;">' +
+      '<div style="flex:1;min-width:0;">' +
+        '<div style="font-size:22px;font-weight:800;color:#2D2318;">' + prof.name + '</div>' +
+        '<div style="font-size:14px;color:#7A6A58;margin-top:2px;">' + prof.grade + ' · Lv. ' + d.stats.level + ' · 코인 ' + d.stats.coins + '개</div>' +
+      '</div>' +
+      '<span style="font-size:15px;font-weight:700;color:#D97706;background:#FEF3C7;padding:8px 14px;border-radius:999px;">시작</span>' +
+    '</button>';
+  }).join('');
+
+  return '<section class="board" style="max-width:460px;margin:28px auto 0;text-align:center;">' +
+    '<div style="margin-bottom:20px;">' +
+      '<img src="' + picSrc('game-controller.png') + '" alt="" style="width:64px;height:64px;">' +
+      '<h2 style="font-size:24px;font-weight:800;margin:10px 0 6px;color:#2D2318;">누가 공부할까요?</h2>' +
+      '<p style="font-size:14px;color:#7A6A58;margin:0;">내 이름을 고르고 오늘의 퀘스트를 시작해요!</p>' +
+    '</div>' +
+    '<div style="display:flex;flex-direction:column;gap:14px;">' + cards + '</div>' +
+    '<div style="margin-top:22px;">' +
+      '<button data-action="pick-dad" style="background:none;border:none;color:#8C7B68;font-size:13px;font-weight:600;cursor:pointer;padding:8px 14px;text-decoration:underline;">아빠 확인 바로가기</button>' +
+    '</div>' +
+  '</section>';
+}
+
 function render() {
   renderChrome();
   var main = $('main');
+  if (app.needsProfilePick) {
+    document.body.classList.toggle('in-quiz', true);
+    main.innerHTML = renderProfileGate();
+    return;
+  }
   var inQuiz = !!(app.quiz && app.tab === 'quiz');
   document.body.classList.toggle('in-quiz', inQuiz);
   if (inQuiz) {
@@ -3100,6 +3133,19 @@ function handleAction(action, el) {
     SFX.click();
     render();
     try { window.scrollTo(0, 0); } catch (e) {}
+  } else if (action === 'pick-profile') {
+    app.profile = el.getAttribute('data-profile');
+    app.needsProfilePick = false;
+    app.openWrong = {};
+    app.tab = 'home';
+    try { sessionStorage.setItem(K.active, app.profile); } catch (e) {}
+    SFX.click();
+    render();
+  } else if (action === 'pick-dad') {
+    app.needsProfilePick = false;
+    app.tab = 'dad';
+    SFX.click();
+    render();
   } else if (action === 'set-profile') {
     app.profile = el.getAttribute('data-profile');
     app.openWrong = {};
@@ -3195,12 +3241,18 @@ document.addEventListener('keydown', function (e) {
    시작
    ============================================================ */
 function init() {
-  var savedProfile = 'dowoon';
+  var savedProfile = null;
   try {
     var v = sessionStorage.getItem(K.active);
     if (v && PROFILES[v]) savedProfile = v;
   } catch (e) {}
-  app.profile = savedProfile;
+  if (savedProfile) {
+    app.profile = savedProfile;
+    app.needsProfilePick = false;
+  } else {
+    app.profile = 'dowoon';
+    app.needsProfilePick = true;
+  }
   var settings = readJSON(K.settings, {});
   app.muted = !!(settings && settings.muted);
   app.tab = 'home';
