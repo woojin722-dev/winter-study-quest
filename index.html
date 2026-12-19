@@ -2861,7 +2861,7 @@ function recordAnswer(ok) {
     db.correct += 1;
     if (qz.mode === 'retry') {
       expGain = 8;
-      coinGain = 3;
+      coinGain = 1;
       wrong = wrong.filter(function (w) { return w.qid !== q.id; });
       qz.resolved += 1;
       stats.retrySolvedTotal = (stats.retrySolvedTotal || 0) + 1;
