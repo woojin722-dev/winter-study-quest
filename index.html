@@ -1764,7 +1764,28 @@ function speakEn(text) {
     window.speechSynthesis.speak(u);
   } catch (e) {}
 }
-function speakKo(text) {
+function makeRetryHint(q) {
+  if (!q) return '문제를 천천히 다시 읽고 핵심 단서를 찾아보세요.';
+  if (q.hint) return q.hint;
+  var ex = String(q.ex || '').trim();
+  if (!ex) return '문제를 천천히 다시 읽고 핵심 단서를 찾아보세요.';
+  var ansText = '';
+  if (q.type === 'mc' && Array.isArray(q.opts) && typeof q.a === 'number' && q.opts[q.a] !== undefined) {
+    ansText = String(q.opts[q.a]).trim();
+  }
+  var h = ex;
+  if (ansText && ansText.length >= 1) {
+    var escaped = ansText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    h = h.replace(new RegExp(escaped, 'gi'), '○○');
+  }
+  if (q.type === 'ox') {
+    h = h.replace(/정답은\s*[OXox][^.]*\.?/g, '').replace(/틀린\s*말|맞는\s*말/g, '문장 내용');
+  }
+  h = h.replace(/=\s*[^.\s]+/g, '= ○○');
+  return h + ' (힌트를 보고 직접 정답을 골라 보세요!)';
+}
+
+function speakKo(text, onDone) {
   if (!CAN_SPEAK || !text) return;
   try {
     window.speechSynthesis.cancel();
@@ -1772,6 +1793,14 @@ function speakKo(text) {
     u.lang = 'ko-KR';
     u.rate = 0.95;
     u.pitch = 1.02;
+    if (onDone) {
+      var doneCalled = false;
+      u.onend = function () {
+        if (doneCalled) return;
+        doneCalled = true;
+        onDone();
+      };
+    }
     if (window.speechSynthesis.getVoices) {
       var voices = window.speechSynthesis.getVoices() || [];
       for (var i = 0; i < voices.length; i++) {
@@ -1796,7 +1825,14 @@ function startRetryWait() {
   qz.retryLockUntil = Date.now() + 30000;
   var curQ = qz.questions[qz.idx];
   if (curQ && CAN_SPEAK && !app.muted) {
-    speakKo('문제. ' + curQ.q + '. 설명. ' + (curQ.ex || ''));
+    var hintTxt = makeRetryHint(curQ);
+    speakKo('문제. ' + curQ.q + '. 푸는 방법 힌트. ' + hintTxt, function () {
+      if (!app.quiz || app.quiz.mode !== 'retry' || app.quiz.picked !== null) return;
+      app.quiz.retryLockUntil = 0;
+      clearRetryTimer();
+      SFX.click();
+      render();
+    });
   }
   retryTimerId = setInterval(function () {
     if (!app.quiz || app.quiz.mode !== 'retry' || app.quiz.picked !== null || app.tab !== 'quiz') {
@@ -2071,16 +2107,17 @@ function renderQuiz() {
 
   var retryGuide = '';
   if (qz.mode === 'retry' && !answered) {
-    var koSay = '문제. ' + q.q + '. 설명. ' + (q.ex || '');
+    var hintStr = makeRetryHint(q);
+    var koSay = '문제. ' + q.q + '. 푸는 방법 힌트. ' + hintStr;
     if (retryLocked) {
       retryGuide = '<div class="feedback" style="background:#FFF7E6;border:1.5px solid #F6C36B;margin-bottom:12px;">' +
-        '<div class="fb-head"><span class="fb-verdict" style="color:#B45309;">⏳ 설명 먼저 보고 생각하기 (' + retryLeft + '초)</span></div>' +
-        '<p class="fb-ex" style="margin-top:6px;"><b>해설</b>' + esc(q.ex || '') + '</p>' +
-        (CAN_SPEAK ? '<div style="margin-top:8px;"><button class="speak-btn" data-action="speak-ko" data-say="' + esc(koSay) + '">' + speakerSvg(true) + '문제·해설 듣기</button></div>' : '') +
+        '<div class="fb-head"><span class="fb-verdict" style="color:#B45309;">⏳ 푸는 방법 먼저 보기 (' + retryLeft + '초 · 설명 끝나면 바로 열려요)</span></div>' +
+        '<p class="fb-ex" style="margin-top:6px;"><b>푸는 방법</b>' + esc(hintStr) + '</p>' +
+        (CAN_SPEAK ? '<div style="margin-top:8px;"><button class="speak-btn" data-action="speak-ko" data-say="' + esc(koSay) + '">' + speakerSvg(true) + '문제·힌트 듣기</button></div>' : '') +
         '</div>';
     } else {
       retryGuide = '<div class="feedback good" style="margin-bottom:12px;">' +
-        '<div class="fb-head"><span class="fb-verdict">✅ 30초 학습 완료! 이제 정답을 골라 보세요!</span></div>' +
+        '<div class="fb-head"><span class="fb-verdict">✅ 설명 확인 완료! 이제 정답을 골라 보세요!</span></div>' +
         '</div>';
     }
   }
