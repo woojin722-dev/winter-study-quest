@@ -1542,6 +1542,7 @@ var K = {
   stats: function (p) { return NS + 'p:' + p + ':stats'; },
   subject: function (p, s) { return NS + 'p:' + p + ':subject:' + s; },
   wrong: function (p) { return NS + 'p:' + p + ':wrong'; },
+  wrongLog: function (p) { return NS + 'p:' + p + ':wrongLog'; },
   badges: function (p) { return NS + 'p:' + p + ':badges'; },
   daily: function (p) { return NS + 'p:' + p + ':daily'; },
   prog: function (p, s) { return NS + 'p:' + p + ':prog:' + s; }
@@ -1590,6 +1591,8 @@ function loadProfile(p) {
   SUBJECTS.forEach(function (s) { subjects[s.id] = Object.assign(blankSubject(), readJSON(K.subject(p, s.id), {})); });
   var wrong = readJSON(K.wrong(p), []);
   if (!Array.isArray(wrong)) wrong = [];
+  var wrongLog = readJSON(K.wrongLog(p), []);
+  if (!Array.isArray(wrongLog)) wrongLog = [];
   var badges = readJSON(K.badges(p), {});
   if (!badges || typeof badges !== 'object') badges = {};
   var daily = readJSON(K.daily(p), null);
@@ -2438,6 +2441,49 @@ function renderDad() {
   if (!Array.isArray(all)) all = [];
   var sorted = all.slice().sort(function (a, b) { return (b.boughtAt || '') > (a.boughtAt || '') ? 1 : -1; });
 
+  var wrongLogHtml = ['dowoon', 'seungwoon'].map(function (pid) {
+    var prof = PROFILES[pid];
+    var wl = readJSON(K.wrongLog(pid), []);
+    if (!Array.isArray(wl)) wl = [];
+    var dKid = loadProfile(pid);
+    var weakSubjs = SUBJECTS.map(function (s) {
+      var st = dKid.subjects[s.id];
+      var rate = st.answered ? Math.round((st.correct / st.answered) * 100) : null;
+      return { name: s.name, answered: st.answered, rate: rate };
+    }).filter(function (x) { return x.answered > 0 && x.rate !== null && x.rate < 80; });
+    var weakLine = weakSubjs.length
+      ? '<div style="font-size:12px;color:#B45309;background:#FEF3C7;padding:6px 10px;border-radius:8px;margin-bottom:8px;">집중 보강 필요: ' + weakSubjs.map(function (x) { return x.name + ' (' + x.rate + '%)'; }).join(' · ') + '</div>'
+      : '<div style="font-size:12px;color:#047857;background:#D1FAE5;padding:6px 10px;border-radius:8px;margin-bottom:8px;">전 과목 정답률 80% 이상으로 잘 풀고 있어요!</div>';
+    var sortedWl = wl.slice().sort(function (a, b) {
+      if ((b.count || 1) !== (a.count || 1)) return (b.count || 1) - (a.count || 1);
+      return (b.lastAt || '') > (a.lastAt || '') ? 1 : -1;
+    }).slice(0, 10);
+    var items = sortedWl.length ? sortedWl.map(function (w) {
+      var sObj = SUBJ_MAP[w.subject] || { name: w.subject || '기타', color: '#7A6A58' };
+      var badgeState = w.solved
+        ? '<span style="font-size:11px;font-weight:700;color:#047857;background:#D1FAE5;padding:2px 7px;border-radius:999px;">복습 완료</span>'
+        : '<span style="font-size:11px;font-weight:700;color:#B91C1C;background:#FEE2E2;padding:2px 7px;border-radius:999px;">미해결</span>';
+      return '<div style="padding:10px 12px;border:1px solid #EFE4D2;border-radius:12px;background:#FFFDF9;margin-bottom:8px;">' +
+        '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">' +
+          '<span style="font-size:11px;font-weight:800;color:#fff;background:' + sObj.color + ';padding:2px 7px;border-radius:999px;">' + sObj.name + '</span>' +
+          '<span style="font-size:11px;font-weight:700;color:#7A6A58;">' + (w.count || 1) + '번 틀림</span>' +
+          badgeState +
+        '</div>' +
+        '<div style="font-size:13.5px;font-weight:700;color:#2D2318;line-height:1.45;margin-bottom:5px;">' + esc(w.q || '') + '</div>' +
+        '<div style="font-size:12px;line-height:1.5;color:#5A4B3C;">' +
+          (w.chosen ? '<span style="color:#B91C1C;">고른 답: ' + esc(w.chosen) + '</span> · ' : '') +
+          '<span style="color:#047857;font-weight:700;">정답: ' + esc(w.answer || '') + '</span>' +
+        '</div>' +
+        (w.ex ? '<div style="font-size:12px;color:#6E5F4F;margin-top:4px;background:#F9F3E8;padding:6px 8px;border-radius:8px;line-height:1.45;">해설: ' + esc(w.ex) + '</div>' : '') +
+      '</div>';
+    }).join('') : '<p class="hint" style="margin:6px 0 0;">아직 기록된 오답이 없어요. (새로 틀린 문제부터 여기에 쌓여요!)</p>';
+
+    return '<div style="margin-top:12px;padding-top:12px;border-top:1px dashed #EADCC5;">' +
+      '<div style="font-size:15px;font-weight:800;color:#2D2318;margin-bottom:6px;">' + prof.name + ' (' + prof.grade + ')</div>' +
+      weakLine + items +
+    '</div>';
+  }).join('');
+
   var couponRows = '';
   if (!sorted.length) {
     couponRows = '<p class="hint" style="margin-top:8px">아직 발급된 쿠폰이 없어요.</p>';
@@ -2456,6 +2502,11 @@ function renderDad() {
   return '<section class="board">' +
     '<div class="sec-head"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ctext%20x%3D%2232%22%20y%3D%2250%22%20font-size%3D%2248%22%20text-anchor%3D%22middle%22%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E" alt=""><div><h2>아빠 확인</h2><div class="sec-sub">두 아이의 학습 현황과 보상 쿠폰을 한눈에 볼 수 있어요.</div></div><span class="dad-date">오늘 ' + fmtDate(new Date().toISOString()) + '</span></div>' +
     '<div class="kid-grid">' + kidPanel('dowoon') + kidPanel('seungwoon') + '</div>' +
+    '<div class="dad-sec">' +
+      '<h2>자주 틀리는 문제 · 약점 리포트</h2>' +
+      '<p class="hint">오답 도감에서 해결해도 기록이 남아서, 아빠가 어떤 개념을 헷갈려 하는지 보고 직접 설명해 줄 수 있어요.</p>' +
+      wrongLogHtml +
+    '</div>' +
     '<div class="dad-sec">' +
       '<h2>발급된 보상 쿠폰</h2>' +
       couponRows +
@@ -2814,6 +2865,9 @@ function recordAnswer(ok) {
       wrong = wrong.filter(function (w) { return w.qid !== q.id; });
       qz.resolved += 1;
       stats.retrySolvedTotal = (stats.retrySolvedTotal || 0) + 1;
+      for (var wl = 0; wl < wrongLog.length; wl++) {
+        if (wrongLog[wl].qid === q.id) { wrongLog[wl].solved = true; }
+      }
     } else {
       expGain = 10;
       coinGain = 2;
@@ -2839,6 +2893,26 @@ function recordAnswer(ok) {
       found.tries = (found.tries || 1) + 1;
       found.qdata = snap;
     }
+    var chosenText = (q.opts && q.opts[idx] !== undefined) ? String(q.opts[idx]) : '';
+    var answerText = (q.opts && q.opts[q.a] !== undefined) ? String(q.opts[q.a]) : '';
+    var wlFound = null;
+    for (var wli = 0; wli < wrongLog.length; wli++) {
+      if (wrongLog[wli].qid === q.id) { wlFound = wrongLog[wli]; break; }
+    }
+    if (!wlFound) {
+      wrongLog.unshift({
+        qid: q.id, subject: s, q: q.q, chosen: chosenText, answer: answerText,
+        ex: q.ex || '', count: 1, lastAt: new Date().toISOString(), solved: false
+      });
+    } else {
+      wlFound.count = (wlFound.count || 1) + 1;
+      wlFound.chosen = chosenText;
+      wlFound.answer = answerText;
+      wlFound.ex = q.ex || wlFound.ex || '';
+      wlFound.lastAt = new Date().toISOString();
+      wlFound.solved = false;
+    }
+    if (wrongLog.length > 60) wrongLog = wrongLog.slice(0, 60);
   }
 
   var oldLv1 = stats.level;
@@ -2863,6 +2937,7 @@ function recordAnswer(ok) {
   writeJSON(K.subject(p, s), subj);
   writeJSON(K.daily(p), daily);
   writeJSON(K.wrong(p), wrong);
+  writeJSON(K.wrongLog(p), wrongLog);
 
   qz.expGain += expGain + (dailyBonusHit ? dailyBonusHit.exp : 0);
   qz.coinGain += coinGain + (dailyBonusHit ? dailyBonusHit.coin : 0);
@@ -3118,6 +3193,7 @@ function resetScope(scope) {
         removeKey(K.prog(p, s.id));
       });
       removeKey(K.wrong(p));
+      removeKey(K.wrongLog(p));
       removeKey(K.badges(p));
       removeKey(K.daily(p));
     });
