@@ -2875,6 +2875,8 @@ function recordAnswer(ok) {
       if (qz.combo >= 5) { coinGain += 2; expGain += 6; }
       if (db.answered > 15) {
         coinGain = Math.max(1, Math.floor(coinGain / 3));
+      } else if (db.answered > 5) {
+        coinGain = Math.max(1, Math.floor(coinGain / 2));
       }
     }
   } else {
@@ -3036,6 +3038,8 @@ function finalizeRound() {
     var dbCheck = (dCheck.bySubject && dCheck.bySubject[s]) || {};
     if ((dbCheck.answered || 0) > 15 && coinBonus > 0) {
       coinBonus = Math.floor(coinBonus / 3);
+    } else if ((dbCheck.answered || 0) > 5 && coinBonus > 0) {
+      coinBonus = Math.max(1, Math.floor(coinBonus / 2));
     }
     subj.rounds = (subj.rounds || 0) + 1;
     if (score > (subj.bestScore || 0)) subj.bestScore = score;
