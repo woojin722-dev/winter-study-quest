@@ -1929,14 +1929,8 @@ function renderChrome() {
   mb.setAttribute('aria-label', app.muted ? '소리 켜기' : '소리 끄기');
   mb.innerHTML = speakerSvg(!app.muted);
 
-  $('players').innerHTML = PROFILE_IDS.map(function (id) {
-    var prof = PROFILES[id];
-    var active = app.profile === id;
-    return '<button class="player-btn' + (active ? ' active' : '') + '" data-action="set-profile" data-profile="' + id + '" aria-pressed="' + active + '">' +
-      '<img src="' + picSrc(prof.token) + '" alt="">' +
-      '<span class="player-info"><b>' + prof.name + '</b><small>' + prof.grade + '</small></span>' +
-      '</button>';
-  }).join('');
+  $('players').innerHTML = '';
+  $('players').style.display = 'none';
 
   var wrongCount = d.wrong.length;
   $('tabs').innerHTML = TABS.map(function (t) {
