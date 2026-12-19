@@ -1855,6 +1855,7 @@ var app = {
   tab: 'home',
   profile: 'dowoon',
   needsProfilePick: false,
+  dadMode: false,
   muted: false,
   quiz: null,
   modal: null,
@@ -1929,6 +1930,9 @@ function renderChrome() {
   if (wc) {
     if (app.needsProfilePick) {
       wc.style.display = 'none';
+    } else if (app.dadMode) {
+      wc.style.display = 'inline-flex';
+      wc.innerHTML = '<img src="' + picSrc('chart-clipboard.png') + '" alt=""><span>아빠 ▾</span>';
     } else {
       var profNow = PROFILES[app.profile] || PROFILES.dowoon;
       wc.style.display = 'inline-flex';
@@ -1944,7 +1948,9 @@ function renderChrome() {
   $('players').style.display = 'none';
 
   var wrongCount = d.wrong.length;
-  $('tabs').innerHTML = TABS.map(function (t) {
+  var visTabs = app.dadMode ? TABS : TABS.filter(function (t) { return t.id !== 'dad'; });
+  $('tabs').style.gridTemplateColumns = 'repeat(' + visTabs.length + ', minmax(0, 1fr))';
+  $('tabs').innerHTML = visTabs.map(function (t) {
     var active = app.tab === t.id;
     var count = (t.id === 'wrong' && wrongCount > 0) ? '<span class="tab-count">' + wrongCount + '</span>' : '';
     return '<button class="tab' + (active ? ' active' : '') + '" role="tab" aria-selected="' + active + '" data-action="set-tab" data-tab="' + t.id + '" title="' + t.full + '" aria-label="' + t.full + '">' +
@@ -3133,14 +3139,17 @@ function resetScope(scope) {
    ============================================================ */
 function handleAction(action, el) {
   if (action === 'set-tab') {
+    var nextTab = el.getAttribute('data-tab');
+    if (nextTab === 'dad' && !app.dadMode) return;
     if (app.quiz) app.quiz = null;
-    app.tab = el.getAttribute('data-tab');
+    app.tab = nextTab;
     SFX.click();
     render();
     try { window.scrollTo(0, 0); } catch (e) {}
   } else if (action === 'pick-profile') {
     app.profile = el.getAttribute('data-profile');
     app.needsProfilePick = false;
+    app.dadMode = false;
     app.openWrong = {};
     app.tab = 'home';
     try { sessionStorage.setItem(K.active, app.profile); } catch (e) {}
@@ -3149,11 +3158,13 @@ function handleAction(action, el) {
   } else if (action === 'reopen-picker') {
     if (app.quiz && app.tab === 'quiz') return;
     app.needsProfilePick = true;
+    app.dadMode = false;
     try { sessionStorage.removeItem(K.active); } catch (e) {}
     SFX.click();
     render();
   } else if (action === 'pick-dad') {
     app.needsProfilePick = false;
+    app.dadMode = true;
     app.tab = 'dad';
     SFX.click();
     render();
