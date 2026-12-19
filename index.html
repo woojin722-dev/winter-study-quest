@@ -1764,6 +1764,52 @@ function speakEn(text) {
     window.speechSynthesis.speak(u);
   } catch (e) {}
 }
+function speakKo(text) {
+  if (!CAN_SPEAK || !text) return;
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR';
+    u.rate = 0.95;
+    u.pitch = 1.02;
+    if (window.speechSynthesis.getVoices) {
+      var voices = window.speechSynthesis.getVoices() || [];
+      for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('ko') === 0) { u.voice = voices[i]; break; }
+      }
+    }
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+var retryTimerId = null;
+function clearRetryTimer() {
+  if (retryTimerId) {
+    clearInterval(retryTimerId);
+    retryTimerId = null;
+  }
+}
+function startRetryWait() {
+  clearRetryTimer();
+  var qz = app.quiz;
+  if (!qz || qz.mode !== 'retry') return;
+  qz.retryLockUntil = Date.now() + 30000;
+  var curQ = qz.questions[qz.idx];
+  if (curQ && CAN_SPEAK && !app.muted) {
+    speakKo('문제. ' + curQ.q + '. 설명. ' + (curQ.ex || ''));
+  }
+  retryTimerId = setInterval(function () {
+    if (!app.quiz || app.quiz.mode !== 'retry' || app.quiz.picked !== null || app.tab !== 'quiz') {
+      clearRetryTimer();
+      return;
+    }
+    if (Date.now() >= app.quiz.retryLockUntil) {
+      clearRetryTimer();
+      SFX.click();
+    }
+    render();
+  }, 1000);
+}
 
 /* ============================================================
    앱 상태
@@ -1977,6 +2023,10 @@ function renderQuiz() {
   var correctIdx = answerIndexOf(q);
   var answered = qz.picked !== null;
   var ok = answered && qz.picked === correctIdx;
+  var retryLeft = (qz.mode === 'retry' && !answered && qz.retryLockUntil)
+    ? Math.max(0, Math.ceil((qz.retryLockUntil - Date.now()) / 1000))
+    : 0;
+  var retryLocked = retryLeft > 0;
 
   var dots = '';
   for (var i = 0; i < total; i++) {
@@ -2004,7 +2054,7 @@ function renderQuiz() {
     var mark = '';
     if (answered && idx === correctIdx) mark = '<span class="opt-mark">✓</span>';
     else if (answered && idx === qz.picked) mark = '<span class="opt-mark">✗</span>';
-    optsHtml += '<button class="' + c + '" data-action="answer" data-choice="' + idx + '"' + (answered ? ' disabled' : '') + '>' +
+    optsHtml += '<button class="' + c + '" data-action="answer" data-choice="' + idx + '"' + ((answered || retryLocked) ? ' disabled' : '') + '>' +
       (q.type === 'ox'
         ? '<span class="ox-letter">' + text + '</span>'
         : '<span class="opt-num">' + (idx + 1) + '</span><span class="opt-text">' + esc(text) + '</span>') +
@@ -2017,6 +2067,22 @@ function renderQuiz() {
   if (speakText && CAN_SPEAK) {
     speakRow = '<div class="speak-row"><button class="speak-btn" data-action="speak" data-say="' + esc(speakText) + '" aria-label="' + speakLabel + '">' +
       speakerSvg(true) + speakLabel + '</button></div>';
+  }
+
+  var retryGuide = '';
+  if (qz.mode === 'retry' && !answered) {
+    var koSay = '문제. ' + q.q + '. 설명. ' + (q.ex || '');
+    if (retryLocked) {
+      retryGuide = '<div class="feedback" style="background:#FFF7E6;border:1.5px solid #F6C36B;margin-bottom:12px;">' +
+        '<div class="fb-head"><span class="fb-verdict" style="color:#B45309;">⏳ 설명 먼저 보고 생각하기 (' + retryLeft + '초)</span></div>' +
+        '<p class="fb-ex" style="margin-top:6px;"><b>해설</b>' + esc(q.ex || '') + '</p>' +
+        (CAN_SPEAK ? '<div style="margin-top:8px;"><button class="speak-btn" data-action="speak-ko" data-say="' + esc(koSay) + '">' + speakerSvg(true) + '문제·해설 듣기</button></div>' : '') +
+        '</div>';
+    } else {
+      retryGuide = '<div class="feedback good" style="margin-bottom:12px;">' +
+        '<div class="fb-head"><span class="fb-verdict">✅ 30초 학습 완료! 이제 정답을 골라 보세요!</span></div>' +
+        '</div>';
+    }
   }
 
   var feedback = '';
@@ -2048,6 +2114,7 @@ function renderQuiz() {
     '<div class="q-card">' +
       '<h2 class="q-text">' + esc(q.q) + '</h2>' +
       speakRow +
+      retryGuide +
       '<div class="opts' + (q.type === 'ox' ? ' ox' : '') + '">' + optsHtml + '</div>' +
     '</div>' +
     feedback +
@@ -2605,6 +2672,7 @@ function startRound(profile, subjectId, mode) {
     lastGain: null
   };
   saveProgress();
+  if (mode === 'retry') startRetryWait();
   app.tab = 'quiz';
   closeModal();
   render();
@@ -2746,6 +2814,8 @@ function recordAnswer(ok) {
 function answerCurrent(choice) {
   var qz = app.quiz;
   if (!qz || qz.phase !== 'question' || qz.picked !== null) return;
+  if (qz.mode === 'retry' && qz.retryLockUntil && Date.now() < qz.retryLockUntil) return;
+  clearRetryTimer();
   var q = qz.questions[qz.idx];
   var correctIdx = answerIndexOf(q);
   var ok = choice === correctIdx;
@@ -2776,10 +2846,12 @@ function quizNext() {
   if (qz.idx < qz.questions.length - 1) {
     qz.idx += 1;
     qz.picked = null;
+    if (qz.mode === 'retry') startRetryWait();
     saveProgress();
     render();
     try { window.scrollTo(0, 0); } catch (e) {}
   } else {
+    clearRetryTimer();
     finalizeRound();
     render();
     try { window.scrollTo(0, 0); } catch (e) {}
@@ -3011,6 +3083,8 @@ function handleAction(action, el) {
   } else if (action === 'next') {
     quizNext();
   } else if (action === 'quit-quiz') {
+    clearRetryTimer();
+    try { if (CAN_SPEAK) window.speechSynthesis.cancel(); } catch (e) {}
     SFX.click();
     if (app.quiz && app.quiz.mode === 'normal') {
       saveProgress();
@@ -3064,6 +3138,8 @@ function handleAction(action, el) {
     if (fn) fn();
   } else if (action === 'speak') {
     speakEn(el.getAttribute('data-say'));
+  } else if (action === 'speak-ko') {
+    speakKo(el.getAttribute('data-say'));
   }
 }
 
