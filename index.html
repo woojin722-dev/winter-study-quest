@@ -1762,12 +1762,17 @@ function renderHome() {
 
   var tiles = SUBJECTS.map(function (s) {
     var rec = d.subjects[s.id];
+    var db = (d.daily.bySubject && d.daily.bySubject[s.id]) || {};
+    var todayRounds = Math.min(3, Math.floor((db.answered || 0) / 5));
     var prog = readJSON(K.prog(p, s.id), null);
     var hasProg = !!(prog && prog.phase === 'question' && Array.isArray(prog.questions) && prog.questions.length);
+    var dailyDone = !hasProg && todayRounds >= 3;
     var accS = rec.answered ? Math.round((rec.correct / rec.answered) * 100) : null;
     var meta = hasProg
-      ? ((Math.min(prog.idx + 1, prog.questions.length)) + '/' + prog.questions.length + '번 푸는 중')
-      : (rec.answered ? ('정답률 ' + accS + '% · ' + rec.answered + '문제') : '아직 도전 전');
+      ? ((Math.min(prog.idx + 1, prog.questions.length)) + '/' + prog.questions.length + '번 푸는 중 · 오늘 ' + todayRounds + '/3판')
+      : (dailyDone
+        ? ('오늘 3/3판 완료!' + (accS !== null ? ' · 누적 ' + accS + '%' : ''))
+        : ('오늘 ' + todayRounds + '/3판' + (rec.answered ? (' · 정답률 ' + accS + '%') : ' · 도전 전')));
     var stars = '';
     for (var i = 0; i < 3; i++) stars += starSvg(i < rec.bestStars);
     return '<article class="subj" style="--c:' + s.color + '">' +
@@ -1776,7 +1781,7 @@ function renderHome() {
         '<div class="stars" aria-label="최고 별 ' + rec.bestStars + '개">' + stars + '</div>' +
         '<div class="subj-meta">' + meta + '</div>' +
       '</div>' +
-      '<button class="subj-go" data-action="start-subject" data-subject="' + s.id + '">' + (hasProg ? '이어하기' : '도전') + '</button>' +
+      '<button class="subj-go" data-action="start-subject" data-subject="' + s.id + '"' + (dailyDone ? ' disabled style="opacity:.45;cursor:default;"' : '') + '>' + (hasProg ? '이어하기' : (dailyDone ? '오늘 완료' : '도전')) + '</button>' +
       '</article>';
   }).join('');
 
@@ -2418,6 +2423,12 @@ function startRound(profile, subjectId, mode) {
       closeModal();
       render();
       try { window.scrollTo(0, 0); } catch (e) {}
+      return;
+    }
+    var curDaily = loadProfile(profile).daily;
+    var curSubjDaily = (curDaily.bySubject && curDaily.bySubject[subjectId]) || {};
+    if (Math.floor((curSubjDaily.answered || 0) / 5) >= 3) {
+      toast('이 과목은 오늘 3판(15문제)을 모두 풀었어요!');
       return;
     }
   }
