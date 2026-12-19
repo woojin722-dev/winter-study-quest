@@ -1197,17 +1197,17 @@ var BANK = {
     ],
     english: [
       { id: 'd-en-1', type: 'mc', q: '‘apple’의 뜻은?', opts: ['사과', '바나나', '포도', '딸기'], a: 0, say: 'apple', ex: 'apple은 사과예요.' },
-      { id: 'd-en-2', type: 'mc', q: 'I ( ) a student. 빈칸에 알맞은 말은?', opts: ['am', 'is', 'are', 'be'], a: 0, say: 'I am a student.', ex: '주어가 I이면 be동사는 am을 써요: I am a student.' },
+      { id: 'd-en-2', type: 'mc', q: 'I ( ) a student. 빈칸에 알맞은 말은?', opts: ['am', 'is', 'are', 'be'], a: 0, sayAfter: 'I am a student.', ex: '주어가 I이면 be동사는 am을 써요: I am a student.' },
       { id: 'd-en-3', type: 'mc', q: '“How are you?”에 알맞은 대답은?', opts: ['I’m fine, thank you.', 'My name is Minho.', 'I’m ten years old.', 'It’s a cat.'], a: 0, say: 'How are you? I’m fine, thank you.', ex: '안부를 물을 때 “I’m fine, thank you.”라고 대답해요.' },
-      { id: 'd-en-4', type: 'mc', q: '‘어머니’를 영어로 바르게 쓴 것은?', opts: ['mother', 'father', 'sister', 'brother'], a: 0, say: 'mother', ex: 'mother는 어머니예요. father는 아버지, sister는 자매, brother는 형제예요.' },
-      { id: 'd-en-5', type: 'mc', q: 'There ( ) three books on the desk. 빈칸에 알맞은 말은?', opts: ['are', 'is', 'am', 'be'], a: 0, say: 'There are three books on the desk.', ex: '책이 세 권으로 여러 개니까 복수형에 쓰는 are를 써요.' },
+      { id: 'd-en-4', type: 'mc', q: '‘어머니’를 영어로 바르게 쓴 것은?', opts: ['mother', 'father', 'sister', 'brother'], a: 0, sayAfter: 'mother', ex: 'mother는 어머니예요. father는 아버지, sister는 자매, brother는 형제예요.' },
+      { id: 'd-en-5', type: 'mc', q: 'There ( ) three books on the desk. 빈칸에 알맞은 말은?', opts: ['are', 'is', 'am', 'be'], a: 0, sayAfter: 'There are three books on the desk.', ex: '책이 세 권으로 여러 개니까 복수형에 쓰는 are를 써요.' },
       { id: 'd-en-6', type: 'mc', q: '“What time is it?”의 뜻은?', opts: ['몇 시니?', '날씨가 어때?', '무슨 색이니?', '몇 개니?'], a: 0, say: 'What time is it?', ex: 'time은 시간이에요. “What time is it?”은 “몇 시니?”라는 뜻이에요.' },
-      { id: 'd-en-7', type: 'mc', q: '‘스무 개’를 영어로 쓴 것은?', opts: ['twenty', 'twelve', 'two', 'ten'], a: 0, say: 'twenty', ex: 'twenty는 20이에요. twelve는 12, ten은 10이에요.' },
-      { id: 'd-en-8', type: 'mc', q: 'Let’s ( ) to the zoo. 빈칸에 알맞은 말은?', opts: ['go', 'goes', 'going', 'went'], a: 0, say: 'Let’s go to the zoo.', ex: '“Let’s + 동사원형”은 “~하자”라는 뜻이에요. Let’s go to the zoo!' },
+      { id: 'd-en-7', type: 'mc', q: '‘스무 개’를 영어로 쓴 것은?', opts: ['twenty', 'twelve', 'two', 'ten'], a: 0, sayAfter: 'twenty', ex: 'twenty는 20이에요. twelve는 12, ten은 10이에요.' },
+      { id: 'd-en-8', type: 'mc', q: 'Let’s ( ) to the zoo. 빈칸에 알맞은 말은?', opts: ['go', 'goes', 'going', 'went'], a: 0, sayAfter: 'Let’s go to the zoo.', ex: '“Let’s + 동사원형”은 “~하자”라는 뜻이에요. Let’s go to the zoo!' },
       { id: 'd-en-9', type: 'mc', q: '“Where is the library?”에 알맞은 대답은?', opts: ['It’s next to the bank.', 'I’m from Canada.', 'It’s sunny.', 'Yes, I do.'], a: 0, say: 'Where is the library? It’s next to the bank.', ex: 'Where는 장소를 묻는 말이에요. 도서관이 어디 있는지 위치를 대답해요.' },
-      { id: 'd-en-10', type: 'ox', q: '“Where are you from?”에 “I’m ten years old.”라고 대답할 수 있다.', a: false, say: 'Where are you from? I’m from Korea.', ex: 'Where are you from?은 출신지를 묻는 말이에요. “I’m from Korea.”처럼 어디에서 왔는지 대답해요. “I’m ten years old.”는 나이를 말할 때 써요.' },
-      { id: 'd-en-11', type: 'mc', q: '‘책상’을 영어로 쓴 것은?', opts: ['desk', 'chair', 'door', 'book'], a: 0, say: 'desk', ex: 'desk는 책상, chair는 의자예요.' },
-      { id: 'd-en-12', type: 'mc', q: '“고맙습니다”를 영어로 바르게 말한 것은?', opts: ['Thank you.', 'I’m sorry.', 'Good night.', 'Excuse me.'], a: 0, say: 'Thank you.', ex: 'Thank you.는 고맙다는 뜻이에요. I’m sorry는 미안해요라는 뜻이에요.' }
+      { id: 'd-en-10', type: 'ox', q: '“Where are you from?”에 “I’m ten years old.”라고 대답할 수 있다.', a: false, say: 'Where are you from?', sayAfter: 'Where are you from? I’m from Korea.', ex: 'Where are you from?은 출신지를 묻는 말이에요. “I’m from Korea.”처럼 어디에서 왔는지 대답해요. “I’m ten years old.”는 나이를 말할 때 써요.' },
+      { id: 'd-en-11', type: 'mc', q: '‘책상’을 영어로 쓴 것은?', opts: ['desk', 'chair', 'door', 'book'], a: 0, sayAfter: 'desk', ex: 'desk는 책상, chair는 의자예요.' },
+      { id: 'd-en-12', type: 'mc', q: '“고맙습니다”를 영어로 바르게 말한 것은?', opts: ['Thank you.', 'I’m sorry.', 'Good night.', 'Excuse me.'], a: 0, sayAfter: 'Thank you.', ex: 'Thank you.는 고맙다는 뜻이에요. I’m sorry는 미안해요라는 뜻이에요.' }
     ],
     math: [
       { id: 'd-ma-1', type: 'mc', q: '12 + 8 × 3 = ?', opts: ['36', '60', '44', '32'], a: 0, ex: '곱셈을 먼저 계산해요. 8 × 3 = 24, 12 + 24 = 36.' },
@@ -1269,17 +1269,17 @@ var BANK = {
     ],
     english: [
       { id: 's-en-1', type: 'mc', q: '‘apple’의 뜻은?', opts: ['사과', '수박', '바나나', '딸기'], a: 0, say: 'apple', ex: 'apple은 사과예요.' },
-      { id: 's-en-2', type: 'mc', q: '‘고양이’를 영어로 쓴 것은?', opts: ['cat', 'dog', 'cow', 'pig'], a: 0, say: 'cat', ex: 'cat은 고양이, dog는 개예요.' },
+      { id: 's-en-2', type: 'mc', q: '‘고양이’를 영어로 쓴 것은?', opts: ['cat', 'dog', 'cow', 'pig'], a: 0, sayAfter: 'cat', ex: 'cat은 고양이, dog는 개예요.' },
       { id: 's-en-3', type: 'mc', q: '‘red’는 무슨 색일까?', opts: ['빨간색', '파란색', '노란색', '초록색'], a: 0, say: 'red', ex: 'red는 빨간색이에요. blue는 파란색이에요.' },
-      { id: 's-en-4', type: 'mc', q: '‘다섯’을 영어로 쓴 것은?', opts: ['five', 'four', 'nine', 'seven'], a: 0, say: 'five', ex: 'five는 5, four는 4예요.' },
-      { id: 's-en-5', type: 'mc', q: '‘b’ 소리로 시작하는 단어는?', opts: ['ball', 'cat', 'dog', 'egg'], a: 0, say: 'ball', ex: 'ball은 ‘b’ 소리로 시작해요.' },
-      { id: 's-en-6', type: 'mc', q: '‘개’를 영어로 바르게 쓴 것은?', opts: ['dog', 'dgo', 'god', 'dag'], a: 0, say: 'dog', ex: 'dog가 ‘개’를 뜻하는 바른 철자예요.' },
+      { id: 's-en-4', type: 'mc', q: '‘다섯’을 영어로 쓴 것은?', opts: ['five', 'four', 'nine', 'seven'], a: 0, sayAfter: 'five', ex: 'five는 5, four는 4예요.' },
+      { id: 's-en-5', type: 'mc', q: '‘b’ 소리로 시작하는 단어는?', opts: ['ball', 'cat', 'dog', 'egg'], a: 0, sayAfter: 'ball', ex: 'ball은 ‘b’ 소리로 시작해요.' },
+      { id: 's-en-6', type: 'mc', q: '‘개’를 영어로 바르게 쓴 것은?', opts: ['dog', 'dgo', 'god', 'dag'], a: 0, sayAfter: 'dog', ex: 'dog가 ‘개’를 뜻하는 바른 철자예요.' },
       { id: 's-en-7', type: 'mc', q: '“Good morning!”의 뜻은?', opts: ['좋은 아침이에요!', '안녕히 주무세요!', '수고했어요!', '고마워요!'], a: 0, say: 'Good morning!', ex: 'Good morning!은 아침에 만났을 때 하는 인사예요.' },
       { id: 's-en-8', type: 'mc', q: '“How are you?”에 알맞은 대답은?', opts: ['I’m fine.', 'I’m ten.', 'It’s a cat.', 'My name is Mina.'], a: 0, say: 'How are you? I’m fine.', ex: 'How are you?는 “잘 지내니?”라는 뜻이라서 “I’m fine.”이라고 대답해요.' },
       { id: 's-en-9', type: 'ox', q: '‘banana’는 바나나를 뜻한다.', a: true, say: 'banana', ex: 'banana는 바나나예요.' },
-      { id: 's-en-10', type: 'mc', q: 'Look! It’s an ( ). 빈칸에 알맞은 동물은?', opts: ['elephant', 'cat', 'dog', 'bee'], a: 0, say: 'Look! It’s an elephant.', ex: '코끼리를 뜻하는 elephant는 모음 소리로 시작해서 an을 붙여요: an elephant.' },
+      { id: 's-en-10', type: 'mc', q: 'Look! It’s an ( ). 빈칸에 알맞은 동물은?', opts: ['elephant', 'cat', 'dog', 'bee'], a: 0, sayAfter: 'Look! It’s an elephant.', ex: '코끼리를 뜻하는 elephant는 모음 소리로 시작해서 an을 붙여요: an elephant.' },
       { id: 's-en-11', type: 'mc', q: '“Thank you.”의 뜻은?', opts: ['고마워.', '미안해.', '잘 자.', '안녕.'], a: 0, say: 'Thank you.', ex: 'Thank you.는 고맙다는 뜻이에요.' },
-      { id: 's-en-12', type: 'mc', q: 'one, two, ( ), four. 빈칸에 알맞은 말은?', opts: ['three', 'five', 'six', 'ten'], a: 0, say: 'one, two, three, four', ex: '1은 one, 2는 two, 3은 three, 4는 four예요.' }
+      { id: 's-en-12', type: 'mc', q: 'one, two, ( ), four. 빈칸에 알맞은 말은?', opts: ['three', 'five', 'six', 'ten'], a: 0, sayAfter: 'one, two, three, four', ex: '1은 one, 2는 two, 3은 three, 4는 four예요.' }
     ],
     math: [
       { id: 's-ma-1', type: 'mc', q: '7 × 8 = ?', opts: ['56', '54', '48', '64'], a: 0, ex: '7단: 7 × 8 = 56이에요.' },
@@ -1872,10 +1872,12 @@ function renderQuiz() {
       mark + '</button>';
   });
 
+  var speakText = answered ? (q.sayAfter || q.say) : q.say;
+  var speakLabel = (answered && q.sayAfter) ? '정답 발음 듣기' : '영어 발음 듣기';
   var speakRow = '';
-  if (q.say && CAN_SPEAK) {
-    speakRow = '<div class="speak-row"><button class="speak-btn" data-action="speak" data-say="' + esc(q.say) + '" aria-label="영어 발음 듣기">' +
-      speakerSvg(true) + '영어 발음 듣기</button></div>';
+  if (speakText && CAN_SPEAK) {
+    speakRow = '<div class="speak-row"><button class="speak-btn" data-action="speak" data-say="' + esc(speakText) + '" aria-label="' + speakLabel + '">' +
+      speakerSvg(true) + speakLabel + '</button></div>';
   }
 
   var feedback = '';
