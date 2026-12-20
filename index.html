@@ -5735,6 +5735,8 @@ function recordAnswer(ok) {
   daily.bySubject[s] = db;
   var wrong = readJSON(K.wrong(p), []);
   if (!Array.isArray(wrong)) wrong = [];
+  var wrongLog = readJSON(K.wrongLog(p), []);
+  if (!Array.isArray(wrongLog)) wrongLog = [];
 
   var tStr = todayStr();
   if (stats.lastPlayDate !== tStr) {
@@ -5804,8 +5806,12 @@ function recordAnswer(ok) {
       found.tries = (found.tries || 1) + 1;
       found.qdata = snap;
     }
-    var chosenText = (q.opts && q.opts[idx] !== undefined) ? String(q.opts[idx]) : '';
-    var answerText = (q.opts && q.opts[q.a] !== undefined) ? String(q.opts[q.a]) : '';
+    var chosenText = q.type === 'ox'
+      ? (qz.picked === 0 ? 'O' : 'X')
+      : ((q.opts && q.opts[qz.picked] !== undefined) ? String(q.opts[qz.picked]) : '');
+    var answerText = q.type === 'ox'
+      ? (q.a ? 'O' : 'X')
+      : ((q.opts && q.opts[q.a] !== undefined) ? String(q.opts[q.a]) : '');
     var wlFound = null;
     for (var wli = 0; wli < wrongLog.length; wli++) {
       if (wrongLog[wli].qid === q.id) { wlFound = wrongLog[wli]; break; }
