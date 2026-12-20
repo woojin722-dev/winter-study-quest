@@ -4748,7 +4748,7 @@ function startRetryWait() {
   var curQ = qz.questions[qz.idx];
   if (curQ && CAN_SPEAK && !app.muted) {
     var hintTxt = makeRetryHint(curQ);
-    speakKo('문제. ' + curQ.q + '. 푸는 방법 힌트. ' + hintTxt, unlockRetryWait);
+    speakKo('문제. ' + curQ.q + '. ' + hintTxt, unlockRetryWait);
   }
   retryTimerId = setInterval(function () {
     if (!app.quiz || app.quiz.mode !== 'retry' || app.quiz.picked !== null || app.tab !== 'quiz') {
@@ -5037,7 +5037,7 @@ function renderQuiz() {
   var retryGuide = '';
   if (qz.mode === 'retry' && !answered) {
     var hintStr = makeRetryHint(q);
-    var koSay = '문제. ' + q.q + '. 푸는 방법 힌트. ' + hintStr;
+    var koSay = '문제. ' + q.q + '. ' + hintStr;
     if (retryLocked) {
       retryGuide = '<div class="feedback" style="background:#FFF7E6;border:1.5px solid #F6C36B;margin-bottom:12px;">' +
         '<div class="fb-head"><span class="fb-verdict" style="color:#B45309;">⏳ 푸는 방법 먼저 보기 (<span id="retry-sec">' + retryLeft + '</span>초 · 설명 끝나면 바로 열려요)</span></div>' +
