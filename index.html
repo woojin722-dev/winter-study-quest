@@ -4744,7 +4744,7 @@ function startRetryWait() {
   clearRetryTimer();
   var qz = app.quiz;
   if (!qz || qz.mode !== 'retry') return;
-  qz.retryLockUntil = Date.now() + 30000;
+  qz.retryLockUntil = Date.now() + 10000;
   var curQ = qz.questions[qz.idx];
   if (curQ && CAN_SPEAK && !app.muted) {
     var hintTxt = makeRetryHint(curQ);
