@@ -5413,9 +5413,31 @@ function renderDad() {
     }).join('') + '</div>';
   }
 
+  var coinAdjustHtml = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px;">' +
+    ['dowoon', 'seungwoon'].map(function (pid) {
+      var prof = PROFILES[pid];
+      var dKid = loadProfile(pid);
+      return '<div style="padding:12px;border:1.5px solid #EADCC5;border-radius:14px;background:#FFFDF9;">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
+          '<span style="font-size:15px;font-weight:800;color:#2D2318;">' + prof.name + '</span>' +
+          '<span style="font-size:13px;font-weight:800;color:#B45309;background:#FEF3C7;padding:3px 9px;border-radius:999px;">현재 ' + dKid.stats.coins + '코인</span>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+          '<button class="btn btn-primary" style="padding:10px 8px;font-size:14px;min-height:44px;" data-action="adjust-coins" data-profile="' + pid + '" data-delta="100">+100 보너스</button>' +
+          '<button class="btn btn-danger" style="padding:10px 8px;font-size:14px;min-height:44px;" data-action="adjust-coins" data-profile="' + pid + '" data-delta="-100">-100 벌점</button>' +
+        '</div>' +
+      '</div>';
+    }).join('') +
+  '</div>';
+
   return '<section class="board">' +
     '<div class="sec-head"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ctext%20x%3D%2232%22%20y%3D%2250%22%20font-size%3D%2248%22%20text-anchor%3D%22middle%22%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E" alt=""><div><h2>아빠 확인</h2><div class="sec-sub">두 아이의 학습 현황과 보상 쿠폰을 한눈에 볼 수 있어요.</div></div><span class="dad-date">오늘 ' + fmtDate(new Date().toISOString()) + '</span></div>' +
     '<div class="kid-grid">' + kidPanel('dowoon') + kidPanel('seungwoon') + '</div>' +
+    '<div class="dad-sec">' +
+      '<h2>보너스 · 벌점 코인</h2>' +
+      '<p class="hint">잘했을 때는 보너스, 약속을 어겼을 때는 벌점 코인을 바로 반영할 수 있어요. (최소 0코인)</p>' +
+      coinAdjustHtml +
+    '</div>' +
     '<div class="dad-sec">' +
       '<h2>자주 틀리는 문제 · 약점 리포트</h2>' +
       '<p class="hint">오답 도감에서 해결해도 기록이 남아서, 아빠가 어떤 개념을 헷갈려 하는지 보고 직접 설명해 줄 수 있어요.</p>' +
@@ -6256,6 +6278,17 @@ function handleAction(action, el) {
     render();
   } else if (action === 'buy') {
     askBuy(el.getAttribute('data-item'));
+  } else if (action === 'adjust-coins') {
+    var pid = el.getAttribute('data-profile');
+    var delta = parseInt(el.getAttribute('data-delta'), 10) || 0;
+    if (!PROFILES[pid] || !delta) return;
+    var stAdj = Object.assign(blankStats(), readJSON(K.stats(pid), {}));
+    stAdj.coins = Math.max(0, (stAdj.coins || 0) + delta);
+    writeJSON(K.stats(pid), stAdj);
+    if (delta > 0) SFX.correct();
+    else SFX.wrong();
+    render();
+    toast(PROFILES[pid].name + ' ' + (delta > 0 ? '+' + delta + ' 보너스 코인을 줬어요!' : delta + ' 벌점 코인을 뺐어요.') + ' (현재 ' + stAdj.coins + '코인)');
   } else if (action === 'toggle-coupon') {
     toggleCoupon(el.getAttribute('data-coupon'));
   } else if (action === 'ask-reset') {
