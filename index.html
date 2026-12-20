@@ -6216,6 +6216,7 @@ function handleAction(action, el) {
         app.tab = 'dad';
         SFX.click();
         render();
+        syncFromCloud(true);
       }
     });
   } else if (action === 'set-profile') {
