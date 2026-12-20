@@ -4702,6 +4702,7 @@ function speakKo(text, onDone) {
   if (!CAN_SPEAK || !text) return;
   try {
     window.speechSynthesis.cancel();
+    var startedAt = Date.now();
     var u = new SpeechSynthesisUtterance(text);
     u.lang = 'ko-KR';
     u.rate = 0.95;
@@ -4711,6 +4712,7 @@ function speakKo(text, onDone) {
       u.onend = function () {
         if (doneCalled) return;
         doneCalled = true;
+        if (Date.now() - startedAt < 1800) return;
         onDone();
       };
     }
@@ -4731,6 +4733,13 @@ function clearRetryTimer() {
     retryTimerId = null;
   }
 }
+function unlockRetryWait() {
+  if (!app.quiz || app.quiz.mode !== 'retry' || app.quiz.picked !== null) return;
+  app.quiz.retryLockUntil = 0;
+  clearRetryTimer();
+  SFX.click();
+  render();
+}
 function startRetryWait() {
   clearRetryTimer();
   var qz = app.quiz;
@@ -4739,25 +4748,21 @@ function startRetryWait() {
   var curQ = qz.questions[qz.idx];
   if (curQ && CAN_SPEAK && !app.muted) {
     var hintTxt = makeRetryHint(curQ);
-    speakKo('문제. ' + curQ.q + '. 푸는 방법 힌트. ' + hintTxt, function () {
-      if (!app.quiz || app.quiz.mode !== 'retry' || app.quiz.picked !== null) return;
-      app.quiz.retryLockUntil = 0;
-      clearRetryTimer();
-      SFX.click();
-      render();
-    });
+    speakKo('문제. ' + curQ.q + '. 푸는 방법 힌트. ' + hintTxt, unlockRetryWait);
   }
   retryTimerId = setInterval(function () {
     if (!app.quiz || app.quiz.mode !== 'retry' || app.quiz.picked !== null || app.tab !== 'quiz') {
       clearRetryTimer();
       return;
     }
-    if (Date.now() >= app.quiz.retryLockUntil) {
-      clearRetryTimer();
-      SFX.click();
+    var left = Math.max(0, Math.ceil((app.quiz.retryLockUntil - Date.now()) / 1000));
+    if (left <= 0) {
+      unlockRetryWait();
+      return;
     }
-    render();
-  }, 1000);
+    var secEl = $('retry-sec');
+    if (secEl) secEl.textContent = left;
+  }, 250);
 }
 
 /* ============================================================
@@ -5035,7 +5040,7 @@ function renderQuiz() {
     var koSay = '문제. ' + q.q + '. 푸는 방법 힌트. ' + hintStr;
     if (retryLocked) {
       retryGuide = '<div class="feedback" style="background:#FFF7E6;border:1.5px solid #F6C36B;margin-bottom:12px;">' +
-        '<div class="fb-head"><span class="fb-verdict" style="color:#B45309;">⏳ 푸는 방법 먼저 보기 (' + retryLeft + '초 · 설명 끝나면 바로 열려요)</span></div>' +
+        '<div class="fb-head"><span class="fb-verdict" style="color:#B45309;">⏳ 푸는 방법 먼저 보기 (<span id="retry-sec">' + retryLeft + '</span>초 · 설명 끝나면 바로 열려요)</span></div>' +
         '<p class="fb-ex" style="margin-top:6px;"><b>푸는 방법</b>' + esc(hintStr) + '</p>' +
         (CAN_SPEAK ? '<div style="margin-top:8px;"><button class="speak-btn" data-action="speak-ko" data-say="' + esc(koSay) + '">' + speakerSvg(true) + '문제·힌트 듣기</button></div>' : '') +
         '</div>';
@@ -5713,9 +5718,9 @@ function startRound(profile, subjectId, mode) {
     lastGain: null
   };
   saveProgress();
-  if (mode === 'retry') startRetryWait();
   app.tab = 'quiz';
   closeModal();
+  if (mode === 'retry') startRetryWait();
   render();
   try { window.scrollTo(0, 0); } catch (e) {}
 }
@@ -6239,7 +6244,7 @@ function handleAction(action, el) {
   } else if (action === 'speak') {
     speakEn(el.getAttribute('data-say'));
   } else if (action === 'speak-ko') {
-    speakKo(el.getAttribute('data-say'));
+    speakKo(el.getAttribute('data-say'), (app.quiz && app.quiz.mode === 'retry' && app.quiz.retryLockUntil > 0) ? unlockRetryWait : null);
   }
 }
 
