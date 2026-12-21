@@ -5147,7 +5147,7 @@ function renderWrong() {
 
   var firstFive = items.slice(0, 5);
   var summary = '<div class="wrong-summary">' +
-    '<p>다시 풀어서 맞히면 문제마다 <b>보너스 코인 +3개</b>,<br>맞힌 문제는 오답 도감에서 사라져요!</p>' +
+    '<p>다시 풀어서 맞히면 문제마다 <b>보너스 코인 +1개</b>,<br>맞힌 문제는 오답 도감에서 사라져요!</p>' +
     '<button class="btn btn-primary" data-action="start-wrong">오답 ' + firstFive.length + '문제 다시 도전</button>' +
   '</div>';
 
@@ -5785,13 +5785,8 @@ function recordAnswer(ok) {
     } else {
       expGain = 10;
       coinGain = 2;
-      if (qz.combo >= 3) { coinGain += 1; expGain += 2; }
-      if (qz.combo >= 5) { coinGain += 2; expGain += 6; }
-      if (db.answered > 15) {
-        coinGain = Math.max(1, Math.floor(coinGain / 3));
-      } else if (db.answered > 5) {
-        coinGain = Math.max(1, Math.floor(coinGain / 2));
-      }
+      if (qz.combo >= 3) { expGain += 2; }
+      if (qz.combo >= 5) { expGain += 6; }
     }
   } else {
     qz.combo = 0;
@@ -5952,13 +5947,6 @@ function finalizeRound() {
       stats.perfectRoundsTotal = (stats.perfectRoundsTotal || 0) + 1;
     }
     else if (score >= 3) { expBonus = 10; coinBonus = 2; }
-    var dCheck = loadProfile(p).daily;
-    var dbCheck = (dCheck.bySubject && dCheck.bySubject[s]) || {};
-    if ((dbCheck.answered || 0) > 15 && coinBonus > 0) {
-      coinBonus = Math.floor(coinBonus / 3);
-    } else if ((dbCheck.answered || 0) > 5 && coinBonus > 0) {
-      coinBonus = Math.max(1, Math.floor(coinBonus / 2));
-    }
     subj.rounds = (subj.rounds || 0) + 1;
     if (score > (subj.bestScore || 0)) subj.bestScore = score;
     var st = scoreToStars(score);
