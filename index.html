@@ -5323,21 +5323,33 @@ function renderDad() {
       var rate = st.answered ? Math.round((st.correct / st.answered) * 100) : null;
       return { name: s.name, answered: st.answered, rate: rate };
     }).filter(function (x) { return x.answered > 0 && x.rate !== null && x.rate < 80; });
-    var weakLine = weakSubjs.length
-      ? '<div style="font-size:12px;color:#B45309;background:#FEF3C7;padding:6px 10px;border-radius:8px;margin-bottom:8px;">집중 보강 필요: ' + weakSubjs.map(function (x) { return x.name + ' (' + x.rate + '%)'; }).join(' · ') + '</div>'
-      : '<div style="font-size:12px;color:#047857;background:#D1FAE5;padding:6px 10px;border-radius:8px;margin-bottom:8px;">전 과목 정답률 80% 이상으로 잘 풀고 있어요!</div>';
+    var todayKey = todayStr();
+    var todayLabel = dKid.daily && dKid.daily.date === todayKey && dKid.daily.answered > 0
+      ? ('오늘 ' + dKid.daily.answered + '문제 완료 (' + Math.round((dKid.daily.correct / dKid.daily.answered) * 100) + '%) · 남은 오답 ' + dKid.wrong.length + '개')
+      : '오늘 아직 학습 전이에요 · 남은 오답 ' + dKid.wrong.length + '개';
+    var weakLine = '<div style="font-size:12px;color:#4B3F33;background:#F5EFE6;padding:6px 10px;border-radius:8px;margin-bottom:6px;font-weight:700;">' + todayLabel + '</div>' +
+      (weakSubjs.length
+        ? '<div style="font-size:12px;color:#B45309;background:#FEF3C7;padding:6px 10px;border-radius:8px;margin-bottom:8px;">집중 보강 필요: ' + weakSubjs.map(function (x) { return x.name + ' (' + x.rate + '%)'; }).join(' · ') + '</div>'
+        : '<div style="font-size:12px;color:#047857;background:#D1FAE5;padding:6px 10px;border-radius:8px;margin-bottom:8px;">전 과목 정답률 80% 이상으로 잘 풀고 있어요!</div>');
+    var todayFmt = fmtDate(new Date().toISOString());
     var sortedWl = wl.slice().sort(function (a, b) {
-      if ((b.count || 1) !== (a.count || 1)) return (b.count || 1) - (a.count || 1);
-      return (b.lastAt || '') > (a.lastAt || '') ? 1 : -1;
+      var aToday = a.lastAt && fmtDate(a.lastAt) === todayFmt ? 1 : 0;
+      var bToday = b.lastAt && fmtDate(b.lastAt) === todayFmt ? 1 : 0;
+      if (bToday !== aToday) return bToday - aToday;
+      if ((b.lastAt || '') !== (a.lastAt || '')) return (b.lastAt || '') > (a.lastAt || '') ? 1 : -1;
+      return (b.count || 1) - (a.count || 1);
     }).slice(0, 10);
     var items = sortedWl.length ? sortedWl.map(function (w) {
       var sObj = SUBJ_MAP[w.subject] || { name: w.subject || '기타', color: '#7A6A58' };
+      var isTodayItem = w.lastAt && fmtDate(w.lastAt) === todayFmt;
+      var todayBadge = isTodayItem ? '<span style="font-size:11px;font-weight:700;color:#1D4ED8;background:#DBEAFE;padding:2px 7px;border-radius:999px;">오늘</span>' : '';
       var badgeState = w.solved
         ? '<span style="font-size:11px;font-weight:700;color:#047857;background:#D1FAE5;padding:2px 7px;border-radius:999px;">복습 완료</span>'
         : '<span style="font-size:11px;font-weight:700;color:#B91C1C;background:#FEE2E2;padding:2px 7px;border-radius:999px;">미해결</span>';
       return '<div style="padding:10px 12px;border:1px solid #EFE4D2;border-radius:12px;background:#FFFDF9;margin-bottom:8px;">' +
         '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">' +
           '<span style="font-size:11px;font-weight:800;color:#fff;background:' + sObj.color + ';padding:2px 7px;border-radius:999px;">' + sObj.name + '</span>' +
+          todayBadge +
           '<span style="font-size:11px;font-weight:700;color:#7A6A58;">' + (w.count || 1) + '번 틀림</span>' +
           badgeState +
         '</div>' +
@@ -5389,7 +5401,7 @@ function renderDad() {
   '</div>';
 
   return '<section class="board">' +
-    '<div class="sec-head"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ctext%20x%3D%2232%22%20y%3D%2250%22%20font-size%3D%2248%22%20text-anchor%3D%22middle%22%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E" alt=""><div><h2>아빠 확인</h2><div class="sec-sub">두 아이의 학습 현황과 보상 쿠폰을 한눈에 볼 수 있어요.</div></div><span class="dad-date">오늘 ' + fmtDate(new Date().toISOString()) + '</span></div>' +
+    '<div class="sec-head"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ctext%20x%3D%2232%22%20y%3D%2250%22%20font-size%3D%2248%22%20text-anchor%3D%22middle%22%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E" alt=""><div><h2>아빠 확인</h2><div class="sec-sub">두 아이의 학습 현황과 보상 쿠폰을 한눈에 볼 수 있어요.</div></div><button class="toggle-mini" data-action="sync-dad" style="margin-left:auto;">새로고침</button></div>' +
     '<div class="kid-grid">' + kidPanel('dowoon') + kidPanel('seungwoon') + '</div>' +
     '<div class="dad-sec">' +
       '<h2>보너스 · 벌점 코인</h2>' +
@@ -6131,7 +6143,12 @@ function handleAction(action, el) {
     app.tab = nextTab;
     SFX.click();
     render();
+    if (nextTab === 'dad') syncFromCloud(true);
     try { window.scrollTo(0, 0); } catch (e) {}
+  } else if (action === 'sync-dad') {
+    SFX.click();
+    syncFromCloud(true);
+    toast('최신 학습 결과를 불러왔어요!');
   } else if (action === 'pick-profile') {
     app.profile = el.getAttribute('data-profile');
     app.needsProfilePick = false;
