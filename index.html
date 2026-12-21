@@ -4325,6 +4325,122 @@ var BANK = {
       ]
     }
   };
+
+var QMAP = {};
+Object.keys(BANK).forEach(function (p) {
+  Object.keys(BANK[p]).forEach(function (s) {
+    BANK[p][s].forEach(function (q) {
+      q._subject = s;
+      q._profile = p;
+      QMAP[q.id] = q;
+    });
+  });
+});
+
+/* ============================================================
+   저장소
+   ============================================================ */
+var NS = 'wsq:v1:';
+
+var PIC_EMOJI = {'abacus.png': '🧮', 'airplane.png': '✈️', 'books-apple.png': '📚', 'cash-bundle.png': '💵', 'chart-clipboard.png': '📋', 'chat-globe.png': '🌍', 'clover-coin.png': '🍀', 'coin-stack.png': '🪙', 'compass.png': '🧭', 'coupon.png': '🎟️', 'crown.png': '👑', 'diamond.png': '💎', 'diploma.png': '📜', 'fireworks.png': '🎆', 'game-console.png': '🕹️', 'game-controller.png': '🎮', 'gift-card.png': '💳', 'gift-pile.png': '🎁', 'globe.png': '🌐', 'gold-bar.png': '🥇', 'golden-egg.png': '🥚', 'graduation-cap.png': '🎓', 'habit-calendar.png': '📅', 'hot-air-balloon.png': '🎈', 'lighthouse.png': '🗼', 'magnifying-glass.png': '🔍', 'map.png': '🗺️', 'medal-blue-ribbon.png': '🥈', 'medal-red-ribbon.png': '🏅', 'mountain.png': '⛰️', 'notebook.png': '📓', 'open-book.png': '📖', 'party-popper.png': '🎉', 'pencil-case.png': '✏️', 'piggy-bank.png': '🐷', 'popcorn.png': '🍿', 'puzzle-pieces.png': '🧩', 'red-gift-box.png': '🎁', 'rocket.png': '🚀', 'ruler-protractor.png': '📐', 'shield-coin.png': '🛡️', 'sprout-in-gold-pot.png': '🌱', 'stamp-card.png': '💮', 'star-badge.png': '⭐', 'stopwatch.png': '⏱️', 'target.png': '🎯', 'tear-off-calendar.png': '📆', 'telescope.png': '🔭', 'treasure-chest.png': '🧰', 'trophy.png': '🏆', 'winners-podium.png': '🏆'};
+function picSrc(name) {
+  var em = PIC_EMOJI[name] || '⭐';
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text x="32" y="50" font-size="48" text-anchor="middle">' + em + '</text></svg>';
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+var SB_URL = 'https://ivkwggonokfohcicpnzn.supabase.co';
+var SB_KEY = 'sb_publishable_OTlmugLm77zEQ_AEvEVkzw_qDP90xT8';
+var _syncing = false;
+
+function cloudUpsert(key, jsonStr) {
+  try {
+    fetch(SB_URL + '/rest/v1/wsq_state?on_conflict=key', {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates'
+      },
+      body: JSON.stringify({ key: key, val: jsonStr, updated_at: new Date().toISOString() })
+    }).catch(function () {});
+  } catch (e) {}
+}
+
+function cloudDelete(key) {
+  try {
+    fetch(SB_URL + '/rest/v1/wsq_state?key=eq.' + encodeURIComponent(key), {
+      method: 'DELETE',
+      headers: { 'apikey': SB_KEY }
+    }).catch(function () {});
+  } catch (e) {}
+}
+
+function syncFromCloud(rerender) {
+  if (_syncing) return;
+  _syncing = true;
+  try {
+    fetch(SB_URL + '/rest/v1/wsq_state?select=key,val', {
+      headers: { 'apikey': SB_KEY }
+    }).then(function (r) {
+      if (!r.ok) throw new Error('sync');
+      return r.json();
+    }).then(function (rows) {
+      if (!Array.isArray(rows)) return;
+      var changed = false;
+      rows.forEach(function (row) {
+        if (!row || !row.key || row.key.indexOf('wsq:v1:') !== 0) return;
+        try {
+          if (localStorage.getItem(row.key) !== row.val) {
+            localStorage.setItem(row.key, row.val);
+            changed = true;
+          }
+        } catch (e) {}
+      });
+      if (changed && rerender) render();
+    }).catch(function () {}).finally(function () { _syncing = false; });
+  } catch (e) { _syncing = false; }
+}
+
+var K = {
+  active: NS + 'activeProfile',
+  settings: NS + 'settings',
+  coupons: NS + 'coupons',
+  stats: function (p) { return NS + 'p:' + p + ':stats'; },
+  subject: function (p, s) { return NS + 'p:' + p + ':subject:' + s; },
+  wrong: function (p) { return NS + 'p:' + p + ':wrong'; },
+  wrongLog: function (p) { return NS + 'p:' + p + ':wrongLog'; },
+  badges: function (p) { return NS + 'p:' + p + ':badges'; },
+  daily: function (p) { return NS + 'p:' + p + ':daily'; },
+  prog: function (p, s) { return NS + 'p:' + p + ':prog:' + s; }
+};
+
+function readJSON(key, fallback) {
+  try {
+    var raw = localStorage.getItem(key);
+    if (raw === null || raw === undefined) return fallback;
+    var val = JSON.parse(raw);
+    return val === null || val === undefined ? fallback : val;
+  } catch (e) { return fallback; }
+}
+function writeJSON(key, val) {
+  var s = JSON.stringify(val);
+  try { localStorage.setItem(key, s); } catch (e) {}
+  cloudUpsert(key, s);
+}
+function removeKey(key) {
+  try { localStorage.removeItem(key); } catch (e) {}
+  cloudDelete(key);
+}
+
+function blankStats() {
+  return {
+    exp: 0, level: 1, coins: 0, comboBest: 0, totalAnswered: 0, totalCorrect: 0,
+    daysPlayed: 0, lastPlayDate: null, dayStreak: 0, dayStreakBest: 0,
+    retrySolvedTotal: 0, perfectRoundsTotal: 0, daily25Count: 0, couponsBought: 0,
+    badgeMilestones: {}
+  };
+}
 function blankSubject() { return { answered: 0, correct: 0, rounds: 0, bestScore: 0, bestStars: 0 }; }
 function todayStr() {
   var d = new Date();
