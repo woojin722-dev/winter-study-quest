@@ -4800,7 +4800,7 @@ function todayStr() {
   if (dd.length < 2) dd = '0' + dd;
   return d.getFullYear() + '-' + m + '-' + dd;
 }
-function blankDaily() { return { date: todayStr(), answered: 0, correct: 0, bySubject: {}, retryFailed: false, daily25Bonus: false }; }
+function blankDaily() { return { date: todayStr(), answered: 0, correct: 0, bySubject: {}, seenIds: {}, retryFailed: false, daily25Bonus: false }; }
 
 function loadProfile(p) {
   var stats = Object.assign(blankStats(), readJSON(K.stats(p), {}));
@@ -5976,30 +5976,74 @@ function genMathQuestion(profile) {
   return { id: id, type: 'mc', q: '사탕 ' + tot + '개를 ' + dv + '명에게 똑같이 나누어 주면 한 명당 몇 개씩 받을까요?', opts: opts8, a: 0, ex: tot + ' ÷ ' + dv + ' = ' + qot + '개예요! (' + dv + ' × ' + qot + ' = ' + tot + ')' };
 }
 
+function getTodaySeen(profile, subjectId) {
+  var daily = loadProfile(profile).daily;
+  var map = (daily.seenIds && typeof daily.seenIds === 'object') ? daily.seenIds : {};
+  return Array.isArray(map[subjectId]) ? map[subjectId].slice() : [];
+}
+
+function saveTodaySeen(profile, subjectId, ids, reset) {
+  var daily = loadProfile(profile).daily;
+  if (!daily.seenIds || typeof daily.seenIds !== 'object') daily.seenIds = {};
+  var cur = reset ? [] : (Array.isArray(daily.seenIds[subjectId]) ? daily.seenIds[subjectId].slice() : []);
+  ids.forEach(function (id) {
+    if (id && id.indexOf('dyn_math_') !== 0 && cur.indexOf(id) < 0) cur.push(id);
+  });
+  daily.seenIds[subjectId] = cur;
+  writeJSON(K.daily(profile), daily);
+}
+
+function pickFromPoolNoRepeat(profile, subjectId, pool, need) {
+  var key = profile + ':' + subjectId;
+  var last = app.lastRounds[key] || [];
+  var seen = getTodaySeen(profile, subjectId);
+  var fresh = pool.filter(function (q) { return seen.indexOf(q.id) < 0; });
+  var out = [];
+  var resetCycle = false;
+
+  if (fresh.length >= need) {
+    shuffle(fresh);
+    out = fresh.slice(0, need);
+  } else {
+    shuffle(fresh);
+    out = fresh.slice();
+    var outIds = out.map(function (q) { return q.id; });
+    var refill = pool.filter(function (q) { return outIds.indexOf(q.id) < 0 && last.indexOf(q.id) < 0; });
+    if (refill.length < need - out.length) {
+      refill = pool.filter(function (q) { return outIds.indexOf(q.id) < 0; });
+    }
+    shuffle(refill);
+    out = out.concat(refill.slice(0, need - out.length));
+    resetCycle = true;
+  }
+
+  var pickedIds = out.map(function (q) { return q.id; });
+  app.lastRounds[key] = pickedIds;
+  saveTodaySeen(profile, subjectId, pickedIds, resetCycle);
+  return out;
+}
+
 function pickFive(profile, subjectId) {
   if (subjectId === 'math') {
-    var dyn = [genMathQuestion(profile), genMathQuestion(profile), genMathQuestion(profile)];
+    var dyn = [];
+    var dynTexts = {};
+    var tries = 0;
+    while (dyn.length < 3 && tries < 20) {
+      tries += 1;
+      var dq = genMathQuestion(profile);
+      if (!dynTexts[dq.q]) {
+        dynTexts[dq.q] = true;
+        dyn.push(dq);
+      }
+    }
     var mPool = BANK[profile].math.slice();
-    var mKey = profile + ':math';
-    var mLast = app.lastRounds[mKey] || [];
-    var mFresh = mPool.filter(function (q) { return mLast.indexOf(q.id) < 0; });
-    if (mFresh.length < 2) mFresh = mPool;
-    shuffle(mFresh);
-    var pickedCurated = mFresh.slice(0, 2);
-    app.lastRounds[mKey] = pickedCurated.map(function (q) { return q.id; });
+    var pickedCurated = pickFromPoolNoRepeat(profile, 'math', mPool, 2);
     var combined = dyn.concat(pickedCurated);
     shuffle(combined);
     return combined;
   }
   var pool = BANK[profile][subjectId].slice();
-  var key = profile + ':' + subjectId;
-  var last = app.lastRounds[key] || [];
-  var fresh = pool.filter(function (q) { return last.indexOf(q.id) < 0; });
-  if (fresh.length < 5) fresh = pool;
-  shuffle(fresh);
-  var out = fresh.slice(0, 5);
-  app.lastRounds[key] = out.map(function (q) { return q.id; });
-  return out;
+  return pickFromPoolNoRepeat(profile, subjectId, pool, 5);
 }
 
 function saveProgress() {
@@ -6111,6 +6155,11 @@ function recordAnswer(ok) {
   subj.answered += 1;
   daily.answered += 1;
   db.answered += 1;
+  if (qz.mode === 'normal' && q.id && q.id.indexOf('dyn_math_') !== 0) {
+    if (!daily.seenIds || typeof daily.seenIds !== 'object') daily.seenIds = {};
+    if (!Array.isArray(daily.seenIds[s])) daily.seenIds[s] = [];
+    if (daily.seenIds[s].indexOf(q.id) < 0) daily.seenIds[s].push(q.id);
+  }
 
   var expGain = 0;
   var coinGain = 0;
