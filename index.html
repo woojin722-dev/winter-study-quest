@@ -113,6 +113,7 @@ h1, h2, h3, p { margin: 0; }
 ul { margin: 0; padding: 0; list-style: none; }
 .display { font-family: var(--display); font-weight: 400; letter-spacing: 0.01em; }
 .glyph { width: 18px; height: 18px; flex: none; }
+.icon-btn .glyph { width: 22px; height: 22px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .app {
@@ -1086,6 +1087,16 @@ body.in-quiz .players, body.in-quiz .tabs { display: none; }
 </style>
 </head>
 <body>
+<svg class="glyph-sprite" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="glyph-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></symbol>
+  <symbol id="glyph-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v13c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v13"/></symbol>
+  <symbol id="glyph-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z"/></symbol>
+  <symbol id="glyph-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8"/><path d="M12 8v12"/><path d="M12 8c-1.5-3-6-3-6-.6S9.5 8 12 8zm0 0c1.5-3 6-3 6-.6S14.5 8 12 8z"/></symbol>
+  <symbol id="glyph-chart-bar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 20v-7M12 20V9M17 20V4"/></symbol>
+  <symbol id="glyph-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3-2 4.5-2 7 0 1.2.9 2 1.8 2 .4-2 2-3.4 2.7-4.7 2.4 2 4.5 4.4 4.5 7.2 0 3.9-3.1 6.5-7 6.5s-7-2.6-7-6.5c0-3 1.6-5.4 3.5-7.5.6 1.5 1.5 2.3 2.2 2.3C9.7 6 10.7 4.3 12 3z"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
 <div class="app">
   <header class="top">
     <div class="brand">
@@ -1226,343 +1237,349 @@ var BANK = {
   "dowoon": {
     "korean": [
       {
-        "id": "d6-k1",
+        "id": "d7-k1",
         "type": "mc",
-        "q": "다음 중 맞춤법이 바른 낱말은?",
+        "q": "다음 중 맞춤법이 바른 낱말을 고르세요.",
         "opts": [
-          "깨끗히",
-          "가만이",
+          "몇일",
+          "며칠",
+          "며치",
+          "멷칠"
+        ],
+        "a": 1,
+        "ex": "‘며칠’이 바른 표기예요. ‘몇 일’처럼 두 낱말로 나누어 적지 않아요.",
+        "hint": "소리 나는 대로 적어 보세요."
+      },
+      {
+        "id": "d7-k2",
+        "type": "mc",
+        "q": "다음 중 바르게 적은 낱말은?",
+        "opts": [
+          "일찍히",
+          "일찌기",
           "일찍이",
-          "곰곰히"
+          "이찍이"
         ],
         "a": 2,
-        "ex": "‘일찍이’가 바른 표기예요. 나머지는 ‘깨끗이’, ‘가만히’, ‘곰곰이’로 써야 해요.",
-        "hint": "‘-이/-히’ 부사 표기를 떠올려 보세요."
+        "ex": "‘일찍이’가 바른 표기예요. ‘-이’를 붙여 써요.",
+        "hint": "어떤 말 뒤에 ‘-이’가 붙는지 소리 내어 읽어 보세요."
       },
       {
-        "id": "d6-k2",
+        "id": "d7-k3",
         "type": "mc",
-        "q": "다음 중 ‘~했기 때문에’처럼 원인과 결과를 나타내는 문장은?",
+        "q": "‘동생은 노래를 부르(   ) 춤을 추(   ) 한다.’에서 알맞은 말을 순서대로 고른 것은?",
         "opts": [
-          "나는 빵을 먹고 우유도 마셨다.",
-          "비가 많이 와서 운동회가 연기되었다.",
-          "하늘이 맑거나 구름이 조금 있다.",
-          "책을 읽고 나서 일기를 썼다."
+          "던지, 던지",
+          "든지, 든지",
+          "든지, 던지",
+          "던지, 든지"
         ],
         "a": 1,
-        "ex": "‘비가 많이 와서’가 원인, ‘운동회가 연기되었다’가 결과예요.",
-        "hint": "앞부분이 이유, 뒷부분이 결과인지 찾아보세요."
+        "ex": "여러 가지 중에서 고르는 뜻을 나타낼 때는 ‘-든지’를 써요. 그래서 ‘부르든지 춤을 추든지’가 맞아요.",
+        "hint": "여러 가지 중에 고를 때 쓰는 연결 어미를 떠올려 보세요."
       },
       {
-        "id": "d6-k3",
+        "id": "d7-k4",
         "type": "mc",
-        "q": "다음 문장에서 주어(누가/무엇이)는 무엇일까요?\n‘푸른 바다에서 돌고래가 높이 뛰어오른다.’",
+        "q": "‘그는 학생(   ) 열심히 공부한다.’에서 빈칸에 알맞은 것은?",
         "opts": [
-          "푸른 바다에서",
-          "돌고래가",
-          "높이",
-          "뛰어오른다"
+          "으로서",
+          "으로써",
+          "로서",
+          "로써"
+        ],
+        "a": 0,
+        "ex": "신분이나 자격을 나타낼 때는 ‘-(으)로서’를 써요. ‘학생’에는 받침이 있으므로 ‘학생으로서’가 맞아요.",
+        "hint": "신분·자격을 나타내는 말인지, 도구·수단을 나타내는 말인지 구분해 보세요."
+      },
+      {
+        "id": "d7-k5",
+        "type": "mc",
+        "q": "‘연필(   ) 글씨를 썼다.’에서 빈칸에 알맞은 것은?",
+        "opts": [
+          "로서",
+          "으로서",
+          "로써",
+          "으로써"
+        ],
+        "a": 2,
+        "ex": "도구나 수단을 나타낼 때는 ‘-(으)로써’를 써요. ‘연필’은 받침이 ㄹ이므로 ‘연필로써’가 맞아요.",
+        "hint": "무엇을 이용해 했다는 뜻이면 어떤 말을 쓰는지 생각해 보세요."
+      },
+      {
+        "id": "d7-k6",
+        "type": "mc",
+        "q": "다음 문장의 주어는 무엇일까요?\n‘작은 새가 나뭇가지에 앉았다.’",
+        "opts": [
+          "작은",
+          "새가",
+          "나뭇가지에",
+          "앉았다"
         ],
         "a": 1,
-        "ex": "행동의 주체가 되는 ‘돌고래가’가 주어예요.",
+        "ex": "‘누가 앉았는지’를 나타내는 ‘새가’가 주어예요.",
         "hint": "‘누가/무엇이’에 해당하는 말을 찾아보세요."
       },
       {
-        "id": "d6-k4",
+        "id": "d7-k7",
         "type": "mc",
-        "q": "‘되’와 ‘돼’를 구별할 때 ‘돼’가 들어갈 자리에 알맞은 문장은?",
+        "q": "다음 문장에서 서술어는 무엇일까요?\n‘동생이 방에서 그림을 그린다.’",
         "opts": [
-          "어른이 (   )면 여행을 갈 거야.",
-          "내일 비가 안 왔으면 좋겠(   ).",
-          "숙제를 다 해야 놀아도 (   ).",
-          "반장이 (   )고 싶어 하는 친구가 많다."
+          "동생이",
+          "방에서",
+          "그림을",
+          "그린다"
+        ],
+        "a": 3,
+        "ex": "‘그린다’가 동생이 하는 동작을 나타내는 서술어예요.",
+        "hint": "‘~한다’처럼 상태나 동작을 알려 주는 말을 찾아보세요."
+      },
+      {
+        "id": "d7-k8",
+        "type": "mc",
+        "q": "다음 중 ‘안’과 ‘않’이 바르게 쓰인 문장은?",
+        "opts": [
+          "나는 그 책을 않 읽었다.",
+          "그 일은 하지 안았다.",
+          "오늘은 비가 안 온다.",
+          "그는 많이 먹지 안는다."
         ],
         "a": 2,
-        "ex": "‘되어’를 줄이면 ‘돼’가 돼요. ‘놀아도 되어’가 자연스러우므로 ‘돼’가 맞아요.",
-        "hint": "빈칸에 ‘하/해’를 넣어 자연스러운 쪽을 고르세요."
+        "ex": "‘안’은 ‘아니’의 줄임말로 동사 앞에 쓰고, ‘않다’는 ‘아니하다’의 줄임말로 ‘-지 않다’ 꼴로 써요.",
+        "hint": "‘안’은 동사 앞, ‘않’은 ‘-지’ 뒤에 온다고 기억하세요."
       },
       {
-        "id": "d6-k5",
-        "type": "ox",
-        "q": "‘되’ 자리에 ‘하’를 넣어 자연스러우면 ‘되’, ‘해’를 넣어 자연스러우면 ‘돼’를 쓰면 된다.",
-        "a": true,
-        "ex": "맞아요! ‘되어=돼’이므로 ‘하→되, 해→돼’로 쉽게 구별할 수 있어요.",
-        "hint": "‘되다/돼요’와 ‘하다/해요’를 바꿔 넣어 보세요."
-      },
-      {
-        "id": "d6-k6",
+        "id": "d7-k9",
         "type": "mc",
-        "q": "다음 중 목적어(무엇을/누구를)가 들어 있는 문장은?",
+        "q": "다음 중 ‘되’와 ‘돼’의 쓰임이 바른 문장은?",
         "opts": [
-          "아기가 곤히 잔다.",
-          "민수가 도서관에서 책을 읽었다.",
-          "꽃이 활짝 피었다.",
-          "바람이 세차게 분다."
+          "그렇게 하면 안 되.",
+          "그렇게 하면 안 돼.",
+          "어른이 돼면 좋겠다.",
+          "가을이 되서 단풍이 들었다."
         ],
         "a": 1,
-        "ex": "‘책을’이 동작의 대상인 목적어예요.",
-        "hint": "‘을/를’이 붙은 말을 찾아보세요."
+        "ex": "‘안 돼’는 ‘안 되어’의 준말이에요. ‘어른이 되면’이 맞고, ‘되어서’는 ‘돼서’로 줄여 써요.",
+        "hint": "빈칸에 ‘하’나 ‘해’를 넣어 자연스러운 쪽을 골라 보세요."
       },
       {
-        "id": "d6-k7",
+        "id": "d7-k10",
         "type": "mc",
-        "q": "‘낮말은 새가 듣고 밤말은 쥐가 듣는다.’의 뜻으로 가장 알맞은 것은?",
-        "opts": [
-          "밤에는 동물이 많이 활동한다.",
-          "아무도 안 듣는 것 같아도 말은 다 퍼지니 조심해야 한다.",
-          "새와 쥐는 사이가 좋다.",
-          "낮에 하는 말은 중요하지 않다."
-        ],
-        "a": 1,
-        "ex": "언제 어디서나 말조심을 해야 한다는 속담이에요.",
-        "hint": "새와 쥐가 몰래 엿듣는 상황을 떠올려 보세요."
-      },
-      {
-        "id": "d6-k8",
-        "type": "mc",
-        "q": "다음 중 ‘안’과 ‘않’의 쓰임이 바른 문장은?",
-        "opts": [
-          "나는 그 음식을 않 먹었다.",
-          "오늘은 숙제가 많지 안다.",
-          "동생이 아직 집에 안 왔다.",
-          "형은 거짓말을 하지 안는다."
-        ],
-        "a": 2,
-        "ex": "‘안’은 ‘아니’의 줄임말로 ‘안 왔다’가 맞아요. ‘않다’는 ‘아니하다’의 줄임말이에요.",
-        "hint": "‘아니’로 바꿀 수 있는지, ‘아니하다’로 바꿀 수 있는지 확인하세요."
-      },
-      {
-        "id": "d6-k9",
-        "type": "mc",
-        "q": "다음 중 낱말의 뜻풀이로 알맞은 것은?",
-        "opts": [
-          "‘갈등’은 사이좋게 지내는 것이다.",
-          "‘성실하다’는 정성스럽고 참되다.",
-          "‘겸손하다’는 자기 자랑을 많이 하는 것이다.",
-          "‘희생하다’는 남의 물건을 빼앗는 것이다."
-        ],
-        "a": 1,
-        "ex": "‘성실하다’는 정성스럽고 참되게 맡은 일을 해내는 태도를 말해요.",
-        "hint": "익숙한 긍정적/부정적 뜻을 구별해 보세요."
-      },
-      {
-        "id": "d6-k10",
-        "type": "mc",
-        "q": "‘시간이 금이다.’에 쓰인 비유법은?",
+        "q": "사람이 아닌 것을 사람처럼 표현하는 비유법은?",
         "opts": [
           "직유법",
           "은유법",
           "의인법",
-          "과장법"
-        ],
-        "a": 1,
-        "ex": "‘~처럼/~같이’ 없이 ‘A는 B이다’ 형태로 빗댄 은유법이에요.",
-        "hint": "‘처럼, 같이’가 있는지 없는지 살펴보세요."
-      },
-      {
-        "id": "d6-k11",
-        "type": "mc",
-        "q": "다음 중 맞춤법이 틀린 낱말은?",
-        "opts": [
-          "어떡해",
-          "어떻게",
-          "몇일",
-          "며칠"
-        ],
-        "a": 2,
-        "ex": "‘몇일’은 틀린 표기이고 항상 ‘며칠’로 써야 해요.",
-        "hint": "날짜를 셀 때 쓰는 바른 표기를 떠올려 보세요."
-      },
-      {
-        "id": "d6-k12",
-        "type": "mc",
-        "q": "다음 중 높임 표현이 가장 자연스러운 문장은?",
-        "opts": [
-          "선생님께 선물을 드렸다.",
-          "선생님한테 선물을 주었다.",
-          "선생님께서 나에게 주무셨다.",
-          "할아버지가 밥을 먹으신다."
-        ],
-        "a": 0,
-        "ex": "높일 대상에게는 ‘께’와 ‘드리다’를 써야 자연스러워요.",
-        "hint": "조사 ‘께’와 높임말 ‘드리다’를 확인하세요."
-      },
-      {
-        "id": "d6-k13",
-        "type": "ox",
-        "q": "글의 중심 문장은 문단 전체 내용을 대표하는 가장 중요한 문장이다.",
-        "a": true,
-        "ex": "맞아요! 뒷받침 문장들은 중심 문장을 설명하거나 예를 들어 줘요.",
-        "hint": "문단의 뼈대가 되는 문장의 역할을 떠올려 보세요."
-      },
-      {
-        "id": "d6-k14",
-        "type": "mc",
-        "q": "‘나는 사과(   ) 배(   ) 좋아한다.’처럼 선택을 나타낼 때 알맞은 연결 어미는?",
-        "opts": [
-          "사과든지 배든지",
-          "사과던지 배던지",
-          "사과든지 배던지",
-          "사과던지 배든지"
-        ],
-        "a": 0,
-        "ex": "선택을 나타낼 때는 ‘-든지’, 지난 일을 회상할 때는 ‘-던지’를 써요.",
-        "hint": "과거 회상인지 선택인지 생각해 보세요."
-      },
-      {
-        "id": "d6-k15",
-        "type": "mc",
-        "q": "다음 중 서술어에 해당하는 말은?\n‘어제 밤에 하늘에서 별이 반짝였다.’",
-        "opts": [
-          "어제 밤에",
-          "하늘에서",
-          "별이",
-          "반짝였다"
-        ],
-        "a": 3,
-        "ex": "주어의 움직임이나 상태를 풀이하는 ‘반짝였다’가 서술어예요.",
-        "hint": "문장 끝에서 ‘어찌하다/어떠하다’를 나타내는 말을 고르세요."
-      },
-      {
-        "id": "d6-k16",
-        "type": "mc",
-        "q": "사자성어 ‘우왕좌왕(右往左往)’의 뜻은?",
-        "opts": [
-          "앞을 향해 힘차게 나아감",
-          "이리저리 왔다 갔다 하며 갈피를 못 잡음",
-          "서로 양보하고 도움",
-          "처음과 끝이 같음"
-        ],
-        "a": 1,
-        "ex": "오른쪽으로 갔다 왼쪽으로 갔다 하며 당황해 갈피를 못 잡는 모습이에요.",
-        "hint": "한자 ‘右(오른쪽)’와 ‘左(왼쪽)’를 떠올려 보세요."
-      },
-      {
-        "id": "d6-k17",
-        "type": "mc",
-        "q": "다음 중 ‘~로서(자격)’와 ‘~로써(수단)’의 쓰임이 바른 것은?",
-        "opts": [
-          "그는 학생으로써 열심히 공부한다.",
-          "대화로서 문제를 해결했다.",
-          "대장으로서 책임을 다했다.",
-          "칼로서 사과를 깎았다."
-        ],
-        "a": 2,
-        "ex": "신분·자격을 나타낼 때는 ‘-로서’, 도구·수단을 나타낼 때는 ‘-로써’를 써요.",
-        "hint": "자격인지 도구/수단인지 구분해 보세요."
-      },
-      {
-        "id": "d6-k18",
-        "type": "mc",
-        "q": "이야기에서 ‘배경’에 포함되지 않는 것은?",
-        "opts": [
-          "시간",
-          "장소",
-          "사건이 일어나는 환경",
-          "글을 쓴 출판사 이름"
-        ],
-        "a": 3,
-        "ex": "배경은 사건이 벌어지는 시간·장소·환경 등을 말해요.",
-        "hint": "이야기 속 장면과 관련 없는 항목을 고르세요."
-      },
-      {
-        "id": "d6-k19",
-        "type": "ox",
-        "q": "설명하는 글은 글쓴이의 개인적인 감정이나 주장을 설득하는 것이 가장 큰 목적이다.",
-        "a": false,
-        "ex": "정보를 알기 쉽게 전달하는 것이 설명문의 목적이고, 설득은 논설문의 목적이에요.",
-        "hint": "설명문과 논설문의 차이를 떠올려 보세요."
-      },
-      {
-        "id": "d6-k20",
-        "type": "mc",
-        "q": "다음 중 ‘바람이 속삭인다.’에 쓰인 표현 방법은?",
-        "opts": [
-          "의인법",
-          "직유법",
-          "대구법",
           "반복법"
         ],
-        "a": 0,
-        "ex": "사람이 아닌 바람을 사람처럼 ‘속삭인다’고 표현한 의인법이에요.",
-        "hint": "사람처럼 행동하게 표현했는지 보세요."
+        "a": 2,
+        "ex": "사람이 아닌 사물이나 동물에 사람의 행동이나 마음을 빗대는 방법이 의인법이에요.",
+        "hint": "사람처럼 행동하게 만든 표현인지 살펴보세요."
       },
       {
-        "id": "d6-k21",
+        "id": "d7-k11",
         "type": "mc",
-        "q": "‘가갸날’이 아니라 오늘날 한글을 기념하는 날의 이름은?",
+        "q": "‘내 마음은 호수처럼 맑다.’에 쓰인 비유법은?",
         "opts": [
-          "개천절",
-          "한글날",
-          "제헌절",
-          "삼일절"
+          "직유법",
+          "은유법",
+          "의인법",
+          "대구법"
+        ],
+        "a": 0,
+        "ex": "‘처럼’이라는 말로 직접 빗대었으므로 직유법이에요.",
+        "hint": "‘~처럼’, ‘~같이’ 같은 말이 있는지 찾아보세요."
+      },
+      {
+        "id": "d7-k12",
+        "type": "mc",
+        "q": "‘티끌 모아 태산’의 뜻으로 알맞은 것은?",
+        "opts": [
+          "작은 것도 꾸준히 모으면 큰 것이 된다.",
+          "큰일은 한 번에 끝내야 한다.",
+          "산은 높을수록 아름답다.",
+          "남의 돈을 탐내면 안 된다."
+        ],
+        "a": 0,
+        "ex": "작은 노력이나 재물도 모으면 큰 것이 된다는 뜻의 속담이에요.",
+        "hint": "티끌과 태산의 크기를 견주어 생각해 보세요."
+      },
+      {
+        "id": "d7-k13",
+        "type": "mc",
+        "q": "‘가는 말이 고와야 오는 말이 곱다.’의 뜻으로 알맞은 것은?",
+        "opts": [
+          "말은 많이 할수록 좋다.",
+          "남에게 좋게 말하면 나에게도 좋게 돌아온다.",
+          "말을 조용히 해야 한다.",
+          "여행을 자주 다녀야 한다."
         ],
         "a": 1,
-        "ex": "매년 10월 9일은 세종대왕의 훈민정음 반포를 기념하는 한글날이에요.",
-        "hint": "10월 9일 국경일을 떠올려 보세요."
+        "ex": "내가 한 말이 어떻게 되돌아오는지를 알려 주는 속담이에요.",
+        "hint": "내가 한 말과 남이 하는 말의 관계를 생각해 보세요."
       },
       {
-        "id": "d6-k22",
+        "id": "d7-k14",
         "type": "mc",
-        "q": "다음 중 고유어가 아닌 한자어는?",
+        "q": "사자성어 ‘십시일반(十匙一飯)’의 뜻으로 알맞은 것은?",
         "opts": [
-          "하늘",
-          "구름",
+          "여럿이 조금씩 힘을 보태면 큰 도움이 된다.",
+          "한 사람이 열 번 먹으면 한 끼가 된다.",
+          "밥은 열 숟가락이면 충분하다.",
+          "열 가지 음식을 한 상에 차린다."
+        ],
+        "a": 0,
+        "ex": "열 숟가락의 밥이 한 그릇이 된다는 뜻으로, 여러 사람이 조금씩 도우면 큰 힘이 된다는 말이에요.",
+        "hint": "숟가락과 밥그릇의 관계를 떠올려 보세요."
+      },
+      {
+        "id": "d7-k15",
+        "type": "mc",
+        "q": "다음 중 높임 표현이 바르게 쓰인 문장은?",
+        "opts": [
+          "할머니가 공원에 가셨다.",
+          "할머니께서 공원에 가셨다.",
+          "할머니께서 공원에 갔다.",
+          "할머니가 공원에 갔다."
+        ],
+        "a": 1,
+        "ex": "높임 표현에서는 ‘께서’와 ‘가셨다’를 함께 써요.",
+        "hint": "높임을 나타내는 조사와 동사를 짝지어 보세요."
+      },
+      {
+        "id": "d7-k16",
+        "type": "ox",
+        "q": "문단에서 중심 문장은 보통 첫머리에 오는 경우가 많다.",
+        "a": true,
+        "ex": "설명하는 글은 중심 문장이 첫머리에 오는 경우가 많아요.",
+        "hint": "문단의 첫부분을 살펴보세요."
+      },
+      {
+        "id": "d7-k17",
+        "type": "mc",
+        "q": "다음 중 고유어는?",
+        "opts": [
           "도서관",
-          "바람"
+          "학교",
+          "하늘",
+          "교실"
         ],
         "a": 2,
-        "ex": "‘도서관(圖書館)’은 한자에서 온 한자어이고 나머지는 우리 고유어예요.",
-        "hint": "한자로 적을 수 있는 낱말을 찾아보세요."
+        "ex": "‘하늘’은 순우리말 고유어이고, 도서관·학교·교실은 한자어예요.",
+        "hint": "한자로 된 말이 아닌 순우리말을 찾아보세요."
       },
       {
-        "id": "d6-k23",
+        "id": "d7-k18",
         "type": "mc",
-        "q": "‘소 잃고 외양간 고친다.’와 가장 비슷한 뜻은?",
+        "q": "‘넓다’의 반대말은?",
         "opts": [
-          "미리 준비하는 것이 좋다.",
-          "일이 이미 잘못된 뒤에야 뒤늦게 수습한다.",
-          "작은 일에도 최선을 다한다.",
-          "친구를 돕는 것이 중요하다."
+          "길다",
+          "좁다",
+          "짧다",
+          "낮다"
         ],
         "a": 1,
-        "ex": "이미 피해가 생긴 뒤에 뒤늦게 대비한다는 뜻의 속담이에요.",
-        "hint": "소를 잃은 시점을 생각해 보세요."
+        "ex": "‘넓다’의 반대말은 ‘좁다’예요.",
+        "hint": "길이의 반대가 아니라 너비의 반대를 생각하세요."
       },
       {
-        "id": "d6-k24",
+        "id": "d7-k19",
         "type": "mc",
-        "q": "다음 중 겹받침 발음이 바른 것은?",
+        "q": "뒤에 오는 내용이 앞의 내용과 반대될 때 쓰는 접속어는?",
         "opts": [
-          "닭[달]",
-          "흙[흑]",
-          "삶[삭]",
-          "여덟[여덥]"
+          "그래서",
+          "그러나",
+          "그리고",
+          "왜냐하면"
         ],
         "a": 1,
-        "ex": "‘흙’은 [흑], ‘닭’은 [닥], ‘삶’은 [삼], ‘여덟’은 [여덜]로 발음해요.",
-        "hint": "일상에서 자연스럽게 소리 내어 읽어 보세요."
+        "ex": "‘그러나’는 앞뒤 내용이 반대될 때 쓰는 접속어예요.",
+        "hint": "앞뒤 문장이 서로 반대인지 살펴보세요."
       },
       {
-        "id": "d6-k25",
+        "id": "d7-k20",
         "type": "mc",
-        "q": "글을 요약할 때 가장 알맞은 태도는?",
+        "q": "‘너 어디에 가니(   )’에 들어갈 문장 부호는?",
         "opts": [
-          "모든 문장을 그대로 베껴 쓴다.",
-          "중요한 내용과 중심 생각 위주로 간추린다.",
-          "가장 재미있는 문장 하나만 남긴다.",
-          "내 상상을 많이 덧붙인다."
+          ".",
+          "?",
+          "!",
+          ","
         ],
         "a": 1,
-        "ex": "중심 내용을 중심으로 간결하고 정확하게 줄이는 것이 요약이에요.",
-        "hint": "요약의 핵심 원칙을 떠올려 보세요."
+        "ex": "묻는 말 끝에는 물음표(?)를 써요.",
+        "hint": "대답을 기다리는 말인지 생각해 보세요."
+      },
+      {
+        "id": "d7-k21",
+        "type": "mc",
+        "q": "다음 중 띄어쓰기가 바른 문장은?",
+        "opts": [
+          "나는 학교에 간다.",
+          "나는 학교에간다.",
+          "나 는 학교에 간다.",
+          "나는학교 에 간다."
+        ],
+        "a": 0,
+        "ex": "‘나는’, ‘학교에’, ‘간다.’처럼 낱말 사이를 띄어 써요.",
+        "hint": "낱말이 어디서 시작하고 끝나는지 찾아보세요."
+      },
+      {
+        "id": "d7-k22",
+        "type": "ox",
+        "q": "이야기에서 사건이 일어난 장소와 시간을 ‘배경’이라고 한다.",
+        "a": true,
+        "ex": "이야기의 배경은 사건이 일어난 시간과 장소를 아울러 이르는 말이에요.",
+        "hint": "인물, 사건과 함께 이야기의 기본 요소를 떠올려 보세요."
+      },
+      {
+        "id": "d7-k23",
+        "type": "mc",
+        "q": "다음 중 낱말의 뜻이 바르게 설명된 것은?",
+        "opts": [
+          "‘약속’은 서로 지키기로 정한 일이다.",
+          "‘자랑’은 남을 돕는 일이다.",
+          "‘화해’는 서로 싸우는 일이다.",
+          "‘양보’는 자기 것을 더 많이 갖는 일이다."
+        ],
+        "a": 0,
+        "ex": "약속은 서로 지키기로 정한 일이에요.",
+        "hint": "각 낱말의 실제 뜻을 하나씩 떠올려 보세요."
+      },
+      {
+        "id": "d7-k24",
+        "type": "mc",
+        "q": "다음 중 소리를 흉내 낸 말(의성어)은?",
+        "opts": [
+          "뽀드득",
+          "반짝반짝",
+          "아장아장",
+          "데굴데굴"
+        ],
+        "a": 0,
+        "ex": "‘뽀드득’은 눈을 밟는 소리를 흉내 낸 의성어예요.",
+        "hint": "귀로 들을 수 있는 소리인지, 움직이는 모습인지 구별하세요."
+      },
+      {
+        "id": "d7-k25",
+        "type": "mc",
+        "q": "‘발이 넓다’의 뜻으로 알맞은 것은?",
+        "opts": [
+          "아는 사람이 많다.",
+          "발이 크다.",
+          "걸음을 빨리 걷는다.",
+          "집이 넓다."
+        ],
+        "a": 0,
+        "ex": "‘발이 넓다’는 아는 사람이 많다는 뜻이에요.",
+        "hint": "사람들과의 관계를 나타내는 관용 표현이에요."
       }
     ],
     "english": [
       {
-        "id": "d6-e1",
+        "id": "d7-e1",
         "type": "mc",
-        "q": "빈칸에 알맞은 말은?\n(   ) your sister like ice cream?",
+        "q": "빈칸에 알맞은 말은?\n(   ) your brother like soccer?",
         "opts": [
           "Do",
           "Does",
@@ -1570,53 +1587,98 @@ var BANK = {
           "Are"
         ],
         "a": 1,
-        "ex": "주어 ‘your sister’는 3인칭 단수이고 일반동사 ‘like’가 있으므로 Does를 써요.",
-        "hint": "주어가 3인칭 단수(she/he)인지 확인하세요.",
-        "sayAfter": "Does your sister like ice cream?"
+        "ex": "주어 your brother는 3인칭 단수이고 일반동사 like가 있으므로 Does를 써요.",
+        "hint": "주어가 한 사람인지 확인하세요.",
+        "sayAfter": "Does your brother like soccer?"
       },
       {
-        "id": "d6-e2",
+        "id": "d7-e2",
         "type": "ox",
-        "q": "‘He don’t watch TV at night.’는 문법적으로 올바른 문장이다.",
-        "a": false,
-        "ex": "3인칭 단수 주어 He 뒤에는 don’t가 아니라 doesn’t를 써야 해요.",
-        "hint": "주어 He에 맞는 부정 조동사를 떠올려 보세요.",
-        "sayAfter": "He doesn't watch TV at night."
+        "q": "‘She doesn’t like fish.’는 문법적으로 올바른 문장이다.",
+        "a": true,
+        "ex": "3인칭 단수 주어 She 뒤에는 doesn’t를 써서 ‘She doesn’t like fish.’가 맞아요.",
+        "hint": "주어 She에 어울리는 부정 조동사를 확인하세요.",
+        "sayAfter": "She doesn't like fish."
       },
       {
-        "id": "d6-e3",
+        "id": "d7-e3",
         "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nI want (   ) visit Jeju Island this winter.",
+        "q": "빈칸에 알맞은 말은?\nLook! The cat (   ) up the tree now.",
         "opts": [
-          "to",
-          "for",
-          "at",
-          "in"
+          "climb",
+          "climbs",
+          "is climbing",
+          "climbed"
         ],
-        "a": 0,
-        "ex": "‘want to + 동사원형’은 ‘~하고 싶다’라는 표현이에요.",
-        "hint": "want 뒤에 동사가 올 때 쓰는 말을 기억하세요.",
-        "sayAfter": "I want to visit Jeju Island this winter."
+        "a": 2,
+        "ex": "‘Look!’과 ‘now’가 있으므로 지금 하고 있는 일을 나타내는 is climbing을 써요.",
+        "hint": "지금 하고 있는 일을 나타내는 be동사 + 동사-ing를 떠올리세요.",
+        "sayAfter": "Look! The cat is climbing up the tree now."
       },
       {
-        "id": "d6-e4",
+        "id": "d7-e4",
         "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nThis game is the (   ) interesting of all.",
+        "q": "빈칸에 알맞은 말은?\nWe have lunch (   ) 12:30.",
         "opts": [
-          "more",
-          "most",
-          "very",
-          "much"
+          "in",
+          "on",
+          "at",
+          "by"
+        ],
+        "a": 2,
+        "ex": "시각 앞에는 at을 써요.",
+        "hint": "시계에 나오는 시간 앞에 쓰는 전치사를 떠올리세요.",
+        "sayAfter": "We have lunch at 12:30."
+      },
+      {
+        "id": "d7-e5",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nMy birthday is (   ) Sunday.",
+        "opts": [
+          "in",
+          "on",
+          "at",
+          "to"
         ],
         "a": 1,
-        "ex": "3음절 이상 긴 형용사의 최상급은 ‘the most + 형용사’로 만들어요.",
-        "hint": "‘of all’이 보이면 최상급 표현을 떠올리세요.",
-        "sayAfter": "This game is the most interesting of all."
+        "ex": "요일 앞에는 on을 써요.",
+        "hint": "요일이나 날짜 앞에 쓰는 전치사를 기억하세요.",
+        "sayAfter": "My birthday is on Sunday."
       },
       {
-        "id": "d6-e5",
+        "id": "d7-e6",
         "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nHow (   ) milk is in the bottle?",
+        "q": "빈칸에 알맞은 말은?\nThe dog is (   ) the table. (탁자 아래에)",
+        "opts": [
+          "on",
+          "in",
+          "under",
+          "at"
+        ],
+        "a": 2,
+        "ex": "‘~아래에’는 under예요.",
+        "hint": "물체의 위치를 나타내는 전치사를 그림으로 그려 보세요.",
+        "sayAfter": "The dog is under the table."
+      },
+      {
+        "id": "d7-e7",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nHow (   ) eggs are there in the box?",
+        "opts": [
+          "much",
+          "many",
+          "old",
+          "long"
+        ],
+        "a": 1,
+        "ex": "셀 수 있는 명사 eggs의 수를 물을 때는 How many를 써요.",
+        "hint": "달걀을 하나, 둘 셀 수 있는지 생각해 보세요.",
+        "sayAfter": "How many eggs are there in the box?"
+      },
+      {
+        "id": "d7-e8",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nHow (   ) sugar is in the jar?",
         "opts": [
           "many",
           "much",
@@ -1624,158 +1686,14 @@ var BANK = {
           "tall"
         ],
         "a": 1,
-        "ex": "milk(우유)처럼 셀 수 없는 명사의 양을 물을 때는 How much를 써요.",
-        "hint": "우유를 하나, 둘로 셀 수 있는지 생각해 보세요.",
-        "sayAfter": "How much milk is in the bottle?"
+        "ex": "셀 수 없는 명사 sugar의 양을 물을 때는 How much를 써요.",
+        "hint": "설탕을 하나, 둘 셀 수 있는지 생각해 보세요.",
+        "sayAfter": "How much sugar is in the jar?"
       },
       {
-        "id": "d6-e6",
+        "id": "d7-e9",
         "type": "mc",
-        "q": "‘그녀는 어제 공원에 갔다.’를 바르게 나타낸 것은?",
-        "opts": [
-          "She go to the park yesterday.",
-          "She goes to the park yesterday.",
-          "She went to the park yesterday.",
-          "She going to the park yesterday."
-        ],
-        "a": 2,
-        "ex": "yesterday(어제)가 있으므로 go의 과거형 went를 써야 해요.",
-        "hint": "시간 표현 yesterday에 맞는 동사 시제를 고르세요.",
-        "sayAfter": "She went to the park yesterday."
-      },
-      {
-        "id": "d6-e7",
-        "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nDon’t (   ) late for class.",
-        "opts": [
-          "is",
-          "are",
-          "be",
-          "being"
-        ],
-        "a": 2,
-        "ex": "부정 명령문 ‘Don’t’ 뒤에는 반드시 동사원형(be)을 써요.",
-        "hint": "Don’t 뒤에는 어떤 형태가 오나요?",
-        "sayAfter": "Don't be late for class."
-      },
-      {
-        "id": "d6-e8",
-        "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nHow (   ) apples did you buy?",
-        "opts": [
-          "much",
-          "many",
-          "old",
-          "often"
-        ],
-        "a": 1,
-        "ex": "apples(사과들)처럼 셀 수 있는 복수 명사에는 How many를 써요.",
-        "hint": "셀 수 있는 명사에 쓰는 의문사를 고르세요.",
-        "sayAfter": "How many apples did you buy?"
-      },
-      {
-        "id": "d6-e9",
-        "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nMy birthday is (   ) July.",
-        "opts": [
-          "at",
-          "on",
-          "in",
-          "to"
-        ],
-        "a": 2,
-        "ex": "달(month) 이름 앞에는 전치사 in을 써요.",
-        "hint": "월(달) 앞에 쓰는 전치사를 떠올려 보세요.",
-        "sayAfter": "My birthday is in July."
-      },
-      {
-        "id": "d6-e10",
-        "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nWe have a test (   ) Monday.",
-        "opts": [
-          "in",
-          "on",
-          "at",
-          "by"
-        ],
-        "a": 1,
-        "ex": "요일 앞에는 전치사 on을 써요.",
-        "hint": "요일과 날짜 앞에 쓰는 전치사예요.",
-        "sayAfter": "We have a test on Monday."
-      },
-      {
-        "id": "d6-e11",
-        "type": "mc",
-        "q": "‘그는 키가 나보다 크다.’에서 빈칸에 알맞은 말은?\nHe is (   ) than me.",
-        "opts": [
-          "tall",
-          "taller",
-          "tallest",
-          "more tall"
-        ],
-        "a": 1,
-        "ex": "than(~보다)이 있으므로 비교급 taller를 써요.",
-        "hint": "짧은 형용사의 비교급 어미를 확인하세요.",
-        "sayAfter": "He is taller than me."
-      },
-      {
-        "id": "d6-e12",
-        "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nThere (   ) two cats under the table.",
-        "opts": [
-          "is",
-          "are",
-          "am",
-          "was"
-        ],
-        "a": 1,
-        "ex": "뒤에 복수 명사 ‘two cats’가 있으므로 There are를 써요.",
-        "hint": "고양이가 한 마리인지 두 마리인지 보세요.",
-        "sayAfter": "There are two cats under the table."
-      },
-      {
-        "id": "d6-e13",
-        "type": "ox",
-        "q": "‘What time do you get up?’은 ‘몇 시에 일어나니?’라는 뜻이다.",
-        "a": true,
-        "ex": "맞아요! ‘What time’으로 시각을 물을 수 있어요.",
-        "hint": "What time의 뜻을 확인해 보세요.",
-        "sayAfter": "What time do you get up?"
-      },
-      {
-        "id": "d6-e14",
-        "type": "mc",
-        "q": "빈칸에 알맞은 대명사는?\nThis is my brother. I like (   ).",
-        "opts": [
-          "he",
-          "him",
-          "his",
-          "she"
-        ],
-        "a": 1,
-        "ex": "동사 like의 목적어 자리이므로 목적격 him을 써요.",
-        "hint": "동사 뒤 목적어 자리의 대명사 형태를 고르세요.",
-        "sayAfter": "This is my brother. I like him."
-      },
-      {
-        "id": "d6-e15",
-        "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nLook! Minho (   ) soccer now.",
-        "opts": [
-          "play",
-          "plays",
-          "is playing",
-          "played"
-        ],
-        "a": 2,
-        "ex": "Look! / now가 있으므로 현재진행형(is playing)이 자연스러워요.",
-        "hint": "지금 이 순간 일어나는 일을 말할 때의 시제예요.",
-        "sayAfter": "Look! Minho is playing soccer now."
-      },
-      {
-        "id": "d6-e16",
-        "type": "mc",
-        "q": "‘나는 그 숙제를 끝내지 못했다.’의 빈칸에 알맞은 말은?\nI (   ) finish the homework yesterday.",
+        "q": "‘나는 어제 축구를 하지 않았다.’의 빈칸에 알맞은 말은?\nI (   ) play soccer yesterday.",
         "opts": [
           "don’t",
           "doesn’t",
@@ -1783,98 +1701,164 @@ var BANK = {
           "wasn’t"
         ],
         "a": 2,
-        "ex": "과거 시제(yesterday)의 일반동사 부정문은 didn’t + 동사원형이에요.",
-        "hint": "yesterday가 있는 일반동사 부정 조동사를 고르세요.",
-        "sayAfter": "I didn't finish the homework yesterday."
+        "ex": "yesterday가 있으므로 과거의 부정을 나타내는 didn’t를 써요.",
+        "hint": "시간 표현 yesterday에 맞는 시제를 고르세요.",
+        "sayAfter": "I didn't play soccer yesterday."
       },
       {
-        "id": "d6-e17",
+        "id": "d7-e10",
         "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nCan you help (   )?",
+        "q": "‘그는 어제 도서관에 갔다.’를 바르게 나타낸 것은?",
         "opts": [
-          "I",
-          "my",
-          "me",
-          "mine"
+          "He go to the library yesterday.",
+          "He goes to the library yesterday.",
+          "He went to the library yesterday.",
+          "He going to the library yesterday."
         ],
         "a": 2,
-        "ex": "동사 help 뒤의 목적어 자리이므로 me를 써요.",
-        "hint": "‘나를’에 해당하는 영어 단어예요.",
-        "sayAfter": "Can you help me?"
+        "ex": "yesterday가 있으므로 go의 과거형 went를 써야 해요.",
+        "hint": "동사 go의 과거형을 떠올려 보세요.",
+        "sayAfter": "He went to the library yesterday."
       },
       {
-        "id": "d6-e18",
+        "id": "d7-e11",
         "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nTurn (   ) the light when you leave.",
+        "q": "빈칸에 알맞은 대명사는?\nThis is my sister. I like (   ).",
         "opts": [
-          "off",
-          "in",
-          "at",
-          "under"
-        ],
-        "a": 0,
-        "ex": "‘turn off’는 불이나 기계를 ‘끄다’라는 뜻이에요.",
-        "hint": "방을 나갈 때 불을 어떻게 해야 할까요?",
-        "sayAfter": "Turn off the light when you leave."
-      },
-      {
-        "id": "d6-e19",
-        "type": "mc",
-        "q": "다음 중 ‘가장 빠른’을 뜻하는 최상급은?",
-        "opts": [
-          "fast",
-          "faster",
-          "fastest",
-          "more fast"
-        ],
-        "a": 2,
-        "ex": "1음절 형용사 fast의 최상급은 fastest예요.",
-        "hint": "‘-er’와 ‘-est’의 차이를 보세요.",
-        "sayAfter": "fastest"
-      },
-      {
-        "id": "d6-e20",
-        "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nThe bank is (   ) the post office and the school.",
-        "opts": [
-          "between",
-          "under",
-          "on",
-          "at"
-        ],
-        "a": 0,
-        "ex": "‘between A and B’는 ‘A와 B 사이에’라는 뜻이에요.",
-        "hint": "‘A and B’와 짝을 이루는 전치사를 고르세요.",
-        "sayAfter": "The bank is between the post office and the school."
-      },
-      {
-        "id": "d6-e21",
-        "type": "mc",
-        "q": "‘그는 의사이다.’를 의문문으로 바르게 바꾼 것은?",
-        "opts": [
-          "Does he a doctor?",
-          "Is he a doctor?",
-          "Do he a doctor?",
-          "Are he a doctor?"
+          "she",
+          "her",
+          "hers",
+          "he"
         ],
         "a": 1,
-        "ex": "be동사가 있는 문장의 의문문은 be동사(Is)를 주어 앞으로 보내요.",
-        "hint": "명사(doctor) 앞에는 일반동사가 아니라 be동사예요.",
-        "sayAfter": "Is he a doctor?"
+        "ex": "동사 뒤 목적어 자리에는 목적격 대명사 her를 써요.",
+        "hint": "동사 뒤에는 ‘~를’에 해당하는 목적격 대명사가 와요.",
+        "sayAfter": "This is my sister. I like her."
       },
       {
-        "id": "d6-e22",
-        "type": "ox",
-        "q": "‘She have a blue bike.’는 문법적으로 맞는 문장이다.",
-        "a": false,
-        "ex": "3인칭 단수 주어 She 뒤에는 have가 아니라 has를 써야 해요.",
-        "hint": "She와 짝을 이루는 동사를 확인하세요.",
-        "sayAfter": "She has a blue bike."
-      },
-      {
-        "id": "d6-e23",
+        "id": "d7-e12",
         "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nI’m good (   ) playing basketball.",
+        "q": "빈칸에 알맞은 말은?\nThere (   ) three books on the desk.",
+        "opts": [
+          "is",
+          "are",
+          "am",
+          "be"
+        ],
+        "a": 1,
+        "ex": "뒤에 오는 명사가 복수(three books)이므로 are를 써요.",
+        "hint": "뒤에 오는 명사가 하나인지 여럿인지 세어 보세요.",
+        "sayAfter": "There are three books on the desk."
+      },
+      {
+        "id": "d7-e13",
+        "type": "mc",
+        "q": "‘그는 가수이다.’를 의문문으로 바르게 바꾼 것은?",
+        "opts": [
+          "Does he a singer?",
+          "Is he a singer?",
+          "Do he a singer?",
+          "Are he a singer?"
+        ],
+        "a": 1,
+        "ex": "be동사가 있는 문장은 be동사를 맨 앞으로 보내 의문문을 만들어요.",
+        "hint": "‘~이다’를 나타내는 be동사를 주어 앞으로 옮겨요.",
+        "sayAfter": "Is he a singer?"
+      },
+      {
+        "id": "d7-e14",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nThis is (   ) pencil. (그녀의)",
+        "opts": [
+          "she",
+          "her",
+          "hers",
+          "him"
+        ],
+        "a": 1,
+        "ex": "명사 앞에서 ‘그녀의’를 나타내려면 소유격 her를 써요.",
+        "hint": "명사 바로 앞에는 소유격을 써요.",
+        "sayAfter": "This is her pencil."
+      },
+      {
+        "id": "d7-e15",
+        "type": "mc",
+        "q": "다음 중 ‘가장 큰’을 뜻하는 표현은?",
+        "opts": [
+          "big",
+          "bigger",
+          "biggest",
+          "more big"
+        ],
+        "a": 2,
+        "ex": "1음절 형용사 big의 최상급은 biggest예요.",
+        "hint": "여럿 중에서 ‘가장 ~한’은 최상급으로 나타내요.",
+        "sayAfter": "biggest"
+      },
+      {
+        "id": "d7-e16",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nLet’s (   ) basketball after school.",
+        "opts": [
+          "play",
+          "plays",
+          "played",
+          "playing"
+        ],
+        "a": 0,
+        "ex": "‘Let’s + 동사원형’은 ‘~하자’라는 뜻이에요.",
+        "hint": "Let’s 뒤에는 동사가 어떤 모양으로 오는지 기억하세요.",
+        "sayAfter": "Let's play basketball after school."
+      },
+      {
+        "id": "d7-e17",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nTurn (   ) the TV. It’s time to sleep.",
+        "opts": [
+          "on",
+          "off",
+          "up",
+          "in"
+        ],
+        "a": 1,
+        "ex": "‘끄다’는 turn off예요.",
+        "hint": "잘 때는 TV를 켜는 것인지 끄는 것인지 생각하세요.",
+        "sayAfter": "Turn off the TV. It's time to sleep."
+      },
+      {
+        "id": "d7-e18",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nI want (   ) eat an apple.",
+        "opts": [
+          "to",
+          "for",
+          "at",
+          "of"
+        ],
+        "a": 0,
+        "ex": "‘~하고 싶다’는 want to + 동사원형이에요.",
+        "hint": "want 뒤에 동사가 올 때 쓰는 말을 떠올리세요.",
+        "sayAfter": "I want to eat an apple."
+      },
+      {
+        "id": "d7-e19",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nThe hospital is (   ) the bank and the school.",
+        "opts": [
+          "under",
+          "between",
+          "at",
+          "on"
+        ],
+        "a": 1,
+        "ex": "‘A와 B 사이에’는 between A and B예요.",
+        "hint": "두 곳 사이에 있다는 뜻을 가진 전치사를 찾으세요.",
+        "sayAfter": "The hospital is between the bank and the school."
+      },
+      {
+        "id": "d7-e20",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nI’m good (   ) drawing.",
         "opts": [
           "in",
           "on",
@@ -1882,1062 +1866,1108 @@ var BANK = {
           "to"
         ],
         "a": 2,
-        "ex": "‘be good at ~’은 ‘~을 잘하다’라는 숙어예요.",
-        "hint": "‘~에 능숙하다’의 전치사 짝을 기억하세요.",
-        "sayAfter": "I'm good at playing basketball."
+        "ex": "‘~을 잘하다’는 be good at이에요.",
+        "hint": "‘잘하다’와 함께 쓰는 전치사를 기억하세요.",
+        "sayAfter": "I'm good at drawing."
       },
       {
-        "id": "d6-e24",
+        "id": "d7-e21",
         "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nLet’s (   ) a movie this Saturday.",
+        "q": "영어 ‘winter’의 뜻은?",
         "opts": [
-          "watch",
-          "watches",
-          "watched",
-          "watching"
-        ],
-        "a": 0,
-        "ex": "‘Let’s’ 뒤에는 동사원형이 와요.",
-        "hint": "‘~하자’ 뒤의 동사 형태를 확인하세요.",
-        "sayAfter": "Let's watch a movie this Saturday."
-      },
-      {
-        "id": "d6-e25",
-        "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nWhere (   ) you go last weekend?",
-        "opts": [
-          "do",
-          "does",
-          "did",
-          "are"
+          "여름",
+          "가을",
+          "겨울",
+          "봄"
         ],
         "a": 2,
-        "ex": "지난 주말(last weekend)이므로 과거 의문문 조동사 did를 써요.",
-        "hint": "last weekend는 과거 시제예요.",
-        "sayAfter": "Where did you go last weekend?"
+        "ex": "winter는 ‘겨울’이에요.",
+        "hint": "계절을 나타내는 낱말이에요.",
+        "say": "winter",
+        "sayAfter": "winter"
+      },
+      {
+        "id": "d7-e22",
+        "type": "mc",
+        "q": "다음 중 ‘화요일’을 뜻하는 영어 단어는?",
+        "opts": [
+          "Monday",
+          "Tuesday",
+          "Friday",
+          "Sunday"
+        ],
+        "a": 1,
+        "ex": "Tuesday는 ‘화요일’이에요.",
+        "hint": "요일 이름을 하나씩 떠올려 보세요.",
+        "sayAfter": "Tuesday"
+      },
+      {
+        "id": "d7-e23",
+        "type": "ox",
+        "q": "‘What time is it?’은 ‘몇 시야?’라는 뜻이다.",
+        "a": true,
+        "ex": "시간을 물을 때 쓰는 표현이에요.",
+        "hint": "time이 ‘시간’이라는 뜻이에요.",
+        "sayAfter": "What time is it?"
+      },
+      {
+        "id": "d7-e24",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nI go to school (   ) bus.",
+        "opts": [
+          "in",
+          "on",
+          "by",
+          "at"
+        ],
+        "a": 2,
+        "ex": "교통수단 앞에는 by를 써요.",
+        "hint": "교통수단을 나타내는 전치사를 떠올리세요.",
+        "sayAfter": "I go to school by bus."
+      },
+      {
+        "id": "d7-e25",
+        "type": "mc",
+        "q": "‘감사합니다.’에 대한 대답으로 알맞은 것은?",
+        "opts": [
+          "You’re welcome.",
+          "I’m sorry.",
+          "See you.",
+          "Good night."
+        ],
+        "a": 0,
+        "ex": "‘천만에요’는 You’re welcome이에요.",
+        "hint": "고맙다는 말을 들었을 때 하는 인사예요.",
+        "sayAfter": "You're welcome."
       }
     ],
     "math": [
       {
-        "id": "d6-m1",
+        "id": "d7-m1",
         "type": "mc",
-        "q": "다음을 계산하면 얼마일까요?\n48 - (12 + 6) ÷ 3 × 4",
+        "q": "6과 8의 최소공배수는 얼마일까요?",
         "opts": [
-          "20",
+          "18",
           "24",
-          "28",
+          "32",
+          "48"
+        ],
+        "a": 1,
+        "ex": "6의 배수는 6, 12, 18, 24…이고 8의 배수는 8, 16, 24…예요. 처음 만나는 24가 최소공배수예요.",
+        "hint": "두 수의 배수를 작은 것부터 차례로 적어 보세요."
+      },
+      {
+        "id": "d7-m2",
+        "type": "mc",
+        "q": "4와 10의 최소공배수는 얼마일까요?",
+        "opts": [
+          "14",
+          "20",
+          "30",
           "40"
         ],
         "a": 1,
-        "ex": "① 괄호 12+6=18 → ② 18÷3=6 → ③ 6×4=24 → ④ 48-24=24예요.",
-        "hint": "괄호 → 나눗셈/곱셈(왼쪽부터) → 뺄셈 순서로 푸세요."
+        "ex": "4의 배수와 10의 배수에서 처음으로 만나는 수는 20이에요.",
+        "hint": "4의 배수와 10의 배수를 나란히 적어 보세요."
       },
       {
-        "id": "d6-m2",
+        "id": "d7-m3",
         "type": "mc",
-        "q": "윗변 6cm, 아랫변 10cm, 높이 5cm인 사다리꼴의 넓이는?",
+        "q": "12와 16의 최대공약수는 얼마일까요?",
         "opts": [
-          "30cm²",
-          "40cm²",
-          "50cm²",
-          "80cm²"
-        ],
-        "a": 1,
-        "ex": "사다리꼴 넓이 = (윗변+아랫변)×높이÷2 = (6+10)×5÷2 = 40cm²예요.",
-        "hint": "(윗변+아랫변)×높이÷2 공식을 쓰세요."
-      },
-      {
-        "id": "d6-m3",
-        "type": "mc",
-        "q": "밑변이 12cm, 높이가 7cm인 삼각형의 넓이는?",
-        "opts": [
-          "38cm²",
-          "42cm²",
-          "48cm²",
-          "84cm²"
-        ],
-        "a": 1,
-        "ex": "삼각형 넓이 = 12×7÷2 = 42cm²예요.",
-        "hint": "평행사변형 넓이의 절반이므로 2로 나누는 걸 잊지 마세요."
-      },
-      {
-        "id": "d6-m4",
-        "type": "mc",
-        "q": "18과 24의 최대공약수는 얼마일까요?",
-        "opts": [
-          "3",
+          "2",
+          "4",
           "6",
-          "8",
-          "12"
+          "8"
         ],
         "a": 1,
-        "ex": "18=2×3², 24=2³×3이므로 최대공약수는 2×3=6이에요.",
-        "hint": "두 수를 공통으로 나누는 가장 큰 수를 찾으세요."
+        "ex": "12와 16을 모두 나누어떨어지게 하는 가장 큰 수는 4예요.",
+        "hint": "두 수를 공통으로 나눌 수 있는 가장 큰 수를 찾으세요."
       },
       {
-        "id": "d6-m5",
+        "id": "d7-m4",
         "type": "mc",
-        "q": "12와 18의 최소공배수는 얼마일까요?",
+        "q": "18/24를 기약분수로 나타내면?",
         "opts": [
-          "24",
-          "36",
-          "48",
-          "72"
-        ],
-        "a": 1,
-        "ex": "12의 배수(12,24,36...)와 18의 배수(18,36...) 중 가장 작은 공배수는 36이에요.",
-        "hint": "두 수의 배수를 나열해 처음 만나는 수를 찾으세요."
-      },
-      {
-        "id": "d6-m6",
-        "type": "mc",
-        "q": "3/4 + 5/6 을 계산해 기약분수로 나타내면?",
-        "opts": [
-          "1과 5/12",
-          "1과 7/12",
-          "1과 1/2",
-          "1과 3/4"
-        ],
-        "a": 1,
-        "ex": "통분하면 9/12 + 10/12 = 19/12 = 1과 7/12예요.",
-        "hint": "분모 4와 6의 최소공배수 12로 통분하세요."
-      },
-      {
-        "id": "d6-m7",
-        "type": "mc",
-        "q": "4.85 + 2.37 은 얼마일까요?",
-        "opts": [
-          "7.12",
-          "7.22",
-          "7.32",
-          "6.22"
-        ],
-        "a": 1,
-        "ex": "소수점을 맞추어 더하면 4.85+2.37 = 7.22예요.",
-        "hint": "소수 둘째 자리부터 받아올림하며 더하세요."
-      },
-      {
-        "id": "d6-m8",
-        "type": "mc",
-        "q": "전체 학생 25명 중 15명이 안경을 씁니다. 안경을 쓰는 학생은 전체의 몇 %인가요?",
-        "opts": [
-          "40%",
-          "50%",
-          "60%",
-          "75%"
-        ],
-        "a": 2,
-        "ex": "15/25 = 60/100 = 60%예요.",
-        "hint": "분모를 100으로 만들어 백분율을 구해 보세요."
-      },
-      {
-        "id": "d6-m9",
-        "type": "mc",
-        "q": "평행사변형의 밑변이 11cm, 높이가 8cm일 때 넓이는?",
-        "opts": [
-          "44cm²",
-          "78cm²",
-          "88cm²",
-          "96cm²"
-        ],
-        "a": 2,
-        "ex": "평행사변형 넓이 = 밑변×높이 = 11×8 = 88cm²예요.",
-        "hint": "평행사변형은 직사각형처럼 2로 나누지 않아요."
-      },
-      {
-        "id": "d6-m10",
-        "type": "mc",
-        "q": "24/36 을 기약분수로 나타내면?",
-        "opts": [
-          "1/2",
           "2/3",
           "3/4",
-          "4/6"
+          "4/5",
+          "6/8"
         ],
         "a": 1,
-        "ex": "분자·분모를 최대공약수 12로 나누면 2/3가 돼요.",
-        "hint": "분자와 분모를 12로 나누어 보세요."
+        "ex": "분자와 분모를 최대공약수 6으로 나누면 3/4이에요.",
+        "hint": "분자와 분모를 같은 수로 더 이상 나눌 수 없을 때까지 나누세요."
       },
       {
-        "id": "d6-m11",
+        "id": "d7-m5",
         "type": "mc",
-        "q": "0.625 를 기약분수로 바르게 나타낸 것은?",
+        "q": "15/25를 기약분수로 나타내면?",
         "opts": [
-          "3/8",
-          "5/8",
-          "7/8",
-          "3/4"
-        ],
-        "a": 1,
-        "ex": "625/1000을 125로 약분하면 5/8이에요.",
-        "hint": "1000분의 625를 25나 125로 약분해 보세요."
-      },
-      {
-        "id": "d6-m12",
-        "type": "mc",
-        "q": "어떤 수에 7을 곱하고 5를 뺐더니 58이 되었습니다. 어떤 수는?",
-        "opts": [
-          "7",
-          "8",
-          "9",
-          "10"
-        ],
-        "a": 2,
-        "ex": "거꾸로 계산하면 (58+5)÷7 = 63÷7 = 9예요.",
-        "hint": "마지막 연산부터 거꾸로 되돌아가 보세요."
-      },
-      {
-        "id": "d6-m13",
-        "type": "mc",
-        "q": "두 대각선의 길이가 8cm, 12cm인 마름모의 넓이는?",
-        "opts": [
-          "40cm²",
-          "48cm²",
-          "64cm²",
-          "96cm²"
-        ],
-        "a": 1,
-        "ex": "마름모 넓이 = (한 대각선×다른 대각선)÷2 = 8×12÷2 = 48cm²예요.",
-        "hint": "두 대각선을 곱한 뒤 2로 나누세요."
-      },
-      {
-        "id": "d6-m14",
-        "type": "mc",
-        "q": "버스 1대가 12분마다, 지하철이 15분마다 출발합니다. 오전 8시에 함께 출발했다면 다음 동시 출발 시각은?",
-        "opts": [
-          "8시 45분",
-          "9시 00분",
-          "9시 15분",
-          "9시 30분"
-        ],
-        "a": 1,
-        "ex": "12와 15의 최소공배수는 60이므로 60분 뒤인 오전 9시에 다시 함께 출발해요.",
-        "hint": "12와 15의 최소공배수를 구해 보세요."
-      },
-      {
-        "id": "d6-m15",
-        "type": "mc",
-        "q": "직각삼각형에서 한 예각이 37°일 때, 다른 예각은 몇 도인가요?",
-        "opts": [
-          "43°",
-          "53°",
-          "57°",
-          "63°"
-        ],
-        "a": 1,
-        "ex": "삼각형 내각 합 180°에서 직각 90°와 37°를 빼면 53°예요.",
-        "hint": "직각삼각형 두 예각의 합은 90°예요."
-      },
-      {
-        "id": "d6-m16",
-        "type": "mc",
-        "q": "5.4 × 1.5 는 얼마일까요?",
-        "opts": [
-          "7.1",
-          "8.1",
-          "8.4",
-          "9.1"
-        ],
-        "a": 1,
-        "ex": "54×15=810이므로 소수 두 자리 옮기면 8.10=8.1이에요.",
-        "hint": "자연수 곱셈 후 소수점 자리수를 합치세요."
-      },
-      {
-        "id": "d6-m17",
-        "type": "mc",
-        "q": "2와 1/3 - 5/6 을 계산하면?",
-        "opts": [
-          "1과 1/3",
-          "1과 1/2",
-          "1과 2/3",
-          "1과 5/6"
-        ],
-        "a": 1,
-        "ex": "7/3 - 5/6 = 14/6 - 5/6 = 9/6 = 1과 1/2예요.",
-        "hint": "가분수로 바꾸고 분모 6으로 통분하세요."
-      },
-      {
-        "id": "d6-m18",
-        "type": "mc",
-        "q": "가로 12m, 세로 8m인 직사각형 밭의 둘레는 몇 m인가요?",
-        "opts": [
-          "20m",
-          "36m",
-          "40m",
-          "96m"
-        ],
-        "a": 2,
-        "ex": "둘레 = (12+8)×2 = 40m예요.",
-        "hint": "넓이가 아니라 둘레(바깥 선 길이 합)예요."
-      },
-      {
-        "id": "d6-m19",
-        "type": "mc",
-        "q": "정가 8,000원인 공책을 25% 할인해서 사면 얼마일까요?",
-        "opts": [
-          "5,500원",
-          "6,000원",
-          "6,500원",
-          "7,000원"
-        ],
-        "a": 1,
-        "ex": "25% 할인금액은 8,000×0.25 = 2,000원이므로 6,000원이에요.",
-        "hint": "25%는 1/4과 같아요."
-      },
-      {
-        "id": "d6-m20",
-        "type": "ox",
-        "q": "1보다 큰 자연수 중 약수가 1과 자기 자신뿐인 수를 소수(prime number)라고 한다.",
-        "a": true,
-        "ex": "맞아요! 예: 2, 3, 5, 7, 11...",
-        "hint": "약수의 개수가 딱 2개인 수를 떠올려 보세요."
-      },
-      {
-        "id": "d6-m21",
-        "type": "mc",
-        "q": "오각형의 내각의 합은 모두 몇 도일까요?",
-        "opts": [
-          "360°",
-          "480°",
-          "540°",
-          "720°"
-        ],
-        "a": 2,
-        "ex": "오각형은 삼각형 3개로 나뉘므로 180°×3 = 540°예요.",
-        "hint": "한 꼭짓점에서 대각선을 그어 삼각형 개수를 세어 보세요."
-      },
-      {
-        "id": "d6-m22",
-        "type": "mc",
-        "q": "300g의 설탕을 4봉지에 똑같이 나누어 담으면 한 봉지에 몇 g씩인가요?",
-        "opts": [
-          "65g",
-          "70g",
-          "75g",
-          "80g"
-        ],
-        "a": 2,
-        "ex": "300÷4 = 75g이에요.",
-        "hint": "300을 반으로 두 번 나누어 보세요."
-      },
-      {
-        "id": "d6-m23",
-        "type": "mc",
-        "q": "다음 중 가장 큰 수는?",
-        "opts": [
-          "0.78",
           "3/4",
-          "7/9",
-          "75%"
+          "3/5",
+          "2/5",
+          "5/8"
         ],
-        "a": 0,
-        "ex": "0.78, 3/4=0.75, 7/9≈0.777..., 75%=0.75이므로 0.78이 가장 커요.",
-        "hint": "모두 소수로 바꾸어 소수 셋째 자리까지 비교하세요."
+        "a": 1,
+        "ex": "분자와 분모의 최대공약수 5로 나누면 3/5이에요.",
+        "hint": "분자와 분모의 최대공약수를 구해 나눠 보세요."
       },
       {
-        "id": "d6-m24",
+        "id": "d7-m6",
         "type": "mc",
-        "q": "시속 60km로 달리는 차가 2시간 30분 동안 가는 거리는?",
+        "q": "삼각형의 두 각이 65°와 55°일 때, 나머지 한 각은 몇 도일까요?",
         "opts": [
-          "120km",
-          "140km",
-          "150km",
-          "160km"
+          "50°",
+          "60°",
+          "70°",
+          "80°"
+        ],
+        "a": 1,
+        "ex": "삼각형 세 각의 합은 180°예요. 180 - 65 - 55 = 60°예요.",
+        "hint": "삼각형 세 각의 합을 기억하세요."
+      },
+      {
+        "id": "d7-m7",
+        "type": "mc",
+        "q": "삼각형의 두 각이 40°와 85°일 때, 나머지 한 각은 몇 도일까요?",
+        "opts": [
+          "45°",
+          "55°",
+          "65°",
+          "75°"
+        ],
+        "a": 1,
+        "ex": "180 - 40 - 85 = 55°예요.",
+        "hint": "180°에서 두 각을 빼 보세요."
+      },
+      {
+        "id": "d7-m8",
+        "type": "mc",
+        "q": "오각형의 내각의 합을 구하는 식으로 알맞은 것은?",
+        "opts": [
+          "180° × 2 = 360°",
+          "180° × 3 = 540°",
+          "180° × 4 = 720°",
+          "180° × 5 = 900°"
+        ],
+        "a": 1,
+        "ex": "오각형은 삼각형 3개로 나뉘므로 180° × 3 = 540°예요.",
+        "hint": "한 꼭짓점에서 삼각형이 몇 개로 나뉘는지 생각하세요."
+      },
+      {
+        "id": "d7-m9",
+        "type": "mc",
+        "q": "사각형의 내각의 합은 모두 몇 도일까요?",
+        "opts": [
+          "180°",
+          "270°",
+          "360°",
+          "540°"
         ],
         "a": 2,
-        "ex": "거리 = 속력×시간 = 60×2.5 = 150km예요.",
-        "hint": "2시간 30분은 2.5시간이에요."
+        "ex": "사각형은 삼각형 2개로 나뉘므로 180° × 2 = 360°예요.",
+        "hint": "삼각형의 내각의 합을 두 번 더한 것과 같아요."
       },
       {
-        "id": "d6-m25",
+        "id": "d7-m10",
         "type": "mc",
-        "q": "1부터 20까지의 자연수 중 3의 배수이면서 4의 배수인 수는 몇 개인가요?",
+        "q": "가로 9cm, 세로 5cm인 직사각형의 둘레는 몇 cm일까요?",
         "opts": [
-          "1개",
-          "2개",
-          "3개",
-          "4개"
+          "14cm",
+          "18cm",
+          "28cm",
+          "45cm"
+        ],
+        "a": 2,
+        "ex": "(9 + 5) × 2 = 28cm예요.",
+        "hint": "가로와 세로를 한 번씩 더한 뒤 2배 해요."
+      },
+      {
+        "id": "d7-m11",
+        "type": "mc",
+        "q": "한 변이 8cm인 정사각형의 둘레는 몇 cm일까요?",
+        "opts": [
+          "16cm",
+          "24cm",
+          "32cm",
+          "64cm"
+        ],
+        "a": 2,
+        "ex": "8 × 4 = 32cm예요.",
+        "hint": "정사각형은 네 변의 길이가 모두 같아요."
+      },
+      {
+        "id": "d7-m12",
+        "type": "mc",
+        "q": "24 × 24의 값은 얼마일까요?",
+        "opts": [
+          "476",
+          "556",
+          "576",
+          "586"
+        ],
+        "a": 2,
+        "ex": "24 × 20 = 480, 24 × 4 = 96이므로 480 + 96 = 576이에요.",
+        "hint": "20과 4로 나누어 각각 곱한 뒤 더해 보세요."
+      },
+      {
+        "id": "d7-m13",
+        "type": "mc",
+        "q": "23 × 14의 값은 얼마일까요?",
+        "opts": [
+          "302",
+          "312",
+          "322",
+          "342"
+        ],
+        "a": 2,
+        "ex": "23 × 10 = 230, 23 × 4 = 92이므로 230 + 92 = 322예요.",
+        "hint": "십의 자리와 일의 자리로 나누어 곱하세요."
+      },
+      {
+        "id": "d7-m14",
+        "type": "mc",
+        "q": "다음 중 가장 작은 수는?",
+        "opts": [
+          "0.6",
+          "3/5",
+          "55%",
+          "0.65"
+        ],
+        "a": 2,
+        "ex": "3/5 = 0.6, 55% = 0.55이므로 0.6, 0.6, 0.55, 0.65 중에서 55%가 가장 작아요.",
+        "hint": "분수와 백분율을 소수로 바꾸어 비교해 보세요."
+      },
+      {
+        "id": "d7-m15",
+        "type": "mc",
+        "q": "0.45, 4/10, 48%, 0.4 중 가장 큰 수는?",
+        "opts": [
+          "0.45",
+          "4/10",
+          "48%",
+          "0.4"
+        ],
+        "a": 2,
+        "ex": "4/10 = 0.4, 48% = 0.48이므로 0.45, 0.4, 0.48, 0.4 중에서 48%가 가장 커요.",
+        "hint": "모두 소수로 바꾸어 비교해 보세요."
+      },
+      {
+        "id": "d7-m16",
+        "type": "mc",
+        "q": "2/7 + 3/7을 계산하면?",
+        "opts": [
+          "5/14",
+          "5/7",
+          "6/7",
+          "1/7"
+        ],
+        "a": 1,
+        "ex": "분모가 같으므로 분자끼리 더해요. 2 + 3 = 5이므로 5/7이에요.",
+        "hint": "분모가 같을 때는 분자끼리만 더해요."
+      },
+      {
+        "id": "d7-m17",
+        "type": "mc",
+        "q": "7/8 - 3/8을 계산하면?",
+        "opts": [
+          "4/8 (1/2)",
+          "3/8",
+          "4/16",
+          "1/4"
         ],
         "a": 0,
-        "ex": "3과 4의 최소공배수는 12이므로 20 이하에서는 12 한 개뿐이에요.",
-        "hint": "공배수(12의 배수)가 20 이하에 몇 개인지 세세요."
+        "ex": "7 - 3 = 4이므로 4/8이고, 약분하면 1/2이에요.",
+        "hint": "분자끼리 빼고 기약분수로 나타내 보세요."
+      },
+      {
+        "id": "d7-m18",
+        "type": "mc",
+        "q": "3.45 + 2.6은 얼마일까요?",
+        "opts": [
+          "5.05",
+          "6.05",
+          "6.5",
+          "6.15"
+        ],
+        "a": 1,
+        "ex": "소수점을 맞추어 3.45 + 2.60 = 6.05예요.",
+        "hint": "자리 수를 맞추어 세로로 더해 보세요."
+      },
+      {
+        "id": "d7-m19",
+        "type": "mc",
+        "q": "2.4 × 3은 얼마일까요?",
+        "opts": [
+          "6.2",
+          "6.8",
+          "7.2",
+          "7.8"
+        ],
+        "a": 2,
+        "ex": "24 × 3 = 72이므로 2.4 × 3 = 7.2예요.",
+        "hint": "소수점을 빼고 곱한 뒤 소수점 자리를 다시 맞추세요."
+      },
+      {
+        "id": "d7-m20",
+        "type": "mc",
+        "q": "전체 40명 중 10명이 버스를 탑니다. 버스를 타는 학생은 전체의 몇 %인가요?",
+        "opts": [
+          "10%",
+          "20%",
+          "25%",
+          "40%"
+        ],
+        "a": 2,
+        "ex": "10/40 = 1/4 = 25%예요.",
+        "hint": "10/40을 백분율로 바꾸어 보세요."
+      },
+      {
+        "id": "d7-m21",
+        "type": "mc",
+        "q": "밑변이 7cm, 높이가 6cm인 평행사변형의 넓이는?",
+        "opts": [
+          "13cm²",
+          "21cm²",
+          "42cm²",
+          "84cm²"
+        ],
+        "a": 2,
+        "ex": "평행사변형의 넓이 = 밑변 × 높이 = 7 × 6 = 42cm²예요.",
+        "hint": "밑변과 높이를 곱해요."
+      },
+      {
+        "id": "d7-m22",
+        "type": "mc",
+        "q": "밑변이 10cm, 높이가 8cm인 삼각형의 넓이는?",
+        "opts": [
+          "18cm²",
+          "40cm²",
+          "80cm²",
+          "36cm²"
+        ],
+        "a": 1,
+        "ex": "10 × 8 ÷ 2 = 40cm²예요.",
+        "hint": "밑변 × 높이를 한 뒤 2로 나눠요."
+      },
+      {
+        "id": "d7-m23",
+        "type": "mc",
+        "q": "윗변 4cm, 아랫변 8cm, 높이 5cm인 사다리꼴의 넓이는?",
+        "opts": [
+          "20cm²",
+          "30cm²",
+          "40cm²",
+          "60cm²"
+        ],
+        "a": 1,
+        "ex": "(4 + 8) × 5 ÷ 2 = 30cm²예요.",
+        "hint": "(윗변 + 아랫변) × 높이 ÷ 2를 계산해요."
+      },
+      {
+        "id": "d7-m24",
+        "type": "ox",
+        "q": "어떤 수의 배수 중 가장 작은 수는 그 수 자신이다.",
+        "a": true,
+        "ex": "6의 배수 중 가장 작은 수는 6이에요. 가장 작은 배수는 그 수 자신이에요.",
+        "hint": "가장 작은 배수를 직접 떠올려 보세요."
+      },
+      {
+        "id": "d7-m25",
+        "type": "mc",
+        "q": "한 상자에 15개씩 든 귤이 6상자 있습니다. 귤은 모두 몇 개일까요?",
+        "opts": [
+          "21개",
+          "75개",
+          "90개",
+          "96개"
+        ],
+        "a": 2,
+        "ex": "15 × 6 = 90개예요.",
+        "hint": "한 상자의 수와 상자 수를 곱해요."
       }
     ],
     "science": [
       {
-        "id": "d6-sc1",
+        "id": "d7-sc1",
         "type": "mc",
-        "q": "물이 얼어 얼음으로 변하면 부피는 어떻게 될까요?",
+        "q": "공기 중 약 21%를 차지하는 기체는?",
         "opts": [
-          "줄어든다",
-          "늘어난다",
-          "변하지 않는다",
-          "절반이 된다"
+          "질소",
+          "산소",
+          "이산화탄소",
+          "수소"
         ],
         "a": 1,
-        "ex": "물은 얼음으로 변할 때 부피가 약 10% 늘어나요.",
-        "hint": "꽉 채워 얼린 물병이 불룩해지는 걸 떠올려 보세요."
+        "ex": "공기는 질소 약 78%, 산소 약 21%, 그 밖의 기체로 이루어져 있어요.",
+        "hint": "사람이 숨 쉴 때 꼭 필요한 기체를 떠올려 보세요."
       },
       {
-        "id": "d6-sc2",
+        "id": "d7-sc2",
         "type": "mc",
-        "q": "설탕이 물에 녹을 때, 녹는 물질인 ‘설탕’을 무엇이라 하나요?",
+        "q": "다음 중 소리가 가장 느리게 전달되는 곳은?",
         "opts": [
-          "용매",
-          "용질",
-          "용액",
-          "혼합물"
+          "철",
+          "물",
+          "공기",
+          "유리"
+        ],
+        "a": 2,
+        "ex": "소리는 고체 > 액체 > 기체 순으로 빠르게 전달되므로 공기가 가장 느려요.",
+        "hint": "입자 사이가 멀수록 소리가 느리게 전달돼요."
+      },
+      {
+        "id": "d7-sc3",
+        "type": "mc",
+        "q": "산성 용액에 푸른색 리트머스 종이를 넣으면 어떤 색으로 변할까요?",
+        "opts": [
+          "빨간색",
+          "푸른색",
+          "노란색",
+          "초록색"
+        ],
+        "a": 0,
+        "ex": "산성 용액은 푸른색 리트머스 종이를 빨간색으로 바꿔요.",
+        "hint": "산성과 염기성이 리트머스 종이에 어떤 색을 남기는지 떠올려 보세요."
+      },
+      {
+        "id": "d7-sc4",
+        "type": "ox",
+        "q": "염기성 용액은 매끈매끈(미끌미끌)한 촉감이 난다.",
+        "a": true,
+        "ex": "비눗물처럼 염기성 용액은 미끌미끌한 촉감이 나요.",
+        "hint": "비눗물을 만졌을 때의 느낌을 떠올려 보세요."
+      },
+      {
+        "id": "d7-sc5",
+        "type": "mc",
+        "q": "물이 수증기로 변할 때 부피는 어떻게 될까요?",
+        "opts": [
+          "거의 변하지 않는다",
+          "아주 많이 늘어난다",
+          "절반으로 줄어든다",
+          "아주 많이 줄어든다"
         ],
         "a": 1,
-        "ex": "녹는 물질은 용질(설탕), 녹이는 물질은 용매(물), 섞인 결과는 용액(설탕물)이에요.",
-        "hint": "용매·용질·용액 중 녹아 들어가는 물질이에요."
+        "ex": "물이 수증기가 되면 부피가 수백 배 이상 크게 늘어나요.",
+        "hint": "주전자에서 나오는 수증기를 떠올려 보세요."
       },
       {
-        "id": "d6-sc3",
+        "id": "d7-sc6",
         "type": "mc",
-        "q": "소금물에서 소금을 녹이는 물질인 ‘물’을 무엇이라 하나요?",
+        "q": "다음 중 기체가 아닌 것은?",
+        "opts": [
+          "수증기",
+          "산소",
+          "이산화탄소",
+          "얼음"
+        ],
+        "a": 3,
+        "ex": "얼음은 물이 얼어 굳은 고체예요.",
+        "hint": "모양과 부피가 일정한 상태를 찾아보세요."
+      },
+      {
+        "id": "d7-sc7",
+        "type": "mc",
+        "q": "소금물에서 ‘소금물 전체’를 무엇이라고 할까요?",
         "opts": [
           "용매",
           "용질",
           "용액",
           "결정"
         ],
+        "a": 2,
+        "ex": "녹는 물질인 용질이 녹이는 물질인 용매에 녹아 섞인 전체가 용액이에요.",
+        "hint": "녹이고 녹아서 섞인 결과물을 가리키는 말이에요."
+      },
+      {
+        "id": "d7-sc8",
+        "type": "mc",
+        "q": "물에 설탕을 더 많이 녹이려면 물의 온도를 어떻게 해야 할까요?",
+        "opts": [
+          "높인다",
+          "낮춘다",
+          "그대로 둔다",
+          "얼린다"
+        ],
         "a": 0,
-        "ex": "다른 물질을 녹이는 물질(물)을 용매라고 해요.",
-        "hint": "‘녹이는 매체’를 떠올려 보세요."
+        "ex": "대부분의 고체 물질은 물의 온도가 높을수록 더 많이 녹아요.",
+        "hint": "따뜻한 물에 설탕이 더 잘 녹는지 생각해 보세요."
       },
       {
-        "id": "d6-sc4",
+        "id": "d7-sc9",
         "type": "mc",
-        "q": "온도가 다른 두 물체가 닿았을 때 열은 어떻게 이동하나요?",
+        "q": "다음 중 열을 잘 전달하지 않는 물질은?",
         "opts": [
-          "차가운 쪽 → 뜨거운 쪽",
-          "뜨거운 쪽 → 차가운 쪽",
-          "이동하지 않는다",
-          "양쪽으로 똑같이 나뉜다"
+          "구리",
+          "알루미늄",
+          "철",
+          "나무"
+        ],
+        "a": 3,
+        "ex": "나무는 열을 잘 전달하지 않아요.",
+        "hint": "냄비 손잡이는 왜 열이 잘 전달되지 않는 물질로 만들까요?"
+      },
+      {
+        "id": "d7-sc10",
+        "type": "mc",
+        "q": "뜨거운 물과 차가운 물을 섞으면 열은 어떻게 이동할까요?",
+        "opts": [
+          "차가운 물 → 뜨거운 물",
+          "뜨거운 물 → 차가운 물",
+          "열은 이동하지 않는다",
+          "위로만 이동한다"
         ],
         "a": 1,
-        "ex": "열은 항상 온도가 높은 곳에서 낮은 곳으로 이동해요.",
-        "hint": "뜨거운 컵을 만졌을 때 손이 따뜻해지는 이유예요."
+        "ex": "열은 온도가 높은 곳에서 낮은 곳으로 이동해요.",
+        "hint": "두 물의 온도가 같아질 때까지 열이 어느 쪽으로 움직이는지 생각하세요."
       },
       {
-        "id": "d6-sc5",
+        "id": "d7-sc11",
         "type": "mc",
-        "q": "물의 온도가 높아질수록 물에 녹는 기체(산소·이산화탄소)의 양은?",
+        "q": "다음 중 자석의 성질로 알맞은 것은?",
         "opts": [
-          "늘어난다",
-          "줄어든다",
-          "변하지 않는다",
-          "2배가 된다"
+          "같은 극끼리 서로 당긴다.",
+          "다른 극끼리 서로 밀어낸다.",
+          "같은 극끼리 서로 밀어낸다.",
+          "자석의 힘은 가운데가 가장 세다."
+        ],
+        "a": 2,
+        "ex": "같은 극끼리는 밀어내고 다른 극끼리는 당겨요. 자석의 힘은 양 끝(극)에서 가장 세요.",
+        "hint": "N극과 N극을 가까이 했을 때를 생각해 보세요."
+      },
+      {
+        "id": "d7-sc12",
+        "type": "mc",
+        "q": "식물이 광합성을 하려면 꼭 필요한 것은?",
+        "opts": [
+          "빛, 물, 이산화탄소",
+          "빛, 모래, 질소",
+          "소리, 물, 산소",
+          "어둠, 물, 산소"
+        ],
+        "a": 0,
+        "ex": "식물은 빛을 이용해 물과 이산화탄소로 양분을 만들어요.",
+        "hint": "식물이 양분을 만드는 데 필요한 재료를 떠올려 보세요."
+      },
+      {
+        "id": "d7-sc13",
+        "type": "mc",
+        "q": "식물의 잎에서 광합성을 할 때 만들어 내보내는 기체는?",
+        "opts": [
+          "이산화탄소",
+          "산소",
+          "수소",
+          "질소"
         ],
         "a": 1,
-        "ex": "기체는 온도가 높을수록 물에 잘 녹지 않아 양이 줄어요.",
-        "hint": "미지근한 콜라에서 김이 빨리 빠지는 걸 생각해 보세요."
+        "ex": "광합성으로 양분을 만들면서 산소를 내보내요.",
+        "hint": "사람이 숨 쉴 때 필요한 기체를 생각하세요."
       },
       {
-        "id": "d6-sc6",
+        "id": "d7-sc14",
         "type": "mc",
-        "q": "낮에 바다에서 육지 쪽으로 부는 시원한 바람은?",
+        "q": "태양계에서 가장 큰 행성은?",
         "opts": [
-          "육풍",
+          "지구",
+          "목성",
+          "토성",
+          "화성"
+        ],
+        "a": 1,
+        "ex": "목성은 태양계에서 가장 큰 행성이에요.",
+        "hint": "가스로 된 거대한 행성을 떠올려 보세요."
+      },
+      {
+        "id": "d7-sc15",
+        "type": "mc",
+        "q": "지구가 자전하는 데 걸리는 시간은?",
+        "opts": [
+          "약 1시간",
+          "약 24시간",
+          "약 1주일",
+          "약 1년"
+        ],
+        "a": 1,
+        "ex": "지구는 하루(약 24시간)에 한 번 자전해요.",
+        "hint": "낮과 밤이 반복되는 주기를 생각하세요."
+      },
+      {
+        "id": "d7-sc16",
+        "type": "ox",
+        "q": "달은 지구 주위를 돌고, 스스로 빛을 내지 못한다.",
+        "a": true,
+        "ex": "달은 태양빛을 받아 밝게 보이며 스스로는 빛을 내지 못해요.",
+        "hint": "달이 밝게 보이는 까닭을 생각해 보세요."
+      },
+      {
+        "id": "d7-sc17",
+        "type": "mc",
+        "q": "전류가 잘 흐르지 않는 물질은?",
+        "opts": [
+          "구리",
+          "알루미늄",
+          "철",
+          "고무"
+        ],
+        "a": 3,
+        "ex": "고무는 전기가 통하지 않는 물질이에요.",
+        "hint": "전선의 겉을 감싸는 물질이 무엇인지 떠올려 보세요."
+      },
+      {
+        "id": "d7-sc18",
+        "type": "mc",
+        "q": "다음 중 우리 몸에서 영양소를 흡수하는 기관은?",
+        "opts": [
+          "식도",
+          "위",
+          "작은창자",
+          "폐"
+        ],
+        "a": 2,
+        "ex": "작은창자에서 영양소가 가장 많이 흡수돼요.",
+        "hint": "소화된 영양소가 몸속으로 들어가는 곳이에요."
+      },
+      {
+        "id": "d7-sc19",
+        "type": "mc",
+        "q": "우리 몸에서 산소를 받아들이고 이산화탄소를 내보내는 기관은?",
+        "opts": [
+          "심장",
+          "폐",
+          "위",
+          "간"
+        ],
+        "a": 1,
+        "ex": "폐에서 공기 중 산소를 받아들이고 이산화탄소를 내보내요.",
+        "hint": "숨을 쉴 때 공기가 들어가는 곳이에요."
+      },
+      {
+        "id": "d7-sc20",
+        "type": "mc",
+        "q": "다음 중 측정 도구와 측정하는 값이 바르게 짝지어진 것은?",
+        "opts": [
+          "양팔저울 - 길이",
+          "온도계 - 온도",
+          "눈금실린더 - 무게",
+          "자 - 부피"
+        ],
+        "a": 1,
+        "ex": "온도계로 온도를 재요.",
+        "hint": "각 도구가 무엇을 재는지 떠올려 보세요."
+      },
+      {
+        "id": "d7-sc21",
+        "type": "mc",
+        "q": "밤에 육지에서 바다로 부는 바람은?",
+        "opts": [
           "해풍",
+          "육풍",
           "계절풍",
           "태풍"
         ],
         "a": 1,
-        "ex": "낮에는 육지가 빨리 데워져 바다에서 육지로 해풍이 불어요.",
-        "hint": "낮의 바닷가에서 불어오는 바람이에요."
+        "ex": "밤에는 육지가 바다보다 빨리 식어 육지에서 바다로 바람이 불어요. 이것을 육풍이라고 해요.",
+        "hint": "낮에 부는 해풍과 반대되는 바람이에요."
       },
       {
-        "id": "d6-sc7",
+        "id": "d7-sc22",
         "type": "mc",
-        "q": "다음 중 열이 가장 빨리 전달(전도)되는 물질은?",
+        "q": "다음 중 날씨와 관계없는 것은?",
         "opts": [
-          "나무",
-          "플라스틱",
-          "금속(구리·알루미늄)",
-          "유리"
+          "기온",
+          "습도",
+          "바람",
+          "나의 기분"
         ],
-        "a": 2,
-        "ex": "금속은 열의 전도 속도가 매우 빨라요.",
-        "hint": "냄비 몸통을 주로 무엇으로 만들까요?"
+        "a": 3,
+        "ex": "날씨는 기온, 습도, 바람, 구름, 강수 등으로 나타내요.",
+        "hint": "날씨를 숫자나 눈으로 나타낼 수 있는지 생각해 보세요."
       },
       {
-        "id": "d6-sc8",
+        "id": "d7-sc23",
         "type": "mc",
-        "q": "우리 몸에서 영양소가 가장 많이 흡수되는 긴 소화 기관은?",
+        "q": "우리 주변에서 공기의 움직임을 느낄 수 있는 것은?",
         "opts": [
-          "입",
-          "위",
-          "작은창자",
-          "큰창자"
+          "바람",
+          "그림자",
+          "소리",
+          "거울"
         ],
-        "a": 2,
-        "ex": "작은창자는 매우 길고 융털이 많아 영양소를 대부분 흡수해요.",
-        "hint": "길이 약 6~7m로 영양소를 흡수하는 기관이에요."
+        "a": 0,
+        "ex": "바람은 공기가 움직이는 것이에요.",
+        "hint": "나뭇잎이 흔들릴 때 느껴지는 것을 떠올려 보세요."
       },
       {
-        "id": "d6-sc9",
+        "id": "d7-sc24",
+        "type": "ox",
+        "q": "물이 얼음이 되면 부피가 늘어나서 얼음이 물 위에 뜬다.",
+        "a": true,
+        "ex": "물은 얼음이 될 때 부피가 늘어나 같은 양의 물보다 가벼워져요.",
+        "hint": "얼음이 물에 뜨는 이유를 생각해 보세요."
+      },
+      {
+        "id": "d7-sc25",
         "type": "mc",
-        "q": "다음 중 염기성 용액에 해당하는 것은?",
+        "q": "다음 중 산성 용액은?",
         "opts": [
-          "레몬즙",
-          "식초",
           "비눗물",
-          "탄산음료"
-        ],
-        "a": 2,
-        "ex": "비눗물·석회수는 염기성, 레몬즙·식초·탄산음료는 산성이에요.",
-        "hint": "손이 미끌미끌한 성질의 용액을 고르세요."
-      },
-      {
-        "id": "d6-sc10",
-        "type": "ox",
-        "q": "붉은색 리트머스 종이를 염기성 용액에 넣으면 푸른색으로 변한다.",
-        "a": true,
-        "ex": "맞아요! ‘염기성은 푸른색(붉→푸)’, ‘산성은 붉은색(푸→붉)’이에요.",
-        "hint": "산성/염기성 지시약 색 변화를 떠올려 보세요."
-      },
-      {
-        "id": "d6-sc11",
-        "type": "mc",
-        "q": "액체인 물이 기체인 수증기로 변하는 현상은?",
-        "opts": [
-          "응결",
-          "증발",
-          "융해",
-          "응고"
+          "식초",
+          "베이킹소다 물",
+          "석회수"
         ],
         "a": 1,
-        "ex": "물이 수증기로 변하는 것은 증발, 반대로 수증기가 물이 되는 것은 응결이에요.",
-        "hint": "젖은 빨래가 마르는 현상을 떠올려 보세요."
-      },
-      {
-        "id": "d6-sc12",
-        "type": "mc",
-        "q": "차가운 음료수 컵 바깥쪽에 물방울이 맺히는 현상은?",
-        "opts": [
-          "증발",
-          "응결",
-          "용해",
-          "승화"
-        ],
-        "a": 1,
-        "ex": "공기 중 수증기가 차가운 표면에 닿아 물방울로 변하는 응결이에요.",
-        "hint": "기체가 액체로 바뀌는 현상이에요."
-      },
-      {
-        "id": "d6-sc13",
-        "type": "mc",
-        "q": "다음 중 산성 용액의 성질로 알맞은 것은?",
-        "opts": [
-          "미끌미끌하다.",
-          "대부분 신맛이 난다.",
-          "달걀 껍데기와 반응하지 않는다.",
-          "붉은색 리트머스 종이를 푸른색으로 바꾼다."
-        ],
-        "a": 1,
-        "ex": "식초, 레몬즙 같은 산성 용액은 신맛이 나고 푸른 리트머스 종이를 붉게 바꿔요.",
-        "hint": "레몬이나 식초의 맛을 떠올려 보세요."
-      },
-      {
-        "id": "d6-sc14",
-        "type": "mc",
-        "q": "자석의 같은 극(N극과 N극)끼리 가까이 대면 어떻게 될까요?",
-        "opts": [
-          "서로 끌어당긴다.",
-          "서로 밀어낸다.",
-          "아무 반응이 없다.",
-          "붙어서 녹는다."
-        ],
-        "a": 1,
-        "ex": "같은 극끼리는 밀어내고(척력), 다른 극끼리는 끌어당겨요(인력).",
-        "hint": "N-N, S-S의 성질이에요."
-      },
-      {
-        "id": "d6-sc15",
-        "type": "mc",
-        "q": "식물의 잎에서 빛을 이용해 양분(녹말)을 만드는 작용은?",
-        "opts": [
-          "증산 작용",
-          "광합성",
-          "호흡",
-          "발아"
-        ],
-        "a": 1,
-        "ex": "햇빛·물·이산화탄소로 양분을 만드는 작용을 광합성이라고 해요.",
-        "hint": "‘빛으로 합성한다’는 뜻의 단어예요."
-      },
-      {
-        "id": "d6-sc16",
-        "type": "mc",
-        "q": "태양계에서 태양에 가장 가까운 행성은?",
-        "opts": [
-          "금성",
-          "수성",
-          "화성",
-          "지구"
-        ],
-        "a": 1,
-        "ex": "수-금-지-화-목-토-천-해 순서로 수성이 가장 가까워요.",
-        "hint": "수금지화목토천해 순서를 떠올리세요."
-      },
-      {
-        "id": "d6-sc17",
-        "type": "ox",
-        "q": "온도계의 액체가 올라가는 이유는 열을 받아 부피가 늘어나기 때문이다.",
-        "a": true,
-        "ex": "맞아요! 액체는 열을 받으면 팽창하고 식으면 수축해요.",
-        "hint": "열팽창 원리를 생각해 보세요."
-      },
-      {
-        "id": "d6-sc18",
-        "type": "mc",
-        "q": "지구 자전 때문에 생기는 현상은?",
-        "opts": [
-          "사계절의 변화",
-          "낮과 밤의 반복",
-          "일식",
-          "달의 모양 변화"
-        ],
-        "a": 1,
-        "ex": "지구가 하루에 한 바퀴 자전하기 때문에 낮과 밤이 번갈아 와요.",
-        "hint": "하루(24시간) 주기로 생기는 현상이에요."
-      },
-      {
-        "id": "d6-sc19",
-        "type": "mc",
-        "q": "소리가 가장 빠르게 전달되는 물질은?",
-        "opts": [
-          "공기(기체)",
-          "물(액체)",
-          "철(고체)",
-          "진공"
-        ],
-        "a": 2,
-        "ex": "소리는 진동을 통해 전달되므로 입자가 촘촘한 고체에서 가장 빨라요.",
-        "hint": "진공에서는 소리가 아예 전달되지 않아요."
-      },
-      {
-        "id": "d6-sc20",
-        "type": "mc",
-        "q": "전기가 잘 통하는 물질(도체)을 고르세요.",
-        "opts": [
-          "고무",
-          "나무",
-          "구리",
-          "유리"
-        ],
-        "a": 2,
-        "ex": "구리·철·은 같은 금속은 전기가 잘 통하는 도체예요.",
-        "hint": "전선 안에 들어가는 재료를 떠올려 보세요."
-      },
-      {
-        "id": "d6-sc21",
-        "type": "mc",
-        "q": "우리 몸에서 피를 온몸으로 보내 주는 펌프 역할의 기관은?",
-        "opts": [
-          "폐",
-          "심장",
-          "간",
-          "콩팥"
-        ],
-        "a": 1,
-        "ex": "심장이 규칙적으로 수축·이완하며 혈액을 순환시켜요.",
-        "hint": "가슴 왼쪽에서 뛰는 기관이에요."
-      },
-      {
-        "id": "d6-sc22",
-        "type": "mc",
-        "q": "날씨가 맑다가 비가 올 때 하늘에서 가장 흔히 보이는 어두운 구름은?",
-        "opts": [
-          "새털구름",
-          "양떼구름",
-          "비층구름(난층운)/적란운",
-          "권운"
-        ],
-        "a": 2,
-        "ex": "두껍고 어두운 비구름이 비나 눈을 내려요.",
-        "hint": "비 올 때 하늘을 덮는 두꺼운 구름이에요."
-      },
-      {
-        "id": "d6-sc23",
-        "type": "ox",
-        "q": "달은 스스로 빛을 내기 때문에 밤하늘에서 밝게 보인다.",
-        "a": false,
-        "ex": "달은 태양 빛을 반사해서 밝게 보여요.",
-        "hint": "달이 항성인지 위성인지 생각해 보세요."
-      },
-      {
-        "id": "d6-sc24",
-        "type": "mc",
-        "q": "양팔 저울이나 윗접시 저울로 재는 값은?",
-        "opts": [
-          "부피",
-          "질량(무게)",
-          "온도",
-          "길이"
-        ],
-        "a": 1,
-        "ex": "저울은 물체의 무게/질량을 측정하는 도구예요.",
-        "hint": "그램(g), 킬로그램(kg) 단위로 재는 것이에요."
-      },
-      {
-        "id": "d6-sc25",
-        "type": "mc",
-        "q": "공기 중 가장 많은 비율(약 78%)을 차지하는 기체는?",
-        "opts": [
-          "산소",
-          "질소",
-          "이산화탄소",
-          "수소"
-        ],
-        "a": 1,
-        "ex": "질소 약 78%, 산소 약 21%, 나머지는 아르곤·이산화탄소 등이에요.",
-        "hint": "산소(21%)보다 훨씬 많은 기체예요."
+        "ex": "식초는 신맛이 나는 산성 용액이에요.",
+        "hint": "신맛이 나는 용액을 찾아보세요."
       }
     ],
     "social": [
       {
-        "id": "d6-so1",
+        "id": "d7-so1",
         "type": "mc",
-        "q": "우리나라의 여름철 기후 특징과 가장 관련 깊은 것은?",
+        "q": "우리나라에서 쌀농사가 주로 이루어지는 지역과 그 까닭의 연결로 알맞은 것은?",
         "opts": [
-          "시베리아에서 부는 차고 건조한 바람",
-          "남동쪽 바다에서 부는 덥고 습한 계절풍",
-          "영하 10℃ 이하의 한파",
-          "삼한사온"
-        ],
-        "a": 1,
-        "ex": "여름에는 남동·남서 계절풍의 영향으로 고온 다습하고 장마와 태풍이 와요.",
-        "hint": "여름 바다 쪽에서 불어오는 바람을 떠올려 보세요."
-      },
-      {
-        "id": "d6-so2",
-        "type": "mc",
-        "q": "조선의 정약용이 거중기를 설계해 쌓은 성곽은?",
-        "opts": [
-          "남한산성",
-          "수원 화성",
-          "경복궁",
-          "창덕궁"
-        ],
-        "a": 1,
-        "ex": "정조 때 정약용이 거중기·녹로 등을 이용해 과학적으로 수원 화성을 쌓았어요.",
-        "hint": "수원에 있는 유네스코 세계유산 성곽이에요."
-      },
-      {
-        "id": "d6-so3",
-        "type": "mc",
-        "q": "우리나라의 국토에서 동쪽이 높고 서쪽이 낮은 지형 특징을 무엇이라 하나요?",
-        "opts": [
-          "서고동저",
-          "동고서저",
-          "남고북저",
-          "북고남저"
-        ],
-        "a": 1,
-        "ex": "태백산맥이 동쪽에 치우쳐 있어 동쪽이 높고 서쪽이 낮은 동고서저 지형이에요.",
-        "hint": "동쪽(東) 높을(高) 서쪽(西) 낮을(低)를 떠올리세요."
-      },
-      {
-        "id": "d6-so4",
-        "type": "mc",
-        "q": "우리나라의 삼권 분립에서 ‘법률(법)’을 만드는 기관은?",
-        "opts": [
-          "행정부",
-          "국회(입법부)",
-          "법원(사법부)",
-          "헌법재판소"
-        ],
-        "a": 1,
-        "ex": "국회가 법을 만들고(입법), 정부가 집행하고(행정), 법원이 재판해요(사법).",
-        "hint": "국민이 뽑은 국회의원이 모인 곳이에요."
-      },
-      {
-        "id": "d6-so5",
-        "type": "mc",
-        "q": "재판을 통해 분쟁을 해결하고 법을 적용하는 국가 기관은?",
-        "opts": [
-          "국회",
-          "정부",
-          "법원",
-          "국무총리"
-        ],
-        "a": 2,
-        "ex": "법원은 사법부로서 법에 따라 공정하게 재판해요.",
-        "hint": "판사가 일하는 기관이에요."
-      },
-      {
-        "id": "d6-so6",
-        "type": "mc",
-        "q": "고려 시대에 만들어져 세계기록유산으로 지정된 세계 최고(最古) 금속활자본은?",
-        "opts": [
-          "팔만대장경",
-          "직지심체요절",
-          "훈민정음",
-          "삼국사기"
-        ],
-        "a": 1,
-        "ex": "1377년 청주 흥덕사에서 인쇄된 직지심체요절은 가장 오래된 금속활자본이에요.",
-        "hint": "‘직지’로 잘 알려진 고려의 책이에요."
-      },
-      {
-        "id": "d6-so7",
-        "type": "mc",
-        "q": "신라의 선덕여왕 때 세운 동양에서 가장 오래된 천문대는?",
-        "opts": [
-          "첨성대",
-          "다보탑",
-          "석굴암",
-          "불국사"
+          "서해안·남서부 평야 - 기온이 온화하고 강과 평야가 많다.",
+          "동해안 산간 지역 - 땅이 평평하고 논이 넓다.",
+          "제주도 해안 - 여름이 짧고 눈이 많다.",
+          "북부 지방 - 냉대로 덮여 있다."
         ],
         "a": 0,
-        "ex": "경주 첨성대는 별과 하늘을 관측하던 신라 시대의 천문대예요.",
-        "hint": "경주에 있는 병 모양 돌 건축물이에요."
+        "ex": "서해안과 남서부의 넓은 평야는 기온이 온화하고 물을 구하기 쉬워 쌀농사에 유리해요.",
+        "hint": "평야의 위치와 기후·지형 조건을 함께 생각해 보세요."
       },
       {
-        "id": "d6-so8",
+        "id": "d7-so2",
         "type": "mc",
-        "q": "우리나라의 최남단(가장 남쪽)에 있는 섬은?",
+        "q": "우리나라 지형의 특징을 바르게 설명한 것은?",
         "opts": [
-          "독도",
-          "마라도",
-          "백령도",
-          "울릉도"
-        ],
-        "a": 1,
-        "ex": "우리나라 최남단은 제주도 남쪽의 마라도예요.",
-        "hint": "최동단은 독도, 최남단은 어디일까요?"
-      },
-      {
-        "id": "d6-so9",
-        "type": "ox",
-        "q": "헌법은 우리나라의 가장 높은 법으로, 국민의 기본권을 보장하고 있다.",
-        "a": true,
-        "ex": "맞아요! 모든 법과 국가 기관의 활동은 헌법을 따라야 해요.",
-        "hint": "나라의 최고 기본법의 이름을 확인하세요."
-      },
-      {
-        "id": "d6-so10",
-        "type": "mc",
-        "q": "고구려를 세운 인물은 누구인가요?",
-        "opts": [
-          "박혁거세",
-          "주몽(동명성왕)",
-          "온조",
-          "왕건"
-        ],
-        "a": 1,
-        "ex": "주몽(동명성왕)이 기원전 37년에 고구려를 세웠어요.",
-        "hint": "활을 아주 잘 쏘았다는 건국 시조예요."
-      },
-      {
-        "id": "d6-so11",
-        "type": "mc",
-        "q": "세종대왕 때 만든 우리 고유의 문자는?",
-        "opts": [
-          "이두",
-          "향찰",
-          "훈민정음(한글)",
-          "한자"
-        ],
-        "a": 2,
-        "ex": "‘백성을 가르치는 바른 소리’라는 뜻의 훈민정음을 창제했어요.",
-        "hint": "한글의 옛 이름이에요."
-      },
-      {
-        "id": "d6-so12",
-        "type": "mc",
-        "q": "우리나라 겨울철에 나타나는 기후 현상은?",
-        "opts": [
-          "장마",
-          "열대야",
-          "삼한사온·북서계절풍",
-          "폭염"
-        ],
-        "a": 2,
-        "ex": "겨울에는 시베리아 쪽에서 차고 건조한 북서계절풍이 불어와요.",
-        "hint": "겨울에 춥고 건조한 바람을 떠올려 보세요."
-      },
-      {
-        "id": "d6-so13",
-        "type": "mc",
-        "q": "다음 중 대한민국 국민의 ‘4대 의무’가 아닌 것은?",
-        "opts": [
-          "납세의 의무",
-          "국방의 의무",
-          "교육의 의무",
-          "해외여행의 의무"
-        ],
-        "a": 3,
-        "ex": "4대 의무는 교육·근로·납세·국방의 의무예요(환경보전 등 추가 포함).",
-        "hint": "국민이 꼭 지켜야 할 책임이 아닌 것을 고르세요."
-      },
-      {
-        "id": "d6-so14",
-        "type": "mc",
-        "q": "서해안과 남해안에서 하루 두 번 바닷물이 들어오고 나가는 현상은?",
-        "opts": [
-          "해풍",
-          "조석(밀물과 썰물)",
-          "해일",
-          "지진"
-        ],
-        "a": 1,
-        "ex": "밀물과 썰물로 인해 넓은 갯벌이 발달해요.",
-        "hint": "갯벌이 드러났다 잠겼다 하는 현상이에요."
-      },
-      {
-        "id": "d6-so15",
-        "type": "mc",
-        "q": "조선 시대에 백성들이 자유롭게 시장을 열어 물건을 거래하던 곳과 거상, 또는 이들을 연결하던 떠돌이 상인은?",
-        "opts": [
-          "보부상",
-          "세자",
-          "어사",
-          "관찰사"
+          "동쪽이 높고 서쪽이 낮아 큰 강이 서쪽과 남쪽으로 흐른다.",
+          "서쪽이 높고 동쪽이 낮아 큰 강이 동쪽으로 흐른다.",
+          "남쪽이 높고 북쪽이 낮아 강이 북쪽으로 흐른다.",
+          "산지가 거의 없어 하천이 흐르지 않는다."
         ],
         "a": 0,
-        "ex": "보따리장수(보상)와 등짐장수(부상)를 합쳐 보부상이라 불렀어요.",
-        "hint": "등짐과 보따리를 지고 장터를 돌던 상인이에요."
+        "ex": "우리나라는 동고서저의 지형이라 대부분의 큰 강이 서쪽과 남쪽 바다로 흘러요.",
+        "hint": "백두대간이 어느 쪽에 있는지 떠올려 보세요."
       },
       {
-        "id": "d6-so16",
+        "id": "d7-so3",
         "type": "mc",
-        "q": "임진왜란 때 거북선을 이끌고 한산도 대첩 등에서 크게 승리한 장군은?",
+        "q": "우리나라 겨울 날씨의 특징으로 알맞은 것은?",
+        "opts": [
+          "덥고 습하다",
+          "춥고 건조하다",
+          "비가 많이 온다",
+          "태풍이 자주 온다"
+        ],
+        "a": 1,
+        "ex": "겨울에는 차고 건조한 북서 계절풍이 불어 춥고 건조해요.",
+        "hint": "겨울에 부는 바람의 성질을 생각해 보세요."
+      },
+      {
+        "id": "d7-so4",
+        "type": "mc",
+        "q": "고조선의 건국 이야기에서 ‘홍익인간’의 뜻은?",
+        "opts": [
+          "사람을 널리 이롭게 한다.",
+          "하늘에 제사를 지낸다.",
+          "바다를 건너간다.",
+          "법을 엄하게 만든다."
+        ],
+        "a": 0,
+        "ex": "홍익인간은 ‘널리 사람을 이롭게 한다’는 뜻이에요.",
+        "hint": "‘홍’은 넓다, ‘익’은 이롭다는 뜻이에요."
+      },
+      {
+        "id": "d7-so5",
+        "type": "mc",
+        "q": "가야의 문화 특징으로 알맞은 것은?",
+        "opts": [
+          "철이 풍부해 철기 문화가 발달했다.",
+          "불교를 가장 먼저 받아들였다.",
+          "한강 유역을 가장 넓게 차지했다.",
+          "고구려를 무너뜨리고 중국 대륙을 정복했다."
+        ],
+        "a": 0,
+        "ex": "가야는 낙동강 유역의 풍부한 철을 바탕으로 철기 문화와 해상 교류가 발달했어요.",
+        "hint": "가야가 발달시킨 금속 자원을 떠올려 보세요."
+      },
+      {
+        "id": "d7-so6",
+        "type": "mc",
+        "q": "신라가 삼국을 통일한 뒤 가장 큰 성과로 알맞은 것은?",
+        "opts": [
+          "민족 문화의 바탕을 마련했다.",
+          "영토가 모두 사라졌다.",
+          "불교를 처음 받아들였다.",
+          "독도를 처음 잃었다."
+        ],
+        "a": 0,
+        "ex": "신라의 삼국 통일로 우리 민족이 하나로 뭉쳐 민족 문화의 기반을 다졌어요.",
+        "hint": "삼국이 하나가 된 뒤의 의미를 생각해 보세요."
+      },
+      {
+        "id": "d7-so7",
+        "type": "mc",
+        "q": "고려를 건국한 인물과 그가 정한 수도는?",
+        "opts": [
+          "왕건 - 개성",
+          "온조 - 서울",
+          "주몽 - 평양",
+          "궁예 - 경주"
+        ],
+        "a": 0,
+        "ex": "왕건은 918년 고려를 세우고 개성을 수도로 정했어요.",
+        "hint": "고려의 도읍지로 유명한 도시를 떠올려 보세요."
+      },
+      {
+        "id": "d7-so8",
+        "type": "mc",
+        "q": "고려 시대에 거란의 침입을 귀주 대첩에서 물리친 장군은?",
         "opts": [
           "강감찬",
           "을지문덕",
           "이순신",
           "김유신"
         ],
-        "a": 2,
-        "ex": "이순신 장군이 학익진 전술과 거북선으로 큰 공을 세웠어요.",
-        "hint": "‘나의 죽음을 알리지 말라’를 떠올리세요."
+        "a": 0,
+        "ex": "귀주 대첩은 강감찬이 거란을 물리친 전투예요.",
+        "hint": "거란과의 전투에서 큰 승리를 거둔 이름을 떠올려 보세요."
       },
       {
-        "id": "d6-so17",
+        "id": "d7-so9",
+        "type": "mc",
+        "q": "조선을 세운 인물과 조선의 수도는?",
+        "opts": [
+          "이성계 - 한양",
+          "왕건 - 개성",
+          "온조 - 위례성",
+          "박혁거세 - 금성"
+        ],
+        "a": 0,
+        "ex": "이성계가 조선을 세우고 수도를 한양으로 정했어요.",
+        "hint": "조선을 건국한 태조의 이름을 기억하세요."
+      },
+      {
+        "id": "d7-so10",
+        "type": "mc",
+        "q": "세종대왕의 업적으로 알맞지 않은 것은?",
+        "opts": [
+          "훈민정음 창제",
+          "한양 도성 건설",
+          "측우기·자격루 발명",
+          "『농사직설』 편찬"
+        ],
+        "a": 1,
+        "ex": "한양 도성은 태조 이성계 때 쌓았어요.",
+        "hint": "세종 때 만든 문화유산과 다른 왕의 일을 구분해 보세요."
+      },
+      {
+        "id": "d7-so11",
+        "type": "mc",
+        "q": "조선 후기에 실학을 연구하고 ‘목민심서’를 지은 학자는?",
+        "opts": [
+          "정약용",
+          "김정호",
+          "이황",
+          "장영실"
+        ],
+        "a": 0,
+        "ex": "정약용은 목민심서에서 관리가 지켜야 할 일을 적었어요.",
+        "hint": "거중기를 설계한 학자를 떠올려 보세요."
+      },
+      {
+        "id": "d7-so12",
+        "type": "mc",
+        "q": "우리나라의 삼권 분립에서 행정부의 일을 하는 곳은?",
+        "opts": [
+          "국회",
+          "정부(행정부)",
+          "법원",
+          "헌법재판소"
+        ],
+        "a": 1,
+        "ex": "행정부는 나랏일을 맡아 실행하는 기관이에요.",
+        "hint": "법을 만드는 곳과 적용하는 곳 말고, 나랏일을 실행하는 곳을 찾으세요."
+      },
+      {
+        "id": "d7-so13",
         "type": "ox",
-        "q": "인구는 수도권(서울·인천·경기)보다 강원도와 제주도에 훨씬 많이 몰려 있다.",
-        "a": false,
-        "ex": "일자리가 많고 교통이 편리한 수도권에 우리나라 인구의 약 절반이 모여 살아요.",
-        "hint": "사람이 많이 사는 지역을 생각해 보세요."
-      },
-      {
-        "id": "d6-so18",
-        "type": "mc",
-        "q": "독도가 속한 우리나라의 광역자치단체(도)는?",
-        "opts": [
-          "강원특별자치도",
-          "경상북도",
-          "경상남도",
-          "부산광역시"
-        ],
-        "a": 1,
-        "ex": "독도는 경상북도 울릉군에 속해요.",
-        "hint": "울릉도 옆에 있는 동쪽 끝 섬이에요."
-      },
-      {
-        "id": "d6-so19",
-        "type": "mc",
-        "q": "우리나라의 대표적인 하천 중 수도권(서울)을 가로지르는 강은?",
-        "opts": [
-          "낙동강",
-          "한강",
-          "금강",
-          "영산강"
-        ],
-        "a": 1,
-        "ex": "한강은 서울을 지나 서해로 흘러가요.",
-        "hint": "영남은 낙동강, 서울은 무슨 강일까요?"
-      },
-      {
-        "id": "d6-so20",
-        "type": "mc",
-        "q": "조선의 수도였던 ‘한양’은 지금의 어느 도시인가요?",
-        "opts": [
-          "인천",
-          "서울",
-          "경주",
-          "개성"
-        ],
-        "a": 1,
-        "ex": "태조 이성계가 한양(지금의 서울)을 수도로 정했어요.",
-        "hint": "경복궁이 있는 지금의 수도예요."
-      },
-      {
-        "id": "d6-so21",
-        "type": "mc",
-        "q": "경제를 발전시키면서도 자연을 해치지 않는 개발을 무엇이라 하나요?",
-        "opts": [
-          "무분별한 개발",
-          "지속 가능한 발전",
-          "독점 생산",
-          "과소비"
-        ],
-        "a": 1,
-        "ex": "미래 세대도 자원을 쓸 수 있게 환경과 경제를 조화시키는 발전이에요.",
-        "hint": "앞으로도 계속 이어 갈 수 있다는 뜻의 말이에요."
-      },
-      {
-        "id": "d6-so22",
-        "type": "mc",
-        "q": "소비자가 물건을 살 때 ‘가격’뿐 아니라 친환경·안전 등을 함께 따지는 태도는?",
-        "opts": [
-          "충동구매",
-          "합리적 소비",
-          "과소비",
-          "유행 소비"
-        ],
-        "a": 1,
-        "ex": "필요성·가격·품질 등을 비교하고 결정하는 것이 합리적 소비예요.",
-        "hint": "똑똑하게 따져 보고 사는 소비예요."
-      },
-      {
-        "id": "d6-so23",
-        "type": "ox",
-        "q": "세계의 모든 사람은 피부색·성별·나이에 상관없이 존중받아야 할 인권이 있다.",
+        "q": "국회는 법을 만들고, 정부는 법을 실행하며, 법원은 법에 따라 재판한다.",
         "a": true,
-        "ex": "맞아요! 인권은 태어나면서부터 누구나 가지는 보편적 권리예요.",
-        "hint": "인권의 기본 원칙을 확인하세요."
+        "ex": "이처럼 권력을 나누어 견제하는 것을 삼권 분립이라고 해요.",
+        "hint": "세 가지 기관의 역할을 떠올려 보세요."
       },
       {
-        "id": "d6-so24",
+        "id": "d7-so14",
         "type": "mc",
-        "q": "우리나라에서 가장 넓은 평야가 많아 쌀농사가 발달한 지역은 주로 어디인가요?",
+        "q": "다음 중 지방 자치 단체장을 뽑는 방법으로 알맞은 것은?",
         "opts": [
-          "동해안 산간",
-          "서해안·남서부 평야",
-          "제주 한라산",
-          "울릉도"
+          "주민들이 직접 선거로 뽑는다.",
+          "대통령이 임명한다.",
+          "주민들은 아무도 뽑지 않는다.",
+          "임금이 직접 뽑는다."
         ],
-        "a": 1,
-        "ex": "동고서저 지형이라 서쪽과 남서쪽에 넓은 평야(호남평야 등)가 있어요.",
-        "hint": "동쪽은 산이 많고, 평야는 어느 쪽일까요?"
+        "a": 0,
+        "ex": "지방 자치 단체장과 지방 의회 의원은 주민들이 직접 선거로 뽑아요.",
+        "hint": "지역의 일을 맡을 사람을 주민들이 고르는 제도예요."
       },
       {
-        "id": "d6-so25",
+        "id": "d7-so15",
         "type": "mc",
-        "q": "고려 시대에 몽골의 침입을 부처의 힘으로 막기 위해 새긴 목판은?",
+        "q": "다음 중 유네스코 세계문화유산으로 등재된 조선 시대 궁궐과 사당은?",
         "opts": [
-          "직지",
-          "팔만대장경",
-          "대동여지도",
-          "동의보감"
+          "종묘와 창덕궁",
+          "경복궁과 월성",
+          "숭례문과 석굴암",
+          "불국사와 첨성대"
+        ],
+        "a": 0,
+        "ex": "종묘와 창덕궁은 유네스코 세계문화유산이에요.",
+        "hint": "조선 시대의 궁궐과 사당을 떠올려 보세요."
+      },
+      {
+        "id": "d7-so16",
+        "type": "mc",
+        "q": "여름에 큰 피해를 주는 기후 재해로 알맞은 것은?",
+        "opts": [
+          "태풍과 장마로 인한 홍수",
+          "삼한사온",
+          "봄의 꽃샘추위",
+          "겨울 가뭄"
+        ],
+        "a": 0,
+        "ex": "여름에는 장마와 태풍으로 많은 비가 내려 피해가 생기기도 해요.",
+        "hint": "여름철에 많은 비를 몰고 오는 것을 떠올려 보세요."
+      },
+      {
+        "id": "d7-so17",
+        "type": "mc",
+        "q": "인구가 한 곳에 몰리면서 생기는 문제로 알맞은 것은?",
+        "opts": [
+          "집값이 오르고 교통이 혼잡해진다.",
+          "일자리가 없어져 학교가 많아진다.",
+          "인구가 적어 조용해진다.",
+          "농촌에 청년이 모인다."
+        ],
+        "a": 0,
+        "ex": "인구가 도시에 몰리면 주택·교통·환경 문제가 생겨요.",
+        "hint": "사람이 많이 모이는 곳의 문제를 생각해 보세요."
+      },
+      {
+        "id": "d7-so18",
+        "type": "mc",
+        "q": "지방 소멸을 막기 위해 작은 마을에서 할 수 있는 일로 가장 알맞은 것은?",
+        "opts": [
+          "지역 특산물을 활용한 체험·관광을 만든다.",
+          "모든 학교를 없앤다.",
+          "주민이 모두 도시로 이사하도록 돕는다.",
+          "마을 길을 모두 고속도로로 덮는다."
+        ],
+        "a": 0,
+        "ex": "지역의 특산물과 문화를 살려 일자리와 관광을 만들면 마을에 활력이 생겨요.",
+        "hint": "마을이 가진 것을 살리는 방법을 생각해 보세요."
+      },
+      {
+        "id": "d7-so19",
+        "type": "mc",
+        "q": "다음 중 지속 가능한 발전을 위한 실천으로 알맞은 것은?",
+        "opts": [
+          "일회용품을 많이 쓴다.",
+          "대중교통을 이용하고 에너지를 아낀다.",
+          "음식을 많이 버린다.",
+          "물을 틀어 놓고 양치한다."
         ],
         "a": 1,
-        "ex": "현재 합천 해인사 장경판전에 보관된 유네스코 세계기록유산이에요.",
-        "hint": "약 8만 장이 넘는 경판이에요."
+        "ex": "자원을 아끼고 환경을 보호하는 생활이 지속 가능한 발전에 도움이 돼요.",
+        "hint": "자연을 아끼는 생활을 찾아보세요."
+      },
+      {
+        "id": "d7-so20",
+        "type": "mc",
+        "q": "우리나라의 영토를 바르게 설명한 것은?",
+        "opts": [
+          "한반도와 그 부속 섬들로 이루어져 있다.",
+          "한반도만 있고 섬은 없다.",
+          "중국 대륙 전체가 우리 영토이다.",
+          "태평양의 모든 섬이 우리 영토이다."
+        ],
+        "a": 0,
+        "ex": "우리나라 영토는 한반도와 주변의 여러 섬으로 이루어져 있어요.",
+        "hint": "제주도, 울릉도, 독도도 우리 영토예요."
+      },
+      {
+        "id": "d7-so21",
+        "type": "mc",
+        "q": "독도의 위치로 알맞은 것은?",
+        "opts": [
+          "울릉도에서 동쪽으로 약 88km",
+          "제주도에서 남쪽으로 100km",
+          "부산에서 서쪽으로 10km",
+          "강원도 바로 옆"
+        ],
+        "a": 0,
+        "ex": "독도는 울릉도에서 동쪽으로 약 88km 떨어져 있어요.",
+        "hint": "동해에 있는 섬이라는 점을 떠올려 보세요."
+      },
+      {
+        "id": "d7-so22",
+        "type": "mc",
+        "q": "다음 중 국가의 중요한 일을 결정하고 예산을 심의하는 기관은?",
+        "opts": [
+          "국회",
+          "법원",
+          "시청",
+          "경찰서"
+        ],
+        "a": 0,
+        "ex": "국회는 법을 만들고 예산을 심의·확정해요.",
+        "hint": "국민을 대표하는 의원들이 모이는 곳이에요."
+      },
+      {
+        "id": "d7-so23",
+        "type": "ox",
+        "q": "문화유산은 그 시대 사람들의 생활 모습을 알려 주는 소중한 자료이다.",
+        "a": true,
+        "ex": "문화유산은 역사와 생활상을 알려 주는 보물이에요.",
+        "hint": "옛 사람들의 생활을 알려 주는 자료인지 생각해 보세요."
+      },
+      {
+        "id": "d7-so24",
+        "type": "mc",
+        "q": "다른 나라와 자유롭게 교류하는 ‘세계화’의 좋은 점으로 알맞은 것은?",
+        "opts": [
+          "다양한 문화와 물건을 접할 수 있다.",
+          "다른 나라를 알 필요가 없어진다.",
+          "모든 나라의 언어가 같아진다.",
+          "한 나라만 이익을 본다."
+        ],
+        "a": 0,
+        "ex": "세계화로 여러 나라의 문화·기술·물건을 더 쉽게 만날 수 있어요.",
+        "hint": "다른 나라와 오가는 것의 장점을 생각해 보세요."
+      },
+      {
+        "id": "d7-so25",
+        "type": "mc",
+        "q": "다음 중 우리나라 인구 분포로 알맞은 것은?",
+        "opts": [
+          "수도권에 전체 인구의 절반 가까이가 모여 있다.",
+          "강원도에 인구가 가장 많이 모여 있다.",
+          "제주도에 인구가 가장 많이 산다.",
+          "전국에 똑같이 흩어져 있다."
+        ],
+        "a": 0,
+        "ex": "우리나라 인구는 서울·인천·경기 등 수도권에 절반 가까이가 모여 있어요.",
+        "hint": "인구가 가장 많은 지역을 떠올려 보세요."
       }
     ]
   },
   "seungwoon": {
     "korean": [
       {
-        "id": "s6-k1",
+        "id": "s7-k1",
         "type": "mc",
-        "q": "앞의 내용과 반대되는 내용을 이어 줄 때 알맞은 접속어는?",
+        "q": "‘봄이 왔다. (   ) 꽃은 아직 피지 않았다.’에 알맞은 접속어는?",
         "opts": [
           "그래서",
           "하지만",
@@ -2945,13 +2975,13 @@ var BANK = {
           "왜냐하면"
         ],
         "a": 1,
-        "ex": "‘하지만’, ‘그러나’는 앞뒤가 반대되는 내용을 이어 줘요.",
-        "hint": "‘비가 왔다. (   ) 나는 밖에 나갔다.’에 넣어 보세요."
+        "ex": "앞의 내용과 뒤의 내용이 반대되므로 ‘하지만’이 알맞아요.",
+        "hint": "두 문장의 내용이 이어지는지, 반대되는지 살펴보세요."
       },
       {
-        "id": "s6-k2",
+        "id": "s7-k2",
         "type": "mc",
-        "q": "앞의 내용이 원인이고 뒤가 결과일 때 알맞은 접속어는?",
+        "q": "‘비가 왔다. (   ) 우산을 썼다.’에 알맞은 접속어는?",
         "opts": [
           "그러나",
           "그래서",
@@ -2959,105 +2989,105 @@ var BANK = {
           "그래도"
         ],
         "a": 1,
-        "ex": "‘그래서’는 앞의 일 때문에 뒤의 일이 일어났을 때 써요.",
-        "hint": "‘늦잠을 잤다. (   ) 지각했다.’에 넣어 보세요."
+        "ex": "앞이 원인이고 뒤가 결과이므로 ‘그래서’가 알맞아요.",
+        "hint": "앞의 일 때문에 뒤의 일이 일어났는지 살펴보세요."
       },
       {
-        "id": "s6-k3",
+        "id": "s7-k3",
         "type": "mc",
-        "q": "다음 중 띄어쓰기가 가장 바른 문장은?",
+        "q": "‘거의’의 뜻으로 알맞은 것은?",
         "opts": [
-          "나는밥을먹었다.",
-          "나는 밥을 먹었다.",
-          "나 는밥을 먹었다.",
-          "나는밥을 먹 었다."
+          "별로 남지 않을 만큼 대부분",
+          "아주 조금",
+          "전혀",
+          "항상 똑같이"
         ],
-        "a": 1,
-        "ex": "조사는 앞말에 붙이고 낱말 단위로 띄어 ‘나는 밥을 먹었다.’로 써요.",
-        "hint": "조사는 앞말에 붙여 쓰는 걸 기억하세요."
+        "a": 0,
+        "ex": "‘거의’는 ‘별로 남지 않을 만큼 대부분’이라는 뜻이에요.",
+        "hint": "‘거의 다’라는 말을 떠올려 보세요."
       },
       {
-        "id": "s6-k4",
+        "id": "s7-k4",
         "type": "mc",
-        "q": "다음 중 맞춤법이 바른 낱말은?",
+        "q": "다음 낱말 중 바른 표기는?",
         "opts": [
-          "어떡게",
+          "몇일",
+          "어떡해",
           "일찍히",
-          "깨끗이",
           "가까히"
         ],
-        "a": 2,
+        "a": 1,
+        "ex": "‘어떡해’는 ‘어떻게 해’의 준말로 바른 표기예요.",
+        "hint": "준말을 표기할 때의 규칙을 생각해 보세요."
+      },
+      {
+        "id": "s7-k5",
+        "type": "mc",
+        "q": "다음 중 맞춤법이 올바른 낱말은?",
+        "opts": [
+          "깨끗이",
+          "깨끗히",
+          "가만이",
+          "곰곰히"
+        ],
+        "a": 0,
         "ex": "‘깨끗이’가 바른 표기예요.",
-        "hint": "‘깨끗’ 뒤에 ‘-이’와 ‘-히’ 중 무엇이 맞나요?"
+        "hint": "‘-이/-히’ 부사 표기를 떠올려 보세요."
       },
       {
-        "id": "s6-k5",
+        "id": "s7-k6",
         "type": "mc",
-        "q": "다음 중 ‘거의 다’라는 뜻이 들어 있는 낱말은?",
+        "q": "다음 문장 중 띄어쓰기가 바른 것은?",
         "opts": [
-          "부지런히",
-          "거의",
-          "금세",
-          "천천히"
+          "동생이 공을 찼다.",
+          "동생이공을찼다.",
+          "동생 이 공을 찼다.",
+          "동생이 공 을 찼다."
         ],
-        "a": 1,
-        "ex": "‘거의’는 목표에 아주 가깝게 되었다는 뜻이에요.",
-        "hint": "딱 맞는 부사를 고르세요."
+        "a": 0,
+        "ex": "낱말과 낱말 사이를 띄어 써야 해요.",
+        "hint": "낱말이 어디서 시작하고 끝나는지 찾아보세요."
       },
       {
-        "id": "s6-k6",
+        "id": "s7-k7",
         "type": "mc",
-        "q": "‘금새’와 ‘금세’ 중 ‘지금 바로(금시에)’의 뜻을 가진 바른 표기는?",
-        "opts": [
-          "금새",
-          "금세",
-          "굼세",
-          "금셰"
-        ],
-        "a": 1,
-        "ex": "‘금시에’가 줄어든 ‘금세’가 바른 표기예요.",
-        "hint": "‘금시에’를 빠르게 줄여 말해 보세요."
-      },
-      {
-        "id": "s6-k7",
-        "type": "mc",
-        "q": "다음 중 ‘크다’의 반대말(반의어)은?",
+        "q": "‘높다’의 반대말은?",
         "opts": [
           "길다",
-          "작다",
-          "높다",
+          "낮다",
+          "짧다",
           "넓다"
         ],
         "a": 1,
-        "ex": "‘크다’의 반대는 ‘작다’예요.",
-        "hint": "크기가 서로 반대인 말을 찾으세요."
+        "ex": "‘높다’의 반대말은 ‘낮다’예요.",
+        "hint": "위아래를 나타내는 말을 생각해 보세요."
       },
       {
-        "id": "s6-k8",
+        "id": "s7-k8",
         "type": "mc",
-        "q": "다음 중 ‘기쁘다’와 뜻이 비슷한 말(유의어)은?",
+        "q": "‘빠르다’와 뜻이 비슷한 말은?",
         "opts": [
-          "슬프다",
-          "즐겁다",
-          "화나다",
-          "무섭다"
+          "느리다",
+          "재빠르다",
+          "조용하다",
+          "무겁다"
         ],
         "a": 1,
-        "ex": "‘즐겁다’, ‘신나다’는 ‘기쁘다’와 비슷한 느낌이에요.",
-        "hint": "좋은 기분을 나타내는 말을 고르세요."
+        "ex": "‘재빠르다’는 ‘빠르다’와 뜻이 비슷해요.",
+        "hint": "같은 뜻을 가진 다른 낱말을 찾으세요."
       },
       {
-        "id": "s6-k9",
+        "id": "s7-k9",
         "type": "ox",
-        "q": "‘호랑이도 제 말 하면 온다.’는 남의 이야기를 할 때 바로 그 사람이 나타날 수 있다는 속담이다.",
+        "q": "‘발 없는 말이 천 리 간다.’는 말은 빨리 퍼진다는 뜻이다.",
         "a": true,
-        "ex": "맞아요! 없는 사람 이야기도 조심하라는 뜻이에요.",
-        "hint": "말하던 사람이 딱 등장하는 상황을 떠올려 보세요."
+        "ex": "말은 다리가 없어도 멀리까지 빨리 퍼진다는 뜻이에요.",
+        "hint": "소문이 얼마나 빨리 퍼지는지 생각해 보세요."
       },
       {
-        "id": "s6-k10",
+        "id": "s7-k10",
         "type": "mc",
-        "q": "다음 문장에서 알맞은 문장 부호는?\n‘우와, 무지개가 정말 예쁘다(   )’",
+        "q": "‘우와, 꽃이 정말 예쁘다(   )’에 들어갈 문장 부호는?",
         "opts": [
           "?",
           ".",
@@ -3065,303 +3095,486 @@ var BANK = {
           ","
         ],
         "a": 2,
-        "ex": "놀람이나 감탄을 나타낼 때는 느낌표(!)를 써요.",
-        "hint": "감탄하는 문장 끝의 부호예요."
+        "ex": "기쁨이나 놀람을 나타낼 때는 느낌표(!)를 써요.",
+        "hint": "감탄하는 말 끝에 쓰는 부호예요."
       },
       {
-        "id": "s6-k11",
+        "id": "s7-k11",
         "type": "mc",
-        "q": "‘누구에게 부탁할 때’ 쓰는 말투로 가장 알맞은 것은?",
+        "q": "선생님께 말할 때 가장 알맞은 말투는?",
         "opts": [
-          "이것 좀 줘!",
-          "이것 좀 빌려 주실 수 있나요?",
-          "당장 가져와.",
-          "빨리 내놔."
+          "이리 와!",
+          "선생님, 이것 좀 도와주세요.",
+          "빨리 내놔.",
+          "당장 해."
         ],
         "a": 1,
-        "ex": "공손하게 ‘~해 주실 수 있나요?’라고 말하면 좋아요.",
-        "hint": "상대방 기분이 좋을 말을 고르세요."
+        "ex": "윗사람에게는 높임말로 정중하게 부탁해요.",
+        "hint": "상대가 누구인지 생각하고 고르세요."
       },
       {
-        "id": "s6-k12",
+        "id": "s7-k12",
         "type": "mc",
-        "q": "다음 중 낱말의 짜임에서 ‘책가방’의 뜻과 가장 가까운 것은?",
+        "q": "다음 중 소리를 흉내 낸 말은?",
         "opts": [
-          "책을 파는 가게",
-          "책을 넣어 메는 가방",
-          "책상 위의 연필",
-          "가방에 달린 인형"
-        ],
-        "a": 1,
-        "ex": "책+가방이 합쳐져 ‘책을 담는 가방’이라는 뜻이 됐어요.",
-        "hint": "두 낱말의 뜻을 합쳐 보세요."
-      },
-      {
-        "id": "s6-k13",
-        "type": "mc",
-        "q": "다음 중 ‘소리’를 흉내 낸 말(의성어)은?",
-        "opts": [
-          "폴짝폴짝",
           "반짝반짝",
-          "멍멍",
-          "아장아장"
-        ],
-        "a": 2,
-        "ex": "‘멍멍’은 강아지 소리를 흉내 낸 말이에요.",
-        "hint": "귀로 들리는 소리를 고르세요."
-      },
-      {
-        "id": "s6-k14",
-        "type": "mc",
-        "q": "다음 중 ‘모양이나 움직임’을 흉내 낸 말(의태어)은?",
-        "opts": [
-          "딸랑딸랑",
           "야옹야옹",
           "데굴데굴",
-          "째깍째깍"
+          "아장아장"
+        ],
+        "a": 1,
+        "ex": "‘야옹야옹’은 고양이 우는 소리를 흉내 낸 의성어예요.",
+        "hint": "귀로 들을 수 있는 소리인지 생각하세요."
+      },
+      {
+        "id": "s7-k13",
+        "type": "mc",
+        "q": "다음 중 움직이는 모습을 흉내 낸 말(의태어)은?",
+        "opts": [
+          "멍멍",
+          "째깍째깍",
+          "아장아장",
+          "딸랑딸랑"
         ],
         "a": 2,
-        "ex": "‘데굴데굴’은 공 등이 굴러가는 모습을 흉내 낸 말이에요.",
-        "hint": "눈으로 보이는 움직임을 고르세요."
+        "ex": "‘아장아장’은 아기가 걷는 모습을 흉내 낸 의태어예요.",
+        "hint": "소리가 아니라 움직이는 모습을 떠올려 보세요."
       },
       {
-        "id": "s6-k15",
-        "type": "mc",
-        "q": "글에서 ‘중심 문장’을 잘 찾는 방법은?",
-        "opts": [
-          "가장 짧은 문장을 고른다.",
-          "글 전체에서 말하려는 가장 중요한 내용을 찾는다.",
-          "맨 마지막 낱말만 읽는다.",
-          "느낌표가 있는 문장만 고른다."
-        ],
-        "a": 1,
-        "ex": "나머지 문장이 모두 설명해 주는 대표 문장이 중심 문장이에요.",
-        "hint": "글의 핵심을 담은 문장이에요."
-      },
-      {
-        "id": "s6-k16",
-        "type": "mc",
-        "q": "다음 중 높임말이 바르게 쓰인 것은?",
-        "opts": [
-          "할머니가 밥을 먹어.",
-          "할머니께서 진지를 드세요.",
-          "선생님이 집에 가.",
-          "아빠가 잤어."
-        ],
-        "a": 1,
-        "ex": "‘께서’, ‘진지’, ‘드세요’가 모두 바른 높임말이에요.",
-        "hint": "어른께 쓰는 공손한 낱말을 찾으세요."
-      },
-      {
-        "id": "s6-k17",
-        "type": "mc",
-        "q": "사자성어 ‘일석이조(一石二鳥)’의 뜻은?",
-        "opts": [
-          "돌 한 개로 새 두 마리를 잡듯 한 가지 일로 두 가지 이익을 얻음",
-          "돌을 던지지 말아야 함",
-          "새가 하늘을 높이 남",
-          "하루에 두 번 밥을 먹음"
-        ],
-        "a": 0,
-        "ex": "하나를 해서 두 가지 좋은 결과를 얻는다는 뜻이에요.",
-        "hint": "一(하나) 石(돌) 二(둘) 鳥(새)예요."
-      },
-      {
-        "id": "s6-k18",
-        "type": "mc",
-        "q": "‘개구리 올챙이 적 생각 못 한다.’는 무슨 뜻일까요?",
-        "opts": [
-          "개구리는 수영을 잘한다.",
-          "지금 잘살게 되어서 어렵던 옛날을 잊는다.",
-          "올챙이는 꼬리가 길다.",
-          "개구리는 겨울잠을 잔다."
-        ],
-        "a": 1,
-        "ex": "처지가 나아진 뒤 예전 모습을 잊는 것을 뜻해요.",
-        "hint": "어른 개구리가 어릴 때를 잊어버린 모습이에요."
-      },
-      {
-        "id": "s6-k19",
+        "id": "s7-k14",
         "type": "ox",
-        "q": "일기에는 그날 날짜, 날씨, 있었던 일과 나의 생각·느낌을 쓴다.",
+        "q": "중심 문장은 글쓴이가 가장 하고 싶은 말을 담은 문장이다.",
         "a": true,
-        "ex": "맞아요! 솔직한 생각과 느낌을 넣으면 좋은 일기가 돼요.",
-        "hint": "일기장을 펼쳤을 때 맨 위에 적는 것들을 떠올려 보세요."
+        "ex": "중심 문장은 글 전체에서 가장 중요한 내용을 담아요.",
+        "hint": "글쓴이가 전하려는 핵심을 생각해 보세요."
       },
       {
-        "id": "s6-k20",
+        "id": "s7-k15",
         "type": "mc",
-        "q": "‘배가 고프다’의 ‘배’와 소리는 같지만 뜻이 다른 말은?",
+        "q": "윗사람에게 ‘밥’을 높여 이르는 말은?",
         "opts": [
-          "바다 위를 가는 배",
-          "맛있게 밥을 먹어 부른 배",
-          "배꼽이 있는 배",
-          "배가 아프다의 배"
+          "진지",
+          "밥",
+          "간식",
+          "국물"
         ],
         "a": 0,
-        "ex": "먹는 과일 ‘배’나 탈 것 ‘배’는 동음이의어예요.",
-        "hint": "신체 부위가 아닌 다른 뜻의 ‘배’를 찾으세요."
+        "ex": "어른께는 ‘밥’을 ‘진지’라고 높여요.",
+        "hint": "옛날부터 어른께 쓰던 밥 이름이에요."
       },
       {
-        "id": "s6-k21",
+        "id": "s7-k16",
         "type": "mc",
-        "q": "다음 중 띄어쓰기가 바른 것은?",
+        "q": "‘천 리 길도 한 걸음부터’의 뜻으로 알맞은 것은?",
         "opts": [
-          "사과한개",
-          "사과 한 개",
-          "사과한 개",
-          "사 과 한개"
-        ],
-        "a": 1,
-        "ex": "단위(개, 명, 마리) 앞은 띄어 써서 ‘사과 한 개’가 맞아요.",
-        "hint": "수를 세는 단위 앞을 띄어 쓰세요."
-      },
-      {
-        "id": "s6-k22",
-        "type": "mc",
-        "q": "‘참새가 방앗간을 그냥 지나치랴.’와 가장 어울리는 상황은?",
-        "opts": [
-          "좋아하는 떡볶이 집 앞을 그냥 못 지나치고 들어갔다.",
-          "숙제를 다 하고 일찍 잤다.",
-          "우산을 챙겨 학교에 갔다.",
-          "일찍 일어나 체조를 했다."
+          "큰일도 작은 것부터 시작해야 한다.",
+          "길이 아주 멀면 가지 않는다.",
+          "한 걸음은 아주 짧다.",
+          "먼 길은 빠르게 달려야 한다."
         ],
         "a": 0,
-        "ex": "자기가 좋아하는 것을 보면 그냥 지나치기 어렵다는 뜻이에요.",
-        "hint": "방앗간에 좋아하는 곡식이 가득하다고 생각해 보세요."
+        "ex": "아무리 큰일도 작은 일부터 한 걸음씩 시작해야 이루어진다는 뜻이에요.",
+        "hint": "첫걸음의 중요성을 생각해 보세요."
       },
       {
-        "id": "s6-k23",
+        "id": "s7-k17",
         "type": "mc",
-        "q": "다음 중 ‘~로’와 ‘~으로’의 쓰임이 바른 것은?",
+        "q": "‘고래 싸움에 새우 등 터진다.’의 뜻으로 알맞은 것은?",
         "opts": [
-          "연필로 썼다.",
-          "연필으로 썼다.",
-          "학교으로 갔다.",
-          "집로 돌아갔다."
+          "힘센 사람들끼리 싸우면 약한 사람이 피해를 본다.",
+          "고래는 새우를 잡아먹는다.",
+          "바다에서는 싸우면 안 된다.",
+          "새우는 등이 약하다."
         ],
         "a": 0,
-        "ex": "‘ㄹ’ 받침 뒤에는 ‘로’(연필로), 자음(ㄹ 제외) 뒤에는 ‘으로’(집으로), 모음 뒤에는 ‘로’(학교로)를 써요.",
-        "hint": "받침 소리 ‘ㄹ’ 뒤에 무엇이 자연스러운지 읽어 보세요."
+        "ex": "힘센 사람들끼리 싸우면 그 사이에 있는 약한 사람이 피해를 본다는 뜻이에요.",
+        "hint": "고래와 새우의 크기를 견주어 생각해 보세요."
       },
       {
-        "id": "s6-k24",
-        "type": "mc",
-        "q": "글을 쓸 때 ‘처음-가운데-끝’ 중 사건이 가장 재미있게 펼쳐지는 부분은?",
-        "opts": [
-          "처음",
-          "가운데",
-          "끝",
-          "제목"
-        ],
-        "a": 1,
-        "ex": "‘가운데’에서 이야기와 사건이 자세히 전개돼요.",
-        "hint": "인물 소개는 처음, 정리는 끝이에요."
-      },
-      {
-        "id": "s6-k25",
+        "id": "s7-k18",
         "type": "ox",
-        "q": "책을 읽고 난 느낌과 생각을 정리해 쓴 글을 ‘독후감’이라고 한다.",
+        "q": "편지는 받는 사람에게 하고 싶은 말을 전하는 글이다.",
         "a": true,
-        "ex": "맞아요! 독서 감상문의 줄임말이에요.",
-        "hint": "‘독(읽을 독) 후(뒤 후) 감(느낄 감)’이에요."
+        "ex": "편지는 보고 싶은 마음이나 전하고 싶은 말을 적어 보내는 글이에요.",
+        "hint": "누군가에게 보내는 글의 특징을 생각해 보세요."
+      },
+      {
+        "id": "s7-k19",
+        "type": "mc",
+        "q": "‘눈이 온다’의 ‘눈’과 소리는 같지만 뜻이 다른 말은?",
+        "opts": [
+          "사람의 눈",
+          "겨울",
+          "하늘",
+          "바람"
+        ],
+        "a": 0,
+        "ex": "날씨의 ‘눈’과 얼굴의 ‘눈’은 소리는 같아도 뜻이 달라요.",
+        "hint": "사람 얼굴에 있는 것을 떠올려 보세요."
+      },
+      {
+        "id": "s7-k20",
+        "type": "mc",
+        "q": "‘학교(   ) 간다.’에 알맞은 말은?",
+        "opts": [
+          "으로",
+          "로",
+          "로써",
+          "으로서"
+        ],
+        "a": 1,
+        "ex": "받침이 없으면 ‘-로’를 써요. ‘학교로’가 맞아요.",
+        "hint": "앞말에 받침이 있는지 확인하세요."
+      },
+      {
+        "id": "s7-k21",
+        "type": "mc",
+        "q": "이야기에서 사건이 일어난 때와 장소를 무엇이라고 할까요?",
+        "opts": [
+          "제목",
+          "배경",
+          "인물",
+          "느낌"
+        ],
+        "a": 1,
+        "ex": "이야기의 배경은 사건이 일어난 시간과 장소예요.",
+        "hint": "시간과 장소를 아우르는 말이에요."
+      },
+      {
+        "id": "s7-k22",
+        "type": "mc",
+        "q": "다음 중 이유를 나타내는 문장은?",
+        "opts": [
+          "비가 와서 우산을 썼다.",
+          "비가 오지만 우산을 썼다.",
+          "비가 오고 우산을 썼다.",
+          "비가 오면 우산을 쓸 것이다."
+        ],
+        "a": 0,
+        "ex": "‘비가 와서’가 이유, ‘우산을 썼다’가 결과예요.",
+        "hint": "앞부분이 이유인지 찾아보세요."
+      },
+      {
+        "id": "s7-k23",
+        "type": "mc",
+        "q": "다음 중 ‘자랑’의 뜻으로 알맞은 것은?",
+        "opts": [
+          "자신이 가진 좋은 점을 뽐내어 말한다.",
+          "남의 물건을 훔친다.",
+          "약속을 어긴다.",
+          "모르는 척한다."
+        ],
+        "a": 0,
+        "ex": "자랑은 자신의 좋은 점이나 가진 것을 뽐내는 일이에요.",
+        "hint": "자신의 것을 남에게 보여 주고 싶은 마음을 떠올려 보세요."
+      },
+      {
+        "id": "s7-k24",
+        "type": "mc",
+        "q": "다음 중 ‘책상’의 뜻으로 알맞은 것은?",
+        "opts": [
+          "책을 읽거나 공부하는 상",
+          "책을 넣는 가방",
+          "책을 파는 가게",
+          "책을 꽂는 시계"
+        ],
+        "a": 0,
+        "ex": "‘책상’은 책을 펴 놓고 공부하는 상이에요.",
+        "hint": "각 글자가 뜻을 나타내요."
+      },
+      {
+        "id": "s7-k25",
+        "type": "ox",
+        "q": "동시는 짧은 글 속에 느낌과 생각을 리듬감 있게 담아 쓴 글이다.",
+        "a": true,
+        "ex": "동시는 짧고 운율이 있는 글로, 느낌과 생각을 담아요.",
+        "hint": "운율이 느껴지는 짧은 글을 떠올려 보세요."
       }
     ],
     "english": [
       {
-        "id": "s6-e1",
+        "id": "s7-e1",
         "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nThe cat is (   ) the box. (상자 안에)",
+        "q": "빈칸에 알맞은 말은?\nLook! The boy is (   ) the piano.",
         "opts": [
-          "in",
-          "on",
-          "under",
-          "at"
-        ],
-        "a": 0,
-        "ex": "‘in’은 ‘~ 안에’라는 뜻이에요.",
-        "hint": "상자 바깥이 아니라 안쪽이에요.",
-        "sayAfter": "The cat is in the box."
-      },
-      {
-        "id": "s6-e2",
-        "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nI go to bed (   ) 9:30.",
-        "opts": [
-          "in",
-          "on",
-          "at",
-          "by"
+          "play",
+          "plays",
+          "playing",
+          "played"
         ],
         "a": 2,
-        "ex": "정확한 시각 앞에는 ‘at’을 써요.",
-        "hint": "시간(9시 30분) 앞에 쓰는 전치사예요.",
-        "sayAfter": "I go to bed at 9:30."
+        "ex": "‘Look!’과 ‘is’가 있으므로 현재진행형 playing을 써요.",
+        "hint": "지금 하고 있는 일은 be동사 + 동사-ing로 나타내요.",
+        "sayAfter": "Look! The boy is playing the piano."
       },
       {
-        "id": "s6-e3",
+        "id": "s7-e2",
         "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nI go to Seoul (   ) KTX.",
+        "q": "빈칸에 알맞은 말은?\nMy father (   ) TV every evening.",
         "opts": [
-          "at",
-          "in",
-          "by",
-          "on"
-        ],
-        "a": 2,
-        "ex": "교통수단(bus, train, KTX) 앞에는 ‘by’를 써요.",
-        "hint": "무엇을 타고 가는지 말할 때 쓰는 말이에요.",
-        "sayAfter": "I go to Seoul by KTX."
-      },
-      {
-        "id": "s6-e4",
-        "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nMy shoes are (   ) the chair. (의자 아래에)",
-        "opts": [
-          "in",
-          "on",
-          "under",
-          "to"
-        ],
-        "a": 2,
-        "ex": "‘under’는 ‘~ 아래에’라는 뜻이에요.",
-        "hint": "의자 밑(아래)을 뜻하는 단어를 고르세요.",
-        "sayAfter": "My shoes are under the chair."
-      },
-      {
-        "id": "s6-e5",
-        "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nCan you ride a bike? — Yes, I (   ).",
-        "opts": [
-          "do",
-          "can",
-          "am",
-          "is"
+          "watch",
+          "watches",
+          "watching",
+          "is watch"
         ],
         "a": 1,
-        "ex": "Can으로 물으면 can으로 답해요.",
-        "hint": "질문 맨 앞의 말을 다시 써 보세요.",
-        "sayAfter": "Yes, I can."
+        "ex": "주어 My father는 3인칭 단수이고 every evening은 습관이므로 watches를 써요.",
+        "hint": "주어가 한 사람인지 확인하고 동사 모양을 고르세요.",
+        "sayAfter": "My father watches TV every evening."
       },
       {
-        "id": "s6-e6",
+        "id": "s7-e3",
         "type": "mc",
-        "q": "빈칸에 알맞은 말은?\n(   ) he like apples?",
+        "q": "빈칸에 알맞은 말은?\n(   ) does your mother go to work? — By bus.",
+        "opts": [
+          "What",
+          "How",
+          "Who",
+          "When"
+        ],
+        "a": 1,
+        "ex": "교통수단을 물을 때는 How를 써요.",
+        "hint": "대답이 ‘By bus’인 것을 보고 무엇을 묻는지 생각하세요.",
+        "sayAfter": "How does your mother go to work? — By bus."
+      },
+      {
+        "id": "s7-e4",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nI have (   ) orange and (   ) banana.",
+        "opts": [
+          "a, an",
+          "an, an",
+          "an, a",
+          "a, a"
+        ],
+        "a": 2,
+        "ex": "orange는 모음 소리로 시작해서 an, banana는 자음 소리로 시작해서 a를 써요.",
+        "hint": "첫소리가 모음인지 자음인지 소리 내어 읽어 보세요.",
+        "sayAfter": "I have an orange and a banana."
+      },
+      {
+        "id": "s7-e5",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nThe grocery store is (   ) the bank and the bakery.",
+        "opts": [
+          "under",
+          "between",
+          "on",
+          "in"
+        ],
+        "a": 1,
+        "ex": "‘A와 B 사이에’는 between A and B예요.",
+        "hint": "두 곳 사이를 나타내는 전치사를 찾으세요.",
+        "sayAfter": "The grocery store is between the bank and the bakery."
+      },
+      {
+        "id": "s7-e6",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nWe go to school (   ) Monday (   ) 8 o’clock.",
+        "opts": [
+          "on, at",
+          "in, on",
+          "at, in",
+          "on, in"
+        ],
+        "a": 0,
+        "ex": "요일에는 on, 시각에는 at을 써요.",
+        "hint": "요일과 시간 앞에 쓰는 전치사를 각각 생각하세요.",
+        "sayAfter": "We go to school on Monday at 8 o'clock."
+      },
+      {
+        "id": "s7-e7",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\n(   ) you like some juice? — Yes, please.",
         "opts": [
           "Do",
           "Does",
-          "Is",
-          "Are"
+          "Are",
+          "Is"
         ],
-        "a": 1,
-        "ex": "he(그)는 3인칭 단수라 Does로 물어요.",
-        "hint": "he, she 뒤 일반동사 질문은 무엇으로 시작하나요?",
-        "sayAfter": "Does he like apples?"
+        "a": 0,
+        "ex": "주어가 you이므로 Do를 써요.",
+        "hint": "주어 you에 어울리는 조동사를 고르세요.",
+        "sayAfter": "Do you like some juice? — Yes, please."
       },
       {
-        "id": "s6-e7",
+        "id": "s7-e8",
         "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nShe (   ) like onions.",
+        "q": "빈칸에 알맞은 말은?\nShe (   ) not like green tea.",
+        "opts": [
+          "do",
+          "does",
+          "is",
+          "are"
+        ],
+        "a": 1,
+        "ex": "3인칭 단수 주어 She 뒤에는 does를 써서 does not을 만들어요.",
+        "hint": "She에 맞는 부정 조동사를 떠올리세요.",
+        "sayAfter": "She does not like green tea."
+      },
+      {
+        "id": "s7-e9",
+        "type": "mc",
+        "q": "‘그들은 도서관에 있지 않다.’의 빈칸에 알맞은 말은?\nThey (   ) not in the library.",
+        "opts": [
+          "is",
+          "am",
+          "are",
+          "does"
+        ],
+        "a": 2,
+        "ex": "주어 They에는 be동사 are를 써요.",
+        "hint": "주어가 여럿일 때 쓰는 be동사를 고르세요.",
+        "sayAfter": "They are not in the library."
+      },
+      {
+        "id": "s7-e10",
+        "type": "mc",
+        "q": "‘그는 수영을 잘한다.’에 가장 가까운 문장은?",
+        "opts": [
+          "He can swim well.",
+          "He can’t swim.",
+          "He is swimming.",
+          "He likes apples."
+        ],
+        "a": 0,
+        "ex": "‘~을 잘하다’는 ‘can + 동사 + well’로 나타낼 수 있어요.",
+        "hint": "‘할 수 있다’는 뜻의 조동사를 떠올려 보세요.",
+        "sayAfter": "He can swim well."
+      },
+      {
+        "id": "s7-e11",
+        "type": "mc",
+        "q": "‘너의 생일은 언제니?’에 알맞은 영어 문장은?",
+        "opts": [
+          "When is your birthday?",
+          "What is your birthday?",
+          "Who is your birthday?",
+          "Where is your birthday?"
+        ],
+        "a": 0,
+        "ex": "‘언제’는 When이에요.",
+        "hint": "때를 묻는 의문사를 고르세요.",
+        "sayAfter": "When is your birthday?"
+      },
+      {
+        "id": "s7-e12",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\n(   ) books are over there. (저 책들)",
+        "opts": [
+          "This",
+          "That",
+          "These",
+          "Those"
+        ],
+        "a": 3,
+        "ex": "멀리 있는 여러 개를 가리킬 때는 Those를 써요.",
+        "hint": "멀리 있고 여러 개인지 확인하세요.",
+        "sayAfter": "Those books are over there."
+      },
+      {
+        "id": "s7-e13",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nThere (   ) some milk in the glass.",
+        "opts": [
+          "is",
+          "are",
+          "am",
+          "do"
+        ],
+        "a": 0,
+        "ex": "milk는 셀 수 없는 명사이므로 There is를 써요.",
+        "hint": "milk를 하나, 둘 셀 수 있는지 생각해 보세요.",
+        "sayAfter": "There is some milk in the glass."
+      },
+      {
+        "id": "s7-e14",
+        "type": "mc",
+        "q": "‘고양이는 침대 위에 있다.’를 영어로 바르게 쓴 것은?",
+        "opts": [
+          "The cat is on the bed.",
+          "The cat is in the bed.",
+          "The cat is under the bed.",
+          "The cat is at the bed."
+        ],
+        "a": 0,
+        "ex": "‘~위에’는 on이에요.",
+        "hint": "위·안·아래 중 어디인지 확인하세요.",
+        "sayAfter": "The cat is on the bed."
+      },
+      {
+        "id": "s7-e15",
+        "type": "mc",
+        "q": "다음 대화의 빈칸에 알맞은 말은?\nA: How old are you?\nB: I’m (   ).",
+        "opts": [
+          "ten years old",
+          "fine, thank you",
+          "in the classroom",
+          "very well"
+        ],
+        "a": 0,
+        "ex": "나이를 물었으므로 ‘~살’이라고 답해요.",
+        "hint": "How old가 무엇을 묻는지 생각하세요.",
+        "sayAfter": "I'm ten years old."
+      },
+      {
+        "id": "s7-e16",
+        "type": "mc",
+        "q": "다음 중 ‘날씨’를 나타내는 낱말은?",
+        "opts": [
+          "windy",
+          "Wednesday",
+          "pencil",
+          "rabbit"
+        ],
+        "a": 0,
+        "ex": "windy는 ‘바람이 부는’이라는 날씨 표현이에요.",
+        "hint": "‘바람’을 뜻하는 wind를 떠올려 보세요.",
+        "sayAfter": "windy"
+      },
+      {
+        "id": "s7-e17",
+        "type": "ox",
+        "q": "‘It’s rainy.’는 ‘비가 온다’라는 뜻이다.",
+        "a": true,
+        "ex": "rainy는 ‘비 오는’이라는 뜻이에요.",
+        "hint": "rain이 ‘비’라는 뜻이에요.",
+        "sayAfter": "It's rainy."
+      },
+      {
+        "id": "s7-e18",
+        "type": "mc",
+        "q": "‘교실’을 뜻하는 영어 단어는?",
+        "opts": [
+          "classroom",
+          "library",
+          "playground",
+          "hospital"
+        ],
+        "a": 0,
+        "ex": "classroom은 ‘교실’이에요.",
+        "hint": "학교 안의 여러 장소 이름을 떠올려 보세요.",
+        "sayAfter": "classroom"
+      },
+      {
+        "id": "s7-e19",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nI (   ) to the park with my friends yesterday.",
+        "opts": [
+          "go",
+          "goes",
+          "went",
+          "going"
+        ],
+        "a": 2,
+        "ex": "yesterday가 있으므로 go의 과거형 went를 써요.",
+        "hint": "지난 일을 나타내는 말이 있는지 찾아보세요.",
+        "sayAfter": "I went to the park with my friends yesterday."
+      },
+      {
+        "id": "s7-e20",
+        "type": "mc",
+        "q": "‘그는 축구를 좋아하지 않는다.’의 빈칸에 알맞은 말은?\nHe (   ) like soccer.",
         "opts": [
           "don’t",
           "doesn’t",
@@ -3369,242 +3582,38 @@ var BANK = {
           "aren’t"
         ],
         "a": 1,
-        "ex": "주어가 She일 때 일반동사 부정은 doesn’t예요.",
-        "hint": "She와 짝이 되는 부정 말을 고르세요.",
-        "sayAfter": "She doesn't like onions."
+        "ex": "3인칭 단수 주어 He 뒤에는 doesn’t를 써요.",
+        "hint": "He에 어울리는 부정 조동사를 고르세요.",
+        "sayAfter": "He doesn't like soccer."
       },
       {
-        "id": "s6-e8",
+        "id": "s7-e21",
         "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nLook! The bird is (   ) in the sky.",
+        "q": "‘무엇을 좋아하니?’에 알맞은 영어 문장은?",
         "opts": [
-          "fly",
-          "flies",
-          "flying",
-          "flew"
-        ],
-        "a": 2,
-        "ex": "be동사(is) 뒤에서 ‘날고 있다’는 현재진행형 flying을 써요.",
-        "hint": "‘is + 동사-ing’ 모양을 떠올리세요.",
-        "sayAfter": "Look! The bird is flying in the sky."
-      },
-      {
-        "id": "s6-e9",
-        "type": "mc",
-        "q": "빈칸에 알맞은 be동사는?\nThey (   ) happy today.",
-        "opts": [
-          "am",
-          "is",
-          "are",
-          "be"
-        ],
-        "a": 2,
-        "ex": "They(그들)는 여러 명이므로 are를 써요.",
-        "hint": "여러 명일 때 쓰는 be동사예요.",
-        "sayAfter": "They are happy today."
-      },
-      {
-        "id": "s6-e10",
-        "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nThe book is (   ) the desk. (책상 위에)",
-        "opts": [
-          "on",
-          "in",
-          "under",
-          "at"
+          "What do you like?",
+          "How do you like?",
+          "Where do you like?",
+          "Who do you like?"
         ],
         "a": 0,
-        "ex": "표면 위에 올려져 있을 때는 ‘on’을 써요.",
-        "hint": "책상 위(닿아 있는 위)를 뜻하는 말이에요.",
-        "sayAfter": "The book is on the desk."
+        "ex": "‘무엇’은 What이에요.",
+        "hint": "사물을 묻는 의문사를 떠올리세요.",
+        "sayAfter": "What do you like?"
       },
       {
-        "id": "s6-e11",
-        "type": "mc",
-        "q": "‘너는 수영할 수 있니?’를 영어로 바르게 말한 것은?",
-        "opts": [
-          "Do you swim?",
-          "Can you swim?",
-          "Are you swim?",
-          "Is you swim?"
-        ],
-        "a": 1,
-        "ex": "할 수 있는 능력을 물을 때는 ‘Can you ~?’를 써요.",
-        "hint": "‘~할 수 있다’의 뜻을 가진 조동사를 고르세요.",
-        "sayAfter": "Can you swim?"
-      },
-      {
-        "id": "s6-e12",
-        "type": "mc",
-        "q": "빈칸에 알맞은 의문사는?\n(   ) is your name? — My name is Minho.",
-        "opts": [
-          "Who",
-          "What",
-          "Where",
-          "When"
-        ],
-        "a": 1,
-        "ex": "이름이 ‘무엇’인지 물을 때는 What을 써요.",
-        "hint": "‘무엇’을 뜻하는 의문사예요.",
-        "sayAfter": "What is your name?"
-      },
-      {
-        "id": "s6-e13",
-        "type": "mc",
-        "q": "빈칸에 알맞은 의문사는?\n(   ) is my pencil? — It’s on the desk.",
-        "opts": [
-          "What",
-          "Who",
-          "Where",
-          "How"
-        ],
-        "a": 2,
-        "ex": "장소(‘어디에’)를 물을 때는 Where를 써요.",
-        "hint": "대답이 장소(on the desk)예요.",
-        "sayAfter": "Where is my pencil?"
-      },
-      {
-        "id": "s6-e14",
-        "type": "mc",
-        "q": "빈칸에 알맞은 말은?\n(   ) you like pizza? — Yes, I do.",
-        "opts": [
-          "Do",
-          "Does",
-          "Are",
-          "Can"
-        ],
-        "a": 0,
-        "ex": "you와 일반동사 like가 있으므로 Do로 물어요.",
-        "hint": "대답 ‘Yes, I do.’를 힌트로 보세요.",
-        "sayAfter": "Do you like pizza?"
-      },
-      {
-        "id": "s6-e15",
-        "type": "mc",
-        "q": "영어 ‘umbrella’의 뜻은?",
-        "opts": [
-          "가방",
-          "우산",
-          "신발",
-          "모자"
-        ],
-        "a": 1,
-        "ex": "umbrella는 비 올 때 쓰는 ‘우산’이에요.",
-        "hint": "비가 올 때 들고 나가는 물건이에요.",
-        "sayAfter": "umbrella"
-      },
-      {
-        "id": "s6-e16",
-        "type": "mc",
-        "q": "영어 ‘library’의 뜻은?",
-        "opts": [
-          "병원",
-          "은행",
-          "도서관",
-          "공원"
-        ],
-        "a": 2,
-        "ex": "library는 책을 읽고 빌리는 ‘도서관’이에요.",
-        "hint": "책이 아주 많이 있는 곳이에요.",
-        "sayAfter": "library"
-      },
-      {
-        "id": "s6-e17",
+        "id": "s7-e22",
         "type": "ox",
-        "q": "‘Thank you.’라고 들으면 ‘You’re welcome.’으로 답할 수 있다.",
+        "q": "‘Let’s go to the zoo.’는 ‘동물원에 가자.’라는 뜻이다.",
         "a": true,
-        "ex": "맞아요! ‘천만에요’라는 뜻의 자연스러운 인사예요.",
-        "hint": "고맙다는 말에 대한 답을 떠올리세요.",
-        "sayAfter": "You're welcome."
+        "ex": "Let’s는 ‘~하자’라는 뜻이에요.",
+        "hint": "‘Let’s’의 뜻을 떠올려 보세요.",
+        "sayAfter": "Let's go to the zoo."
       },
       {
-        "id": "s6-e18",
+        "id": "s7-e23",
         "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nI have (   ) apple.",
-        "opts": [
-          "a",
-          "an",
-          "two",
-          "many"
-        ],
-        "a": 1,
-        "ex": "apple은 모음 소리(애)로 시작해서 a 대신 an을 써요.",
-        "hint": "a, e, i, o, u 모음 소리 앞의 관사예요.",
-        "sayAfter": "I have an apple."
-      },
-      {
-        "id": "s6-e19",
-        "type": "mc",
-        "q": "다음 중 ‘날씨’와 관련된 단어가 아닌 것은?",
-        "opts": [
-          "sunny",
-          "rainy",
-          "cloudy",
-          "hungry"
-        ],
-        "a": 3,
-        "ex": "hungry는 ‘배고픈’이라는 뜻이에요.",
-        "hint": "맑음/비/흐림이 아닌 걸 고르세요.",
-        "sayAfter": "hungry"
-      },
-      {
-        "id": "s6-e20",
-        "type": "mc",
-        "q": "‘How are you?’의 대답으로 알맞은 것은?",
-        "opts": [
-          "I’m ten years old.",
-          "I’m fine, thank you.",
-          "It’s a dog.",
-          "Yes, I can."
-        ],
-        "a": 1,
-        "ex": "안부를 물었으므로 ‘잘 지내요, 고마워요.’가 자연스러워요.",
-        "hint": "기분이나 상태를 묻는 질문이에요.",
-        "sayAfter": "I'm fine, thank you."
-      },
-      {
-        "id": "s6-e21",
-        "type": "mc",
-        "q": "‘지금 몇 시니?’를 영어로 말한 것은?",
-        "opts": [
-          "What time is it?",
-          "What day is it?",
-          "How old are you?",
-          "Where are you?"
-        ],
-        "a": 0,
-        "ex": "시간을 물을 때는 ‘What time is it?’이라고 해요.",
-        "hint": "time(시간)이 들어간 문장을 찾으세요.",
-        "sayAfter": "What time is it?"
-      },
-      {
-        "id": "s6-e22",
-        "type": "mc",
-        "q": "영어 ‘Wednesday’는 무슨 요일일까요?",
-        "opts": [
-          "월요일",
-          "화요일",
-          "수요일",
-          "목요일"
-        ],
-        "a": 2,
-        "ex": "Monday(월), Tuesday(화), Wednesday(수), Thursday(목)예요.",
-        "hint": "일주일 중 세 번째 평일이에요.",
-        "sayAfter": "Wednesday"
-      },
-      {
-        "id": "s6-e23",
-        "type": "ox",
-        "q": "‘Open the door.’는 ‘문을 열어라.’라는 뜻이다.",
-        "a": true,
-        "ex": "맞아요! 반대는 ‘Close the door.’예요.",
-        "hint": "Open과 Close의 뜻을 확인하세요.",
-        "sayAfter": "Open the door."
-      },
-      {
-        "id": "s6-e24",
-        "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nIt is (   ) in winter.",
+        "q": "빈칸에 알맞은 말은?\nIt’s (   ) today. Put on your coat.",
         "opts": [
           "hot",
           "cold",
@@ -3612,1037 +3621,1069 @@ var BANK = {
           "big"
         ],
         "a": 1,
-        "ex": "겨울(winter)은 ‘춥다(cold)’예요.",
-        "hint": "겨울 날씨를 나타내는 단어예요.",
-        "sayAfter": "It is cold in winter."
+        "ex": "코트를 입으라고 했으므로 ‘추운’이라는 뜻의 cold가 알맞아요.",
+        "hint": "코트를 입는 날의 날씨를 생각하세요.",
+        "sayAfter": "It's cold today. Put on your coat."
       },
       {
-        "id": "s6-e25",
+        "id": "s7-e24",
         "type": "mc",
-        "q": "빈칸에 알맞은 말은?\nI’m (   ) Korea.",
+        "q": "‘어머니’를 뜻하는 영어 단어는?",
         "opts": [
-          "from",
+          "father",
+          "mother",
+          "brother",
+          "sister"
+        ],
+        "a": 1,
+        "ex": "mother는 ‘어머니’예요.",
+        "hint": "가족 이름을 하나씩 떠올려 보세요.",
+        "sayAfter": "mother"
+      },
+      {
+        "id": "s7-e25",
+        "type": "mc",
+        "q": "빈칸에 알맞은 말은?\nThis gift is (   ) you.",
+        "opts": [
+          "for",
           "at",
           "on",
-          "under"
+          "in"
         ],
         "a": 0,
-        "ex": "‘be from ~’은 ‘~ 출신이다’라는 뜻이에요.",
-        "hint": "어느 나라에서 왔는지 말할 때 쓰는 말이에요.",
-        "sayAfter": "I'm from Korea."
+        "ex": "‘~를 위한’은 for예요.",
+        "hint": "선물이 누구를 향하는지 나타내는 말을 고르세요.",
+        "sayAfter": "This gift is for you."
       }
     ],
     "math": [
       {
-        "id": "s6-m1",
+        "id": "s7-m1",
         "type": "mc",
-        "q": "900 - 458 은 얼마일까요?",
+        "q": "478 + 356은 얼마일까요?",
         "opts": [
-          "432",
-          "442",
-          "452",
-          "542"
-        ],
-        "a": 1,
-        "ex": "받아내림하면 900 - 458 = 442예요.",
-        "hint": "900에서 450을 먼저 빼고 8을 더 빼 보세요."
-      },
-      {
-        "id": "s6-m2",
-        "type": "mc",
-        "q": "348 + 279 를 계산하면 얼마일까요?",
-        "opts": [
-          "617",
-          "627",
-          "637",
-          "527"
-        ],
-        "a": 1,
-        "ex": "일의 자리 8+9=17, 십의 자리 4+7+1=12, 백의 자리 3+2+1=6 → 627이에요.",
-        "hint": "받아올림을 빠뜨리지 않게 조심하세요."
-      },
-      {
-        "id": "s6-m3",
-        "type": "mc",
-        "q": "사탕이 18개씩 4봉지 있습니다. 이 중 25개를 동생에게 주면 몇 개가 남을까요?",
-        "opts": [
-          "45개",
-          "47개",
-          "52개",
-          "57개"
-        ],
-        "a": 1,
-        "ex": "18×4=72개, 72-25=47개가 남아요.",
-        "hint": "먼저 전체 사탕 수를 곱셈으로 구하세요."
-      },
-      {
-        "id": "s6-m4",
-        "type": "mc",
-        "q": "케이크 한 판을 10조각으로 똑같이 나누어 승운이가 4조각, 형이 3조각 먹었습니다. 남은 케이크는 몇 분의 몇?",
-        "opts": [
-          "2/10",
-          "3/10",
-          "4/10",
-          "7/10"
-        ],
-        "a": 1,
-        "ex": "먹은 양은 4+3=7조각이므로 남은 것은 10-7=3조각, 즉 3/10이에요.",
-        "hint": "전체를 10조각에서 먹은 조각을 빼세요."
-      },
-      {
-        "id": "s6-m5",
-        "type": "mc",
-        "q": "1m의 3/4은 몇 cm일까요?",
-        "opts": [
-          "25cm",
-          "50cm",
-          "75cm",
-          "80cm"
+          "724",
+          "824",
+          "834",
+          "844"
         ],
         "a": 2,
-        "ex": "1m=100cm이고 100의 1/4은 25cm이므로 3/4은 75cm예요.",
-        "hint": "1m는 100cm예요. 4등분 한 뒤 3조각을 더하세요."
+        "ex": "478 + 300 = 778, 778 + 56 = 834예요.",
+        "hint": "백의 자리부터 차례로 더해 보세요."
       },
       {
-        "id": "s6-m6",
+        "id": "s7-m2",
         "type": "mc",
-        "q": "다음 중 가장 큰 분수는?",
+        "q": "802 - 457은 얼마일까요?",
         "opts": [
-          "3/8",
-          "5/8",
-          "2/8",
-          "7/8"
+          "335",
+          "345",
+          "355",
+          "445"
         ],
-        "a": 3,
-        "ex": "분모가 같을 때는 분자가 클수록 큰 분수예요.",
-        "hint": "분모가 모두 8이니 위 숫자(분자)를 비교하세요."
+        "a": 1,
+        "ex": "802 - 400 = 402, 402 - 57 = 345예요.",
+        "hint": "받아내림에 주의하며 일의 자리부터 빼 보세요."
       },
       {
-        "id": "s6-m7",
+        "id": "s7-m3",
         "type": "mc",
-        "q": "2kg 350g 은 모두 몇 g일까요?",
+        "q": "24 × 3은 얼마일까요?",
         "opts": [
-          "235g",
-          "2035g",
-          "2350g",
-          "2530g"
+          "62",
+          "68",
+          "72",
+          "82"
         ],
         "a": 2,
-        "ex": "1kg = 1000g이므로 2000g + 350g = 2350g이에요.",
-        "hint": "1kg은 1000g이에요."
+        "ex": "20 × 3 = 60, 4 × 3 = 12, 60 + 12 = 72예요.",
+        "hint": "십의 자리와 일의 자리로 나누어 곱해요."
       },
       {
-        "id": "s6-m8",
+        "id": "s7-m4",
         "type": "mc",
-        "q": "3시 40분에서 50분이 지나면 몇 시 몇 분일까요?",
+        "q": "36 × 4는 얼마일까요?",
         "opts": [
-          "4시 20분",
-          "4시 30분",
-          "4시 40분",
-          "4시 50분"
-        ],
-        "a": 1,
-        "ex": "20분 지나면 4시, 거기서 30분 더 지나면 4시 30분이에요.",
-        "hint": "4시 정각까지 몇 분 남았는지 먼저 계산해 보세요."
-      },
-      {
-        "id": "s6-m9",
-        "type": "mc",
-        "q": "원의 반지름이 7cm일 때, 지름은 몇 cm인가요?",
-        "opts": [
-          "7cm",
-          "12cm",
-          "14cm",
-          "21cm"
+          "124",
+          "134",
+          "144",
+          "154"
         ],
         "a": 2,
-        "ex": "지름 = 반지름 × 2 = 14cm예요.",
-        "hint": "지름은 반지름의 2배예요."
+        "ex": "30 × 4 = 120, 6 × 4 = 24, 120 + 24 = 144예요.",
+        "hint": "30과 6으로 나누어 각각 곱해 보세요."
       },
       {
-        "id": "s6-m10",
+        "id": "s7-m5",
         "type": "mc",
-        "q": "56 ÷ 7 × 6 은 얼마일까요?",
+        "q": "58 ÷ 6의 몫과 나머지는?",
         "opts": [
-          "42",
-          "48",
-          "54",
-          "64"
+          "몫 8, 나머지 10",
+          "몫 9, 나머지 4",
+          "몫 9, 나머지 2",
+          "몫 10, 나머지 0"
         ],
         "a": 1,
-        "ex": "56÷7=8, 8×6=48이에요.",
-        "hint": "앞에서부터 순서대로 계산하세요."
+        "ex": "6 × 9 = 54, 58 - 54 = 4이므로 몫 9, 나머지 4예요.",
+        "hint": "6에 몇을 곱하면 58에 가장 가까운지 찾아요."
       },
       {
-        "id": "s6-m11",
+        "id": "s7-m6",
         "type": "mc",
-        "q": "연필 63자루를 9명에게 똑같이 나누어 주면 한 명당 몇 자루씩 받나요?",
+        "q": "45 ÷ 7의 몫과 나머지는?",
         "opts": [
-          "6자루",
-          "7자루",
-          "8자루",
-          "9자루"
+          "몫 6, 나머지 3",
+          "몫 6, 나머지 4",
+          "몫 7, 나머지 3",
+          "몫 5, 나머지 10"
+        ],
+        "a": 0,
+        "ex": "7 × 6 = 42, 45 - 42 = 3이므로 몫 6, 나머지 3이에요.",
+        "hint": "7단을 외워 45보다 크지 않은 수를 찾으세요."
+      },
+      {
+        "id": "s7-m7",
+        "type": "mc",
+        "q": "3/7 + 2/7을 계산하면?",
+        "opts": [
+          "5/14",
+          "5/7",
+          "6/7",
+          "1/7"
         ],
         "a": 1,
-        "ex": "63 ÷ 9 = 7자루예요.",
-        "hint": "9단 구구단에서 63을 찾아보세요."
+        "ex": "분모가 같으므로 분자끼리 더해요. 3 + 2 = 5이므로 5/7이에요.",
+        "hint": "분모는 그대로 두고 분자만 더해요."
       },
       {
-        "id": "s6-m12",
+        "id": "s7-m8",
         "type": "mc",
-        "q": "한 변이 6cm인 정사각형의 네 변 길이 합(둘레)은?",
+        "q": "2/5, 4/5, 1/5, 3/5 중 가장 큰 분수는?",
         "opts": [
-          "18cm",
-          "24cm",
-          "30cm",
-          "36cm"
+          "2/5",
+          "4/5",
+          "1/5",
+          "3/5"
         ],
         "a": 1,
-        "ex": "정사각형은 네 변이 모두 같으므로 6×4 = 24cm예요.",
-        "hint": "정사각형의 변은 몇 개인가요?"
+        "ex": "분모가 같으면 분자가 클수록 큰 분수예요.",
+        "hint": "분모가 모두 같은지 확인하고 분자를 비교하세요."
       },
       {
-        "id": "s6-m13",
+        "id": "s7-m9",
         "type": "mc",
-        "q": "815 - 369 는 얼마일까요?",
+        "q": "1과 3/8을 가분수로 바꾸면?",
         "opts": [
-          "436",
-          "446",
-          "456",
-          "546"
-        ],
-        "a": 1,
-        "ex": "일의 자리부터 받아내림하면 446이에요.",
-        "hint": "5에서 9를 못 빼니 십의 자리에서 빌려 오세요."
-      },
-      {
-        "id": "s6-m14",
-        "type": "mc",
-        "q": "1시간 25분은 모두 몇 분일까요?",
-        "opts": [
-          "75분",
-          "80분",
-          "85분",
-          "95분"
+          "9/8",
+          "10/8",
+          "11/8",
+          "12/8"
         ],
         "a": 2,
-        "ex": "60분 + 25분 = 85분이에요.",
+        "ex": "1 = 8/8이므로 8/8 + 3/8 = 11/8이에요.",
+        "hint": "1을 분모와 같은 수로 고쳐 보세요."
+      },
+      {
+        "id": "s7-m10",
+        "type": "mc",
+        "q": "2시간 45분은 모두 몇 분일까요?",
+        "opts": [
+          "145분",
+          "155분",
+          "165분",
+          "175분"
+        ],
+        "a": 2,
+        "ex": "2시간 = 120분, 120 + 45 = 165분이에요.",
         "hint": "1시간은 60분이에요."
       },
       {
-        "id": "s6-m15",
+        "id": "s7-m11",
         "type": "mc",
-        "q": "2km 150m 는 모두 몇 m일까요?",
+        "q": "3km 250m는 모두 몇 m일까요?",
         "opts": [
-          "215m",
-          "2015m",
-          "2150m",
-          "2510m"
+          "325m",
+          "3025m",
+          "3250m",
+          "3500m"
         ],
         "a": 2,
-        "ex": "1km = 1000m이므로 2150m예요.",
+        "ex": "3km = 3000m, 3000 + 250 = 3250m예요.",
         "hint": "1km는 1000m예요."
       },
       {
-        "id": "s6-m16",
-        "type": "ox",
-        "q": "직각삼각형에는 직각(90°)이 2개 들어 있다.",
-        "a": false,
-        "ex": "삼각형의 세 각 합은 180°이므로 직각은 최대 1개만 있을 수 있어요.",
-        "hint": "직각 2개만 더해도 벌써 몇 도인지 계산해 보세요."
-      },
-      {
-        "id": "s6-m17",
+        "id": "s7-m12",
         "type": "mc",
-        "q": "1500원짜리 아이스크림 3개와 800원짜리 과자 1봉지를 샀습니다. 모두 얼마일까요?",
+        "q": "2L 400mL는 모두 몇 mL일까요?",
         "opts": [
-          "4,300원",
-          "5,100원",
-          "5,300원",
-          "5,800원"
+          "240mL",
+          "2040mL",
+          "2400mL",
+          "24000mL"
         ],
         "a": 2,
-        "ex": "1500×3=4500원, 4500+800=5300원이에요.",
-        "hint": "아이스크림 3개 값을 먼저 곱하세요."
-      },
-      {
-        "id": "s6-m18",
-        "type": "mc",
-        "q": "3L 400mL 는 모두 몇 mL일까요?",
-        "opts": [
-          "340mL",
-          "3040mL",
-          "3400mL",
-          "34000mL"
-        ],
-        "a": 2,
-        "ex": "1L = 1000mL이므로 3400mL예요.",
+        "ex": "2L = 2000mL, 2000 + 400 = 2400mL예요.",
         "hint": "1L는 1000mL예요."
       },
       {
-        "id": "s6-m19",
+        "id": "s7-m13",
         "type": "mc",
-        "q": "45 ÷ 6 의 몫과 나머지는?",
+        "q": "무게가 500g인 사과 1개와 250g인 귤 1개를 합하면 모두 몇 g일까요?",
         "opts": [
-          "몫 6, 나머지 9",
-          "몫 7, 나머지 3",
-          "몫 7, 나머지 4",
-          "몫 8, 나머지 3"
+          "650g",
+          "700g",
+          "750g",
+          "800g"
         ],
-        "a": 1,
-        "ex": "6×7=42이고 45-42=3이므로 몫 7, 나머지 3이에요.",
-        "hint": "나머지는 항상 나누는 수(6)보다 작아야 해요."
+        "a": 2,
+        "ex": "500 + 250 = 750g이에요.",
+        "hint": "두 무게를 더해 보세요."
       },
       {
-        "id": "s6-m20",
+        "id": "s7-m14",
         "type": "mc",
-        "q": "어떤 수에 8을 곱했더니 72가 되었습니다. 어떤 수는?",
+        "q": "한 변이 5cm인 정사각형의 네 변의 길이의 합은?",
         "opts": [
+          "10cm",
+          "15cm",
+          "20cm",
+          "25cm"
+        ],
+        "a": 2,
+        "ex": "5 × 4 = 20cm예요.",
+        "hint": "정사각형의 네 변의 길이가 모두 같은지 확인하세요."
+      },
+      {
+        "id": "s7-m15",
+        "type": "mc",
+        "q": "가로 7cm, 세로 4cm인 직사각형의 둘레는?",
+        "opts": [
+          "11cm",
+          "14cm",
+          "22cm",
+          "28cm"
+        ],
+        "a": 2,
+        "ex": "(7 + 4) × 2 = 22cm예요.",
+        "hint": "가로와 세로를 더한 뒤 2배 해요."
+      },
+      {
+        "id": "s7-m16",
+        "type": "mc",
+        "q": "삼각형에 대한 설명으로 바른 것은?",
+        "opts": [
+          "변이 3개, 각이 3개이다.",
+          "변이 4개, 각이 4개이다.",
+          "변이 3개, 각이 4개이다.",
+          "변이 2개, 각이 3개이다."
+        ],
+        "a": 0,
+        "ex": "삼각형은 선분 세 개로 둘러싸인 도형으로 변과 각이 각각 3개예요.",
+        "hint": "‘삼각’이라는 이름의 뜻을 생각해 보세요."
+      },
+      {
+        "id": "s7-m17",
+        "type": "mc",
+        "q": "직각은 몇 도일까요?",
+        "opts": [
+          "45°",
+          "60°",
+          "90°",
+          "180°"
+        ],
+        "a": 2,
+        "ex": "직각은 90°예요.",
+        "hint": "종이의 모서리처럼 반듯한 각을 떠올려 보세요."
+      },
+      {
+        "id": "s7-m18",
+        "type": "mc",
+        "q": "원의 지름이 12cm일 때 반지름은?",
+        "opts": [
+          "4cm",
+          "6cm",
+          "12cm",
+          "24cm"
+        ],
+        "a": 1,
+        "ex": "반지름은 지름의 절반이므로 12 ÷ 2 = 6cm예요.",
+        "hint": "지름과 반지름의 관계를 떠올려 보세요."
+      },
+      {
+        "id": "s7-m19",
+        "type": "mc",
+        "q": "규칙에 알맞은 수는?\n3, 6, 12, 24, (   )",
+        "opts": [
+          "36",
+          "42",
+          "48",
+          "54"
+        ],
+        "a": 2,
+        "ex": "앞의 수에 2를 곱한 수가 이어져요. 24 × 2 = 48이에요.",
+        "hint": "각 수가 앞의 수와 얼마나 다른지 살펴보세요."
+      },
+      {
+        "id": "s7-m20",
+        "type": "mc",
+        "q": "규칙에 알맞은 수는?\n50, 45, 40, 35, (   )",
+        "opts": [
+          "25",
+          "30",
+          "32",
+          "33"
+        ],
+        "a": 1,
+        "ex": "5씩 작아지는 규칙이에요. 35 - 5 = 30이에요.",
+        "hint": "수들이 커지는지 작아지는지, 얼마씩 변하는지 보세요."
+      },
+      {
+        "id": "s7-m21",
+        "type": "mc",
+        "q": "어떤 수에 6을 곱했더니 48이 되었습니다. 어떤 수일까요?",
+        "opts": [
+          "6",
           "7",
           "8",
-          "9",
-          "10"
+          "9"
         ],
         "a": 2,
-        "ex": "72 ÷ 8 = 9예요.",
-        "hint": "8단 구구단을 외워 보세요."
+        "ex": "6 × 8 = 48이므로 어떤 수는 8이에요.",
+        "hint": "곱해서 48이 되는 수를 찾아보세요."
       },
       {
-        "id": "s6-m21",
+        "id": "s7-m22",
         "type": "mc",
-        "q": "1000원짜리 지폐 4장, 500원짜리 동전 3개, 100원짜리 동전 6개는 모두 얼마인가요?",
+        "q": "사탕이 7개씩 8봉지 있습니다. 친구에게 15개를 주면 몇 개가 남을까요?",
         "opts": [
-          "5,900원",
-          "6,000원",
-          "6,100원",
-          "6,200원"
+          "41개",
+          "45개",
+          "51개",
+          "56개"
         ],
-        "a": 2,
-        "ex": "4000+1500+600 = 6,100원이에요.",
-        "hint": "큰 단위 돈부터 차례로 더해 보세요."
+        "a": 0,
+        "ex": "7 × 8 = 56개이고 56 - 15 = 41개예요.",
+        "hint": "전체 개수를 먼저 구해 보세요."
       },
       {
-        "id": "s6-m22",
+        "id": "s7-m23",
         "type": "mc",
-        "q": "25×4 는 얼마일까요?",
+        "q": "1m의 2/5는 몇 cm일까요?",
         "opts": [
-          "80",
-          "90",
-          "100",
-          "120"
+          "20cm",
+          "25cm",
+          "40cm",
+          "50cm"
         ],
         "a": 2,
-        "ex": "25가 4번 모이면 100이에요.",
-        "hint": "25+25=50, 50+50=?"
+        "ex": "1m = 100cm이므로 100 ÷ 5 × 2 = 40cm예요.",
+        "hint": "1m를 cm로 바꾼 뒤 5등분해 보세요."
       },
       {
-        "id": "s6-m23",
+        "id": "s7-m24",
         "type": "ox",
-        "q": "정사각형의 네 각은 모두 직각(90°)이다.",
+        "q": "정사각형은 네 변의 길이가 모두 같고 네 각이 모두 직각인 사각형이다.",
         "a": true,
-        "ex": "맞아요! 네 변의 길이도 같고 네 각도 모두 직각이에요.",
-        "hint": "정사각형의 네 모서리 모양을 떠올려 보세요."
+        "ex": "정사각형은 네 변이 같고 네 각이 직각인 사각형이에요.",
+        "hint": "정사각형의 성질을 떠올려 보세요."
       },
       {
-        "id": "s6-m24",
+        "id": "s7-m25",
         "type": "mc",
-        "q": "7/9 - 2/9 는 얼마일까요?",
+        "q": "물 1L를 4개의 컵에 똑같이 나누어 담으면 한 컵에 몇 mL씩 담을까요?",
         "opts": [
-          "4/9",
-          "5/9",
-          "6/9",
-          "9/9"
+          "200mL",
+          "250mL",
+          "400mL",
+          "500mL"
         ],
         "a": 1,
-        "ex": "분모가 같으므로 분자끼리 7-2=5를 계산해 5/9예요.",
-        "hint": "분모 9는 그대로 두고 분자만 빼세요."
-      },
-      {
-        "id": "s6-m25",
-        "type": "mc",
-        "q": "한 줄에 의자가 7개씩 8줄 놓여 있습니다. 의자는 모두 몇 개인가요?",
-        "opts": [
-          "49개",
-          "54개",
-          "56개",
-          "63개"
-        ],
-        "a": 2,
-        "ex": "7 × 8 = 56개예요.",
-        "hint": "7단 구구단의 여덟 번째 값이에요."
+        "ex": "1L = 1000mL이므로 1000 ÷ 4 = 250mL예요.",
+        "hint": "1L를 mL로 바꾼 뒤 4로 나눠요."
       }
     ],
     "science": [
       {
-        "id": "s6-sc1",
+        "id": "s7-sc1",
         "type": "mc",
-        "q": "고체·액체·기체 중 모양과 부피가 모두 일정한 것은?",
+        "q": "고체·액체·기체 중 부피는 일정하지만 모양은 그릇에 따라 변하는 것은?",
         "opts": [
           "고체",
           "액체",
           "기체",
-          "수증기"
+          "어느 것도 아니다"
+        ],
+        "a": 1,
+        "ex": "액체는 부피는 일정하지만 담는 그릇에 따라 모양이 변해요.",
+        "hint": "물을 컵에 따랐을 때의 모양을 생각하세요."
+      },
+      {
+        "id": "s7-sc2",
+        "type": "mc",
+        "q": "액체가 기체로 변하는 현상은?",
+        "opts": [
+          "증발",
+          "응결",
+          "응고",
+          "융해"
         ],
         "a": 0,
-        "ex": "고체는 단단해 담아 두는 그릇이 바뀌어도 모양과 부피가 그대로예요.",
-        "hint": "돌이나 연필 같은 물질을 떠올려 보세요."
+        "ex": "액체가 기체로 변하는 것을 증발이라고 해요.",
+        "hint": "젖은 빨래가 마르는 까닭을 생각해 보세요."
       },
       {
-        "id": "s6-sc2",
+        "id": "s7-sc3",
         "type": "mc",
-        "q": "다음 중 ‘기체’의 성질로 알맞은 것은?",
+        "q": "수증기가 식어서 물방울로 변하는 현상은?",
         "opts": [
-          "모양이 항상 일정하다.",
-          "담긴 그릇을 가득 채우고 퍼져 나간다.",
-          "눈에 아주 잘 보인다.",
-          "손으로 잡을 수 있다."
+          "증발",
+          "응결",
+          "증류",
+          "용해"
         ],
         "a": 1,
-        "ex": "기체는 모양·부피가 일정하지 않고 공간 전체로 퍼져 나가요.",
-        "hint": "공기나 풍선 속 가스를 생각해 보세요."
+        "ex": "기체가 액체로 변하는 것을 응결이라고 해요.",
+        "hint": "차가운 컵 표면에 물방울이 생기는 까닭을 생각하세요."
       },
       {
-        "id": "s6-sc3",
+        "id": "s7-sc4",
+        "type": "ox",
+        "q": "물이 얼면 부피가 줄어든다.",
+        "a": false,
+        "ex": "물은 얼음이 될 때 부피가 오히려 늘어나요.",
+        "hint": "얼음이 물에 뜨는 이유를 생각해 보세요."
+      },
+      {
+        "id": "s7-sc5",
         "type": "mc",
-        "q": "하루 중 해가 낮게 떠 있어 그림자가 가장 길게 생기는 때는?",
+        "q": "모래와 자갈이 섞여 있을 때 가장 쉽게 분리하는 방법은?",
         "opts": [
-          "정오(낮 12시)",
-          "이른 아침이나 해 질 녘",
-          "오후 1시",
-          "오전 11시"
+          "체로 쳐서 분리한다.",
+          "물에 녹인다.",
+          "자석을 댄다.",
+          "불에 태운다."
+        ],
+        "a": 0,
+        "ex": "알갱이 크기가 다르면 체로 쳐서 쉽게 분리할 수 있어요.",
+        "hint": "알갱이의 크기 차이를 이용하는 도구를 떠올려 보세요."
+      },
+      {
+        "id": "s7-sc6",
+        "type": "mc",
+        "q": "다음 중 자석에 붙는 것은?",
+        "opts": [
+          "철로 만든 못",
+          "알루미늄 캔",
+          "구리 동전",
+          "플라스틱 숟가락"
+        ],
+        "a": 0,
+        "ex": "철로 만든 못은 자석에 붙어요.",
+        "hint": "쇠로 만든 물체를 찾아보세요."
+      },
+      {
+        "id": "s7-sc7",
+        "type": "mc",
+        "q": "자석의 N극과 S극을 가까이 대면 어떻게 될까요?",
+        "opts": [
+          "서로 밀어낸다.",
+          "서로 끌어당긴다.",
+          "아무 일도 일어나지 않는다.",
+          "자석이 녹는다."
         ],
         "a": 1,
-        "ex": "해가 낮게 있을수록 그림자가 길고, 높을수록(정오) 그림자가 짧아요.",
-        "hint": "해가 수평선에 가까울 때 그림자 길이를 떠올리세요."
+        "ex": "다른 극끼리는 서로 끌어당겨요.",
+        "hint": "같은 극과 다른 극의 성질을 비교해 보세요."
       },
       {
-        "id": "s6-sc4",
+        "id": "s7-sc8",
         "type": "mc",
-        "q": "나침반 바늘의 빨간색 끝(N극)은 항상 어느 방향을 가리키나요?",
+        "q": "나침반은 무엇을 이용해 방향을 알려 주나요?",
+        "opts": [
+          "자석의 성질",
+          "빛의 반사",
+          "소리의 전달",
+          "물의 부피"
+        ],
+        "a": 0,
+        "ex": "나침반은 자석 바늘이 일정한 방향을 가리키는 성질을 이용해요.",
+        "hint": "나침반 바늘이 어떤 물체인지 생각해 보세요."
+      },
+      {
+        "id": "s7-sc9",
+        "type": "mc",
+        "q": "하루 중 그림자가 가장 짧게 생기는 때는?",
+        "opts": [
+          "이른 아침",
+          "정오 무렵",
+          "해 질 녘",
+          "한밤중"
+        ],
+        "a": 1,
+        "ex": "해가 가장 높이 뜨는 정오 무렵에 그림자가 가장 짧아요.",
+        "hint": "해가 높이 뜰수록 그림자는 어떻게 되는지 생각하세요."
+      },
+      {
+        "id": "s7-sc10",
+        "type": "mc",
+        "q": "해가 동쪽에서 뜨는 아침에 그림자는 어느 쪽으로 생길까요?",
         "opts": [
           "동쪽",
           "서쪽",
           "남쪽",
           "북쪽"
         ],
-        "a": 3,
-        "ex": "N극(North)은 북쪽, S극(South)은 남쪽을 가리켜요.",
-        "hint": "N은 North(북)예요."
+        "a": 1,
+        "ex": "그림자는 빛이 오는 반대쪽에 생겨요. 아침 해가 동쪽에 있으니 그림자는 서쪽으로 생겨요.",
+        "hint": "빛의 반대 방향에 그림자가 생겨요."
       },
       {
-        "id": "s6-sc5",
+        "id": "s7-sc11",
         "type": "mc",
-        "q": "다음 중 자석에 달라붙는 물체는?",
+        "q": "달이 밝게 보이는 까닭은?",
         "opts": [
-          "나무 젓가락",
-          "플라스틱 자",
-          "철로 만든 클립",
-          "지우개"
-        ],
-        "a": 2,
-        "ex": "자석에는 철로 된 물체가 잘 붙어요.",
-        "hint": "철로 만들어진 것을 고르세요."
-      },
-      {
-        "id": "s6-sc6",
-        "type": "mc",
-        "q": "제주도에 많으며 어두운 색을 띠고 구멍이 숭숭 뚫린 돌은?",
-        "opts": [
-          "화강암",
-          "현무암",
-          "석회암",
-          "대리암"
+          "스스로 빛을 내기 때문",
+          "태양빛을 받아 반사하기 때문",
+          "지구가 빛을 비추기 때문",
+          "별이 달을 칠하기 때문"
         ],
         "a": 1,
-        "ex": "용암이 빠르게 식으며 기체가 빠져나가 구멍이 생긴 현무암이에요.",
-        "hint": "돌하르방을 만든 돌이에요."
+        "ex": "달은 스스로 빛을 내지 못하고 태양빛을 반사해 밝게 보여요.",
+        "hint": "달이 스스로 빛을 내는 물체인지 생각해 보세요."
       },
       {
-        "id": "s6-sc7",
+        "id": "s7-sc12",
         "type": "mc",
-        "q": "물은 몇 ℃에서 얼음으로 얼기 시작할까요?",
+        "q": "달의 모양이 조금씩 변하는 까닭은?",
         "opts": [
-          "0℃",
-          "10℃",
-          "50℃",
-          "100℃"
+          "달이 지구 주위를 돌기 때문",
+          "달이 스스로 모양을 바꾸기 때문",
+          "구름이 달을 가리기 때문",
+          "달이 깜빡이기 때문"
         ],
         "a": 0,
-        "ex": "물은 0℃에서 얼고 100℃에서 끓어요.",
-        "hint": "아주 추운 겨울 영하 온도의 기준이에요."
+        "ex": "달이 지구 주위를 돌면서 보이는 부분이 달라져 모양이 변해 보여요.",
+        "hint": "달이 움직이는 길을 생각해 보세요."
       },
       {
-        "id": "s6-sc8",
+        "id": "s7-sc13",
         "type": "mc",
-        "q": "물은 몇 ℃에서 보글보글 끓기 시작할까요?",
+        "q": "다음 중 화강암의 특징으로 알맞은 것은?",
         "opts": [
-          "0℃",
-          "50℃",
-          "80℃",
-          "100℃"
-        ],
-        "a": 3,
-        "ex": "표준 기압에서 물은 100℃에서 끓어 수증기가 돼요.",
-        "hint": "얼음 0℃와 짝을 이루는 온도예요."
-      },
-      {
-        "id": "s6-sc9",
-        "type": "ox",
-        "q": "액체인 물은 담는 그릇에 따라 모양은 바뀌지만 부피(양)는 그대로다.",
-        "a": true,
-        "ex": "맞아요! 물병에 있던 물을 넓은 컵에 부어도 양은 변하지 않아요.",
-        "hint": "컵에 물을 옮겨 담는 모습을 떠올리세요."
-      },
-      {
-        "id": "s6-sc10",
-        "type": "mc",
-        "q": "배추흰나비의 한살이 순서로 바른 것은?",
-        "opts": [
-          "알 → 번데기 → 애벌레 → 어른벌레",
-          "알 → 애벌레 → 번데기 → 어른벌레",
-          "애벌레 → 알 → 번데기 → 어른벌레",
-          "알 → 어른벌레 → 애벌레 → 번데기"
+          "어둡고 구멍이 숭숭 뚫려 있다.",
+          "밝고 검은 알갱이가 박혀 있다.",
+          "종이처럼 얇게 쌓여 있다.",
+          "물에 녹아 사라진다."
         ],
         "a": 1,
-        "ex": "완전탈바꿈 곤충은 알-애벌레-번데기-어른벌레 순이에요.",
-        "hint": "애벌레가 나비가 되기 전 쉬어 가는 단계가 있어요."
+        "ex": "화강암은 밝은 색이고 검은 알갱이가 박혀 있어요.",
+        "hint": "제주도에서 흔히 보는 어두운 돌과 반대되는 특징이에요."
       },
       {
-        "id": "s6-sc11",
+        "id": "s7-sc14",
         "type": "mc",
-        "q": "다음 중 식물이 자라는 데 꼭 필요하지 않은 것은?",
+        "q": "흙을 이루는 알갱이 중 가장 굵은 것은?",
+        "opts": [
+          "모래",
+          "진흙",
+          "물",
+          "공기"
+        ],
+        "a": 0,
+        "ex": "모래가 진흙보다 알갱이가 굵어요.",
+        "hint": "손으로 만졌을 때 거친 것을 떠올려 보세요."
+      },
+      {
+        "id": "s7-sc15",
+        "type": "mc",
+        "q": "흙이 만들어지는 데 가장 큰 영향을 주는 것은?",
+        "opts": [
+          "바람과 물에 의한 풍화",
+          "사람의 키",
+          "소리",
+          "자석"
+        ],
+        "a": 0,
+        "ex": "오랜 시간 바람과 물, 기온 변화로 바위가 부서져 흙이 만들어져요.",
+        "hint": "바위가 오랜 시간 부서지는 까닭을 생각해 보세요."
+      },
+      {
+        "id": "s7-sc16",
+        "type": "ox",
+        "q": "개구리는 알 → 올챙이 → 어른 개구리 순서로 자란다.",
+        "a": true,
+        "ex": "개구리는 알에서 올챙이로, 올챙이가 다리를 내며 어른 개구리로 자라요.",
+        "hint": "개구리의 한살이 순서를 떠올려 보세요."
+      },
+      {
+        "id": "s7-sc17",
+        "type": "mc",
+        "q": "다음 중 포유류는?",
+        "opts": [
+          "고래",
+          "붕어",
+          "참새",
+          "개구리"
+        ],
+        "a": 0,
+        "ex": "고래는 물속에 살지만 새끼를 낳고 젖을 먹여 키우는 포유류예요.",
+        "hint": "새끼를 낳고 젖을 먹여 키우는 동물을 찾으세요."
+      },
+      {
+        "id": "s7-sc18",
+        "type": "mc",
+        "q": "다음 중 곤충이 아닌 것은?",
+        "opts": [
+          "개미",
+          "잠자리",
+          "거미",
+          "나비"
+        ],
+        "a": 2,
+        "ex": "거미는 다리가 8개이고 몸이 두 부분이라 곤충이 아니에요.",
+        "hint": "곤충의 다리 수와 몸의 부분을 떠올려 보세요."
+      },
+      {
+        "id": "s7-sc19",
+        "type": "mc",
+        "q": "식물이 싹이 트는 데 꼭 필요하지 않은 것은?",
         "opts": [
           "물",
-          "햇빛",
           "알맞은 온도",
-          "초콜릿"
+          "공기",
+          "소리"
         ],
         "a": 3,
-        "ex": "식물은 물, 햇빛, 공기, 알맞은 온도가 있어야 잘 자라요.",
-        "hint": "식물에 주지 않는 것을 고르세요."
+        "ex": "씨앗이 싹트려면 물, 알맞은 온도, 공기가 필요해요.",
+        "hint": "식물이 자라는 데 필요한 것들을 떠올려 보세요."
       },
       {
-        "id": "s6-sc12",
+        "id": "s7-sc20",
         "type": "mc",
-        "q": "지층은 주로 무엇이 쌓여서 만들어지나요?",
+        "q": "다음 중 소리가 전달되는 곳은?",
         "opts": [
-          "자갈·모래·진흙",
-          "플라스틱",
-          "철",
-          "유리"
+          "공기가 있는 곳",
+          "진공",
+          "진공 상자",
+          "우주의 진공"
         ],
         "a": 0,
-        "ex": "오랜 시간 자갈·모래·진흙 등이 차곡차곡 쌓여 지층이 돼요.",
-        "hint": "강이나 바다 밑에 쌓이는 자연 물질이에요."
+        "ex": "소리는 공기·물·고체처럼 물질이 있어야 전달돼요.",
+        "hint": "소리를 전달해 주는 물질이 필요한지 생각해 보세요."
       },
       {
-        "id": "s6-sc13",
+        "id": "s7-sc21",
         "type": "mc",
-        "q": "오래전에 살던 동식물의 흔적이 돌 속에 남은 것은?",
+        "q": "소리가 가장 빠르게 전달되는 상태는?",
         "opts": [
-          "광물",
-          "화석",
-          "암석",
-          "용암"
-        ],
-        "a": 1,
-        "ex": "공룡 발자국이나 조개껍데기가 굳어 화석이 돼요.",
-        "hint": "공룡 박물관에서 보는 돌 속 흔적이에요."
-      },
-      {
-        "id": "s6-sc14",
-        "type": "mc",
-        "q": "손으로 만졌을 때 매끈하고 하얀 색에 검은 알갱이가 박혀 있는 단단한 돌은?",
-        "opts": [
-          "현무암",
-          "화강암",
-          "진흙",
-          "소금"
-        ],
-        "a": 1,
-        "ex": "마그마가 땅속에서 천천히 식어 만들어진 화강암이에요.",
-        "hint": "건물 계단이나 비석에 많이 쓰이는 밝은 돌이에요."
-      },
-      {
-        "id": "s6-sc15",
-        "type": "mc",
-        "q": "달의 모양이 보름달(둥근 달)일 때는 음력 며칠 무렵인가요?",
-        "opts": [
-          "1일",
-          "7일",
-          "15일",
-          "29일"
+          "기체",
+          "액체",
+          "고체",
+          "진공"
         ],
         "a": 2,
-        "ex": "음력 15일 무렵에 가장 둥근 보름달이 떠요.",
-        "hint": "추석날 날짜를 떠올려 보세요."
+        "ex": "소리는 고체에서 가장 빠르게 전달돼요.",
+        "hint": "입자 사이가 가까울수록 소리가 빠르게 전달돼요."
       },
       {
-        "id": "s6-sc16",
-        "type": "ox",
-        "q": "고래는 물속에 살지만 새끼를 낳고 젖을 먹여 키우는 포유류이다.",
-        "a": true,
-        "ex": "맞아요! 물고기가 아니라 포유류이고 허파로 숨을 쉬어요.",
-        "hint": "새끼를 낳는지 알을 낳는지 떠올려 보세요."
-      },
-      {
-        "id": "s6-sc17",
+        "id": "s7-sc22",
         "type": "mc",
-        "q": "그림자는 항상 어느 쪽에 생기나요?",
+        "q": "다음 중 날씨를 나타내는 말이 아닌 것은?",
         "opts": [
-          "빛이 오는 방향",
-          "빛이 오는 반대 방향",
-          "물체의 위쪽",
-          "물체의 안쪽"
+          "맑음",
+          "흐림",
+          "비",
+          "기쁨"
         ],
-        "a": 1,
-        "ex": "빛이 물체에 가로막혀 반대쪽에 그림자가 생겨요.",
-        "hint": "해가 동쪽에 있으면 그림자는 서쪽에 생겨요."
+        "a": 3,
+        "ex": "기쁨은 사람의 감정이지 날씨가 아니에요.",
+        "hint": "하늘의 상태와 관련 있는지 생각해 보세요."
       },
       {
-        "id": "s6-sc18",
+        "id": "s7-sc23",
         "type": "mc",
-        "q": "거울에 빛을 비추면 빛이 튕겨 나가는 현상은?",
+        "q": "바람은 무엇이 움직이는 것일까요?",
         "opts": [
-          "흡수",
-          "반사",
-          "증발",
-          "용해"
-        ],
-        "a": 1,
-        "ex": "빛이 거울에 부딪혀 되돌아 나오는 것을 반사라고 해요.",
-        "hint": "거울로 내 얼굴을 볼 수 있는 이유예요."
-      },
-      {
-        "id": "s6-sc19",
-        "type": "mc",
-        "q": "다음 중 빛을 스스로 내는 물체(광원)는?",
-        "opts": [
-          "달",
-          "거울",
-          "태양",
-          "돌"
-        ],
-        "a": 2,
-        "ex": "태양, 촛불, 전등은 스스로 빛을 내는 광원이에요.",
-        "hint": "어두운 곳에서도 혼자 빛나는 걸 고르세요."
-      },
-      {
-        "id": "s6-sc20",
-        "type": "mc",
-        "q": "온도가 낮아져 액체인 물이 고체인 얼음으로 변하는 현상은?",
-        "opts": [
-          "녹는다",
-          "언다",
-          "끓는다",
-          "식는다"
-        ],
-        "a": 1,
-        "ex": "물이 차가워져 얼음이 되는 것을 ‘언다(응고)’라고 해요.",
-        "hint": "겨울에 호수가 단단해지는 모습이에요."
-      },
-      {
-        "id": "s6-sc21",
-        "type": "mc",
-        "q": "바다에서 물이 증발해 하늘로 올라가 만들어지는 것은?",
-        "opts": [
-          "땅",
-          "구름",
-          "바위",
-          "모래"
-        ],
-        "a": 1,
-        "ex": "수증기가 하늘에서 식어 작은 물방울로 모이면 구름이 돼요.",
-        "hint": "하늘에 둥둥 떠 있는 하얀 덩어리예요."
-      },
-      {
-        "id": "s6-sc22",
-        "type": "mc",
-        "q": "자석의 서로 다른 극(N극과 S극)끼리 가까이 대면 어떻게 되나요?",
-        "opts": [
-          "서로 밀어낸다.",
-          "서로 끌어당긴다.",
-          "아무 일도 없다.",
-          "색이 변한다."
-        ],
-        "a": 1,
-        "ex": "다른 극끼리는 서로 당겨서 찰싹 붙어요.",
-        "hint": "N과 S는 사이가 좋아요."
-      },
-      {
-        "id": "s6-sc23",
-        "type": "ox",
-        "q": "곤충의 몸은 머리, 가슴, 배 세 부분으로 나뉜다.",
-        "a": true,
-        "ex": "맞아요! 다리는 보통 가슴에 3쌍(6개)이 달려 있어요.",
-        "hint": "개미나 메뚜기 몸의 구조를 떠올려 보세요."
-      },
-      {
-        "id": "s6-sc24",
-        "type": "mc",
-        "q": "소금과 모래가 섞였을 때 가장 쉽게 분리하는 방법은?",
-        "opts": [
-          "물로 녹인 뒤 거름장치로 모래를 거르고 물을 증발시킨다.",
-          "눈으로 하나씩 줍는다.",
-          "냉동실에 넣는다.",
-          "자석을 대 본다."
+          "공기",
+          "물",
+          "소리",
+          "빛"
         ],
         "a": 0,
-        "ex": "소금은 물에 녹고 모래는 녹지 않는 성질을 이용해요.",
-        "hint": "물에 녹는 것과 안 녹는 것의 차이예요."
+        "ex": "바람은 공기가 움직이는 것이에요.",
+        "hint": "부채로 부칠 때 움직이는 것을 떠올려 보세요."
       },
       {
-        "id": "s6-sc25",
+        "id": "s7-sc24",
         "type": "mc",
-        "q": "공기가 들어 있는 주사기 피스톤을 누르면 공기 부피는 어떻게 될까요?",
+        "q": "다음 중 무게를 재는 데 쓰는 도구는?",
         "opts": [
-          "줄어든다.",
-          "늘어난다.",
-          "아예 안 눌린다.",
-          "얼음이 된다."
+          "자",
+          "저울",
+          "온도계",
+          "시계"
         ],
-        "a": 0,
-        "ex": "기체는 누르면 부피가 줄어들고 놓으면 다시 원래대로 돌아와요.",
-        "hint": "물과 달리 공기는 꾹 눌러져요."
+        "a": 1,
+        "ex": "무게는 저울로 재요.",
+        "hint": "가게에서 과일의 무게를 잴 때 쓰는 도구예요."
+      },
+      {
+        "id": "s7-sc25",
+        "type": "ox",
+        "q": "자석은 물에 빠뜨려도 쇠를 끌어당기는 힘이 그대로이다.",
+        "a": true,
+        "ex": "자석의 성질은 물속에서도 그대로 나타나요.",
+        "hint": "물이 자석의 힘을 막는지 생각해 보세요."
       }
     ],
     "social": [
       {
-        "id": "s6-so1",
+        "id": "s7-so1",
         "type": "mc",
-        "q": "지도에서 실제 거리를 얼마나 줄여서 그렸는지 나타내는 것은?",
-        "opts": [
-          "방위표",
-          "축척",
-          "범례",
-          "등고선"
-        ],
-        "a": 1,
-        "ex": "축척은 실제 거리를 줄인 비율을 표시해요.",
-        "hint": "‘1cm = 실제 1km’ 같은 표시예요."
-      },
-      {
-        "id": "s6-so2",
-        "type": "mc",
-        "q": "지도에서 학교·병원·우체국 등을 기호로 나타내 설명한 표는?",
-        "opts": [
-          "제목",
-          "범례",
-          "방위표",
-          "축척"
-        ],
-        "a": 1,
-        "ex": "범례는 지도의 기호 뜻을 모아 둔 설명표예요.",
-        "hint": "기호의 뜻을 알려 주는 상자예요."
-      },
-      {
-        "id": "s6-so3",
-        "type": "mc",
-        "q": "산이 많은 고장 사람들이 주로 하는 활동으로 알맞은 것은?",
-        "opts": [
-          "갯벌에서 조개 캐기",
-          "약초·버섯 재배와 산림 휴양림 운영",
-          "큰 항구에서 무역하기",
-          "바닷물에서 소금 만들기"
-        ],
-        "a": 1,
-        "ex": "산지에서는 등산로, 임산물, 목축, 휴양림 같은 활동을 많이 해요.",
-        "hint": "산과 나무를 활용하는 일을 고르세요."
-      },
-      {
-        "id": "s6-so4",
-        "type": "mc",
-        "q": "지도에서 동서남북 방향을 알려 주는 표시는?",
-        "opts": [
-          "방위표",
-          "범례",
-          "축척",
-          "등고선"
-        ],
-        "a": 0,
-        "ex": "방위표의 ‘북(N)’을 기준으로 동서남북을 알 수 있어요.",
-        "hint": "방향(방위)을 나타내는 표시예요."
-      },
-      {
-        "id": "s6-so5",
-        "type": "mc",
-        "q": "우리 고장의 발전을 위해 주민 회의에 참여해 의견을 내는 태도는?",
-        "opts": [
-          "나쁜 태도",
-          "민주적인 좋은 시민의 태도",
-          "불법 행동",
-          "무관심한 태도"
-        ],
-        "a": 1,
-        "ex": "서로 대화하고 참여하며 문제를 해결하는 것이 민주적인 태도예요.",
-        "hint": "함께 문제를 해결하려는 태도예요."
-      },
-      {
-        "id": "s6-so6",
-        "type": "mc",
-        "q": "지도에서 땅의 높낮이를 같은 높이끼리 연결한 선은?",
-        "opts": [
-          "등고선",
-          "직선",
-          "철도선",
-          "도로선"
-        ],
-        "a": 0,
-        "ex": "등고선 간격이 좁으면 가파르고 넓으면 완만한 땅이에요.",
-        "hint": "산의 높이를 표시하는 구불구불한 선이에요."
-      },
-      {
-        "id": "s6-so7",
-        "type": "mc",
-        "q": "바닷가(해안) 고장에서 주로 볼 수 있는 시설이나 일은?",
-        "opts": [
-          "양식장과 항구",
-          "스키장",
-          "고랭지 채소밭",
-          "산악 목장"
-        ],
-        "a": 0,
-        "ex": "바닷가에서는 고기잡이, 양식장, 항구, 해수욕장 등이 발달해요.",
-        "hint": "바다를 이용하는 일을 고르세요."
-      },
-      {
-        "id": "s6-so8",
-        "type": "mc",
-        "q": "다음 중 우리 고장의 공공기관이 아닌 것은?",
-        "opts": [
-          "시청·군청",
-          "소방서",
-          "경찰서",
-          "개인 장난감 가게"
-        ],
-        "a": 3,
-        "ex": "공공기관은 주민 모두를 위해 국가나 지방자치단체가 운영하는 곳이에요.",
-        "hint": "모두의 안전·복지를 위한 곳이 아닌 걸 고르세요."
-      },
-      {
-        "id": "s6-so9",
-        "type": "ox",
-        "q": "시청이나 군청, 도청은 지역의 살림을 맡아 주민들의 생활을 돕는다.",
-        "a": true,
-        "ex": "맞아요! 도로 정비, 복지, 환경 보호 등 고장 일을 처리해요.",
-        "hint": "지방자치단체의 역할을 떠올려 보세요."
-      },
-      {
-        "id": "s6-so10",
-        "type": "mc",
-        "q": "옛날에는 먼 곳에 있는 사람에게 소식을 전할 때 주로 무엇을 이용했나요?",
-        "opts": [
-          "스마트폰",
-          "이메일",
-          "파발마·봉수대·편지",
-          "영상통화"
-        ],
-        "a": 2,
-        "ex": "말(파발)이나 연기와 불(봉수대)로 소식을 전했어요.",
-        "hint": "전기가 없던 시절의 통신 방법이에요."
-      },
-      {
-        "id": "s6-so11",
-        "type": "mc",
-        "q": "조선 시대 봉수대에서 밤에 피웠던 신호는?",
-        "opts": [
-          "눈사람",
-          "불빛",
-          "연기만",
-          "깃발"
-        ],
-        "a": 1,
-        "ex": "낮에는 연기, 밤에는 불을 피워 나라의 위급한 일을 알렸어요.",
-        "hint": "어두운 밤에 멀리서 잘 보이는 것이에요."
-      },
-      {
-        "id": "s6-so12",
-        "type": "mc",
-        "q": "추석(한가위)에 먹는 대표적인 명절 음식은?",
-        "opts": [
-          "떡국",
-          "송편",
-          "팥죽",
-          "만둣국"
-        ],
-        "a": 1,
-        "ex": "음력 8월 15일 추석에는 햇곡식으로 빚은 송편을 먹어요.",
-        "hint": "반달 모양으로 빚은 떡이에요."
-      },
-      {
-        "id": "s6-so13",
-        "type": "mc",
-        "q": "설날(음력 1월 1일)에 어른께 세배를 하고 먹는 음식은?",
-        "opts": [
-          "송편",
-          "떡국",
-          "수박",
-          "냉면"
-        ],
-        "a": 1,
-        "ex": "설날에는 한 해를 건강하게 시작하며 떡국을 먹어요.",
-        "hint": "가래떡을 둥글게 썰어 끓인 음식이에요."
-      },
-      {
-        "id": "s6-so14",
-        "type": "mc",
-        "q": "우리 고장의 옛날 모습을 가장 잘 알 수 있는 자료가 아닌 것은?",
-        "opts": [
-          "오래된 사진",
-          "문화유산",
-          "할머니·할아버지의 이야기",
-          "내일 날씨 예보"
-        ],
-        "a": 3,
-        "ex": "옛 사진, 유물, 어른들 이야기 등으로 과거를 알 수 있어요.",
-        "hint": "과거와 관련 없는 것을 고르세요."
-      },
-      {
-        "id": "s6-so15",
-        "type": "mc",
-        "q": "가족의 형태가 다양한 오늘날, 가장 중요한 태도는?",
-        "opts": [
-          "남의 가족을 흉본다.",
-          "서로 다른 가족의 모습을 존중한다.",
-          "똑같은 가족만 인정한다.",
-          "혼자만 생각한다."
-        ],
-        "a": 1,
-        "ex": "대가족·핵가족·한부모·다문화 등 모든 가족을 존중해야 해요.",
-        "hint": "배려하고 존중하는 태도를 고르세요."
-      },
-      {
-        "id": "s6-so16",
-        "type": "mc",
-        "q": "고장의 문제를 해결할 때 여럿의 의견이 다르면 어떻게 정하는 게 좋을까요?",
-        "opts": [
-          "힘센 사람 뜻대로",
-          "대화·토론 후 다수결 등 공정한 규칙으로",
-          "아무것도 안 한다",
-          "화가 난 사람 뜻대로"
-        ],
-        "a": 1,
-        "ex": "토론으로 양보·타협하고 필요하면 투표(다수결)로 정해요.",
-        "hint": "공정하게 정하는 민주적 방법이에요."
-      },
-      {
-        "id": "s6-so17",
-        "type": "mc",
-        "q": "우리 고장에 있는 중요한 옛 건물이나 물건으로 오래 보존할 가치가 있는 것은?",
-        "opts": [
-          "쓰레기장",
-          "문화유산",
-          "일회용 컵",
-          "빈 상자"
-        ],
-        "a": 1,
-        "ex": "조상들의 지혜와 역사가 담긴 문화유산은 소중히 지켜야 해요.",
-        "hint": "박물관이나 유적지에 있는 보물들이에요."
-      },
-      {
-        "id": "s6-so18",
-        "type": "ox",
-        "q": "평야(넓고 평평한 땅)가 많은 고장은 농사짓기와 큰 도로·집 짓기에 유리하다.",
-        "a": true,
-        "ex": "맞아요! 땅이 평평해 논밭, 아파트, 도로를 만들기 좋아요.",
-        "hint": "울퉁불퉁한 산과 평평한 들을 비교해 보세요."
-      },
-      {
-        "id": "s6-so19",
-        "type": "mc",
-        "q": "다음 중 불이 났을 때 출동해 도와주는 공공기관은?",
-        "opts": [
-          "소방서",
-          "우체국",
-          "도서관",
-          "시청"
-        ],
-        "a": 0,
-        "ex": "불이 나거나 응급 환자가 생겼을 때 119 소방서가 도와줘요.",
-        "hint": "빨간 소방차가 있는 곳이에요."
-      },
-      {
-        "id": "s6-so20",
-        "type": "mc",
-        "q": "교통수단이 발달하면서 생긴 변화로 알맞은 것은?",
-        "opts": [
-          "먼 곳에 가는 데 훨씬 오래 걸린다.",
-          "다른 고장과 오가며 교류하기가 편리해졌다.",
-          "물건을 옮길 수 없게 되었다.",
-          "기차와 버스가 사라졌다."
-        ],
-        "a": 1,
-        "ex": "KTX·고속도로·비행기 덕분에 이동 시간이 크게 줄었어요.",
-        "hint": "옛날과 오늘날의 이동을 비교하세요."
-      },
-      {
-        "id": "s6-so21",
-        "type": "mc",
-        "q": "남의 물건을 몰래 가져가지 않고 교통 규칙을 지키는 것처럼 모두를 위한 기본 약속은?",
-        "opts": [
-          "법과 규칙",
-          "장난",
-          "소문",
-          "비밀"
-        ],
-        "a": 0,
-        "ex": "모두가 안전하고 편안하게 살기 위해 법과 규칙을 지켜요.",
-        "hint": "빨간불에 멈추고 초록불에 건너는 약속이에요."
-      },
-      {
-        "id": "s6-so22",
-        "type": "mc",
-        "q": "정월 대보름(음력 1월 15일)에 하는 세시풍속이 아닌 것은?",
-        "opts": [
-          "부럼 깨기",
-          "오곡밥 먹기",
-          "쥐불놀이",
-          "크리스마스 트리 꾸미기"
-        ],
-        "a": 3,
-        "ex": "크리스마스는 12월 25일 양력 기념일이에요.",
-        "hint": "우리나라 전통 명절 놀이가 아닌 걸 고르세요."
-      },
-      {
-        "id": "s6-so23",
-        "type": "mc",
-        "q": "세계의 여러 나라 사람들은 서로 다른 언어와 문화를 가지고 있습니다. 알맞은 태도는?",
-        "opts": [
-          "다르다고 놀린다.",
-          "서로의 문화를 이해하고 존중한다.",
-          "우리 문화만 맞다고 한다.",
-          "관심 갖지 않는다."
-        ],
-        "a": 1,
-        "ex": "문화의 다양성을 인정하고 존중해야 평화롭게 지낼 수 있어요.",
-        "hint": "다름을 인정하는 마음을 고르세요."
-      },
-      {
-        "id": "s6-so24",
-        "type": "mc",
-        "q": "지도에서 위쪽이 보통 북쪽일 때, 오른쪽은 어느 방향인가요?",
+        "q": "지도에서 위쪽이 북쪽일 때 아래쪽은 어느 방향인가요?",
         "opts": [
           "동쪽",
           "서쪽",
           "남쪽",
           "북쪽"
         ],
-        "a": 0,
-        "ex": "위=북, 아래=남, 오른쪽=동, 왼쪽=서예요.",
-        "hint": "‘동서남북’ 지도 방향을 떠올리세요."
+        "a": 2,
+        "ex": "지도에서 위가 북쪽이면 아래는 남쪽이에요.",
+        "hint": "북쪽의 반대 방향을 생각하세요."
       },
       {
-        "id": "s6-so25",
+        "id": "s7-so2",
+        "type": "mc",
+        "q": "지도에서 해안선은 무엇을 나타낼까요?",
+        "opts": [
+          "바다와 땅이 만나는 경계",
+          "산의 높이",
+          "도로의 길이",
+          "인구 수"
+        ],
+        "a": 0,
+        "ex": "해안선은 땅(육지)과 바다가 만나는 선이에요.",
+        "hint": "바다와 땅이 만나는 곳을 떠올려 보세요."
+      },
+      {
+        "id": "s7-so3",
+        "type": "mc",
+        "q": "지도에서 등고선은 무엇을 나타낼까요?",
+        "opts": [
+          "땅의 높낮이",
+          "날씨",
+          "인구",
+          "교통"
+        ],
+        "a": 0,
+        "ex": "등고선은 높이가 비슷한 곳을 연결한 선이에요.",
+        "hint": "산의 높낮이를 나타내는 선이에요."
+      },
+      {
+        "id": "s7-so4",
+        "type": "mc",
+        "q": "바닷가(해안) 고장에서 주로 하는 일이 아닌 것은?",
+        "opts": [
+          "고기잡이",
+          "양식장 운영",
+          "해수욕장 운영",
+          "고랭지 배추 재배"
+        ],
+        "a": 3,
+        "ex": "고랭지 배추밭은 높은 산간 지역에서 볼 수 있어요.",
+        "hint": "바다와 먼 일을 찾아보세요."
+      },
+      {
+        "id": "s7-so5",
+        "type": "mc",
+        "q": "평야가 많은 고장의 특징으로 알맞은 것은?",
+        "opts": [
+          "논과 밭이 넓어 농사짓기 좋다.",
+          "산이 많아 계단식 밭만 있다.",
+          "배를 타고 고기잡이만 한다.",
+          "사막이라 물이 없다."
+        ],
+        "a": 0,
+        "ex": "평야가 넓으면 농사짓기와 도로·집 짓기에 유리해요.",
+        "hint": "평평하고 넓은 땅에서 할 수 있는 일을 생각하세요."
+      },
+      {
+        "id": "s7-so6",
+        "type": "mc",
+        "q": "교통수단의 발달로 달라진 점으로 알맞은 것은?",
+        "opts": [
+          "먼 곳까지 빨리 갈 수 있다.",
+          "이웃 고장과 오가기 어려워졌다.",
+          "편지를 보내는 데 오래 걸린다.",
+          "물건을 멀리 옮기지 못한다."
+        ],
+        "a": 0,
+        "ex": "KTX·고속도로·비행기 덕분에 먼 곳도 빨리 갈 수 있어요.",
+        "hint": "빠르고 편해진 점을 찾아보세요."
+      },
+      {
+        "id": "s7-so7",
+        "type": "mc",
+        "q": "옛날에 비가 오지 않으면 마을 사람들이 기우제를 지낸 까닭은?",
+        "opts": [
+          "비가 오길 바라서",
+          "재미있어서",
+          "놀고 싶어서",
+          "세금을 내려고"
+        ],
+        "a": 0,
+        "ex": "과학이 발달하지 않았던 옛날에는 비가 오기를 바라며 하늘에 제사를 지냈어요.",
+        "hint": "가뭄일 때 사람들이 바라는 것을 생각해 보세요."
+      },
+      {
+        "id": "s7-so8",
+        "type": "mc",
+        "q": "옛날에 먼 곳에 급한 소식을 빨리 전하는 데 이용한 것은?",
+        "opts": [
+          "봉수대와 파발",
+          "스마트폰",
+          "텔레비전",
+          "자동차"
+        ],
+        "a": 0,
+        "ex": "봉수대는 연기와 불빛, 파발은 말을 달려 소식을 전했어요.",
+        "hint": "산 위에서 연기를 피우던 시설을 떠올려 보세요."
+      },
+      {
+        "id": "s7-so9",
+        "type": "mc",
+        "q": "문화유산을 안내하는 표지판이 필요한 까닭은?",
+        "opts": [
+          "문화유산의 가치와 이름을 알려 주기 위해",
+          "의자를 놓기 위해",
+          "세금을 걷기 위해",
+          "비를 피하기 위해"
+        ],
+        "a": 0,
+        "ex": "안내 표지판은 문화유산의 이름과 가치를 사람들에게 알려 줘요.",
+        "hint": "사람들이 유산을 이해하고 지키도록 돕는 것을 생각하세요."
+      },
+      {
+        "id": "s7-so10",
+        "type": "mc",
+        "q": "가족 구성원끼리 화목하게 지내려면 어떻게 해야 할까요?",
+        "opts": [
+          "대화하고 서로 존중한다.",
+          "자기 뜻만 고집한다.",
+          "남을 탓한다.",
+          "말을 하지 않는다."
+        ],
+        "a": 0,
+        "ex": "서로의 입장을 듣고 존중하며 대화하는 것이 중요해요.",
+        "hint": "서로 다른 생각을 어떻게 맞출지 생각해 보세요."
+      },
+      {
+        "id": "s7-so11",
+        "type": "mc",
+        "q": "다음 중 가족의 역할로 알맞지 않은 것은?",
+        "opts": [
+          "서로 돕고 사랑한다.",
+          "함께 살아가는 공간을 제공한다.",
+          "가족끼리 경쟁해서 이겨야 한다.",
+          "어른은 어린이를 돌본다."
+        ],
+        "a": 2,
+        "ex": "가족은 서로 돕고 사랑하며 함께 살아가는 사이예요.",
+        "hint": "가족 사이에 필요한 태도를 생각해 보세요."
+      },
+      {
+        "id": "s7-so12",
+        "type": "mc",
+        "q": "우리 고장의 공공기관이 하는 일로 알맞은 것은?",
+        "opts": [
+          "주민의 생활을 돕는다.",
+          "개인 돈을 번다.",
+          "친구끼리 노는 곳이다.",
+          "아무것도 하지 않는다."
+        ],
+        "a": 0,
+        "ex": "시청·우체국·도서관·소방서 같은 공공기관은 주민의 생활을 도와요.",
+        "hint": "모두를 위해 일하는 기관인지 생각해 보세요."
+      },
+      {
+        "id": "s7-so13",
+        "type": "mc",
+        "q": "불이 났을 때 신고할 곳과 번호로 알맞은 것은?",
+        "opts": [
+          "소방서 - 119",
+          "경찰서 - 119",
+          "소방서 - 112",
+          "시청 - 129"
+        ],
+        "a": 0,
+        "ex": "불이 나면 소방서 119에 신고해요.",
+        "hint": "불을 끄는 기관을 떠올려 보세요."
+      },
+      {
+        "id": "s7-so14",
+        "type": "mc",
+        "q": "우체국에서 하는 일로 알맞은 것은?",
+        "opts": [
+          "편지와 소포를 보낸다.",
+          "불을 끈다.",
+          "병을 고친다.",
+          "버스를 운행한다."
+        ],
+        "a": 0,
+        "ex": "우체국은 편지·소포를 보내고 받는 곳이에요.",
+        "hint": "편지를 보내는 곳을 떠올려 보세요."
+      },
+      {
+        "id": "s7-so15",
+        "type": "mc",
+        "q": "주민들이 고장의 문제를 해결하기 위해 할 수 있는 일로 알맞은 것은?",
+        "opts": [
+          "주민 회의에 참여해 의견을 낸다.",
+          "모두 집에만 있다.",
+          "쓰레기를 길에 버린다.",
+          "문제를 없는 척한다."
+        ],
+        "a": 0,
+        "ex": "주민 회의에 참여해 의견을 내고 함께 해결 방법을 찾아요.",
+        "hint": "여럿이 모여 의논하는 것을 떠올려 보세요."
+      },
+      {
+        "id": "s7-so16",
+        "type": "mc",
+        "q": "다음 중 우리 고장의 문제가 아닌 것은?",
+        "opts": [
+          "쓰레기 처리 문제",
+          "교통 혼잡",
+          "주차 문제",
+          "날씨가 맑은 것"
+        ],
+        "a": 3,
+        "ex": "날씨가 맑은 것은 문제가 아니라 좋은 일이에요.",
+        "hint": "사람들이 힘들어하는 일을 찾아보세요."
+      },
+      {
+        "id": "s7-so17",
+        "type": "mc",
+        "q": "물건을 사고파는 곳을 무엇이라고 할까요?",
+        "opts": [
+          "시장",
+          "학교",
+          "병원",
+          "도서관"
+        ],
+        "a": 0,
+        "ex": "시장은 물건을 사고파는 곳이에요.",
+        "hint": "물건과 돈이 오가는 곳이에요."
+      },
+      {
+        "id": "s7-so18",
+        "type": "mc",
+        "q": "물건을 살 때 주는 돈을 무엇이라고 할까요?",
+        "opts": [
+          "값(가격)",
+          "선물",
+          "편지",
+          "표"
+        ],
+        "a": 0,
+        "ex": "물건을 사려면 물건의 값(가격)을 내야 해요.",
+        "hint": "물건마다 정해진 돈의 양이에요."
+      },
+      {
+        "id": "s7-so19",
+        "type": "mc",
+        "q": "다음 중 올바른 소비 태도는?",
+        "opts": [
+          "필요한 것을 잘 생각하고 산다.",
+          "보고 싶은 것을 모두 산다.",
+          "돈을 아끼지 않고 쓴다.",
+          "남이 사면 무조건 산다."
+        ],
+        "a": 0,
+        "ex": "무엇이 필요한지 잘 생각하고 계획적으로 사는 것이 올바른 소비예요.",
+        "hint": "정말 필요한 물건인지 먼저 생각해 보세요."
+      },
+      {
+        "id": "s7-so20",
+        "type": "mc",
+        "q": "설날에 하는 전통 놀이로 알맞은 것은?",
+        "opts": [
+          "윷놀이",
+          "수영",
+          "자전거 타기",
+          "축구"
+        ],
+        "a": 0,
+        "ex": "설날에는 윷놀이, 제기차기, 널뛰기 같은 전통 놀이를 해요.",
+        "hint": "명절에 가족이 둘러앉아 하는 놀이예요."
+      },
+      {
+        "id": "s7-so21",
+        "type": "mc",
+        "q": "정월 대보름에 먹는 대표 음식은?",
+        "opts": [
+          "오곡밥",
+          "송편",
+          "떡국",
+          "수박"
+        ],
+        "a": 0,
+        "ex": "정월 대보름에는 오곡밥과 나물을 먹어요.",
+        "hint": "여러 곡식으로 지은 밥이에요."
+      },
+      {
+        "id": "s7-so22",
+        "type": "mc",
+        "q": "우리나라의 전통 가옥인 한옥의 특징으로 알맞은 것은?",
+        "opts": [
+          "온돌과 마루가 있다.",
+          "엘리베이터가 있다.",
+          "모두 아파트이다.",
+          "지하에 주차장이 있다."
+        ],
+        "a": 0,
+        "ex": "한옥은 아궁이의 온돌과 나무 마루가 있는 집이에요.",
+        "hint": "옛날 집에서 겨울을 따뜻하게 보내는 장치를 떠올려 보세요."
+      },
+      {
+        "id": "s7-so23",
         "type": "ox",
-        "q": "우리 고장의 문화유산을 아끼고 훼손하지 않아야 미래 세대도 볼 수 있다.",
+        "q": "세계 여러 나라 사람들은 서로 다른 언어와 문화를 가지고 있다.",
         "a": true,
-        "ex": "맞아요! 낙서를 하거나 만져 망가뜨리지 않도록 지켜야 해요.",
-        "hint": "문화유산 보호의 중요성을 생각해 보세요."
+        "ex": "나라마다 언어와 문화가 달라요. 서로 이해하고 존중해야 해요.",
+        "hint": "다른 나라의 모습을 떠올려 보세요."
+      },
+      {
+        "id": "s7-so24",
+        "type": "mc",
+        "q": "다른 고장에서 온 친구에게 우리 고장을 소개하는 방법으로 알맞은 것은?",
+        "opts": [
+          "자랑거리와 문화유산을 알려 준다.",
+          "아무것도 보여 주지 않는다.",
+          "놀려 준다.",
+          "길을 가르쳐 주지 않는다."
+        ],
+        "a": 0,
+        "ex": "우리 고장의 자랑거리와 문화유산을 친절하게 소개해요.",
+        "hint": "친구에게 자랑하고 싶은 것을 생각해 보세요."
+      },
+      {
+        "id": "s7-so25",
+        "type": "mc",
+        "q": "교통이 편리해지면서 생기는 좋은 점은?",
+        "opts": [
+          "먼 곳의 물건을 쉽게 살 수 있다.",
+          "다른 고장에 갈 수 없다.",
+          "소식이 늦게 전해진다.",
+          "물건을 옮기던 말이 더 바빠진다."
+        ],
+        "a": 0,
+        "ex": "교통이 편리해지면 먼 곳의 물건도 쉽게 구할 수 있어요.",
+        "hint": "빠르게 이동할 수 있을 때의 좋은 점을 생각하세요."
       }
     ]
   }
 };
-
 var QMAP = {};
 Object.keys(BANK).forEach(function (p) {
   Object.keys(BANK[p]).forEach(function (s) {
