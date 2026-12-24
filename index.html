@@ -968,6 +968,46 @@ body.in-quiz .players, body.in-quiz .tabs { display: none; }
 .reset-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
 .reset-btn.danger { background: var(--red); color: #fff; }
 
+/* ---------- 2026 크리스마스 이벤트 (12/24 ~ 12/25) ---------- */
+.xmas-snow { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+.xmas-snow i { position: absolute; top: -8%; display: block; color: #ffffff; text-shadow: 0 0 6px rgba(255, 255, 255, 0.85); animation-name: xmasFall; animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; }
+@keyframes xmasFall { 0% { transform: translate3d(0, -10vh, 0) rotate(0deg); } 100% { transform: translate3d(var(--drift, 20px), 112vh, 0) rotate(360deg); } }
+.xmas-banner { position: relative; margin: 0 0 14px; padding: 14px 14px 12px; border: 3px solid var(--line); border-radius: 18px; background: linear-gradient(135deg, #b3202c 0%, #7c1420 55%, #14532d 100%); color: #fff7e0; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.28); overflow: hidden; }
+.xmas-banner.gold { background: linear-gradient(135deg, #b45309 0%, #92400e 45%, #78350f 100%); }
+.xmas-banner-head { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-size: 19px; line-height: 1.25; }
+.xmas-banner-head .xmas-ico { font-size: 22px; line-height: 1; }
+.xmas-banner-sub { margin-top: 6px; font-size: 13px; line-height: 1.45; color: #ffe9bd; }
+.xmas-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 10px; }
+.xmas-chip { padding: 5px 2px; border-radius: 10px; background: rgba(255, 255, 255, 0.16); border: 1.5px solid rgba(255, 255, 255, 0.4); text-align: center; font-size: 12px; font-weight: 800; line-height: 1.2; color: #fff7e0; }
+.xmas-chip span { display: block; font-size: 11px; font-weight: 700; opacity: 0.92; }
+.xmas-chip.done { background: #ffd766; color: #3b2204; border-color: #fff3c4; }
+.xmas-chip.done span { opacity: 1; }
+.xmas-banner-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.xmas-banner-status { font-size: 13px; font-weight: 800; color: #fff3c4; }
+.xmas-banner-btn { min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 2.5px solid #fff3c4; background: #ffd766; color: #3b2204; font-size: 14px; font-weight: 800; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); }
+.xmas-banner-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3); }
+.xmas-banner-btn.ghost { background: rgba(255, 255, 255, 0.16); color: #fff3c4; box-shadow: none; }
+.xmas-gift-btn { width: 100%; min-height: 58px; margin-top: 10px; padding: 10px 16px; border-radius: 16px; border: 3px solid #4a2a06; background: linear-gradient(180deg, #ffe27a, #ffbe2e); color: #3b2204; font-family: var(--display); font-size: 21px; box-shadow: 0 4px 0 #4a2a06; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.xmas-gift-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #4a2a06; }
+.xmas-gift-btn[disabled] { opacity: 0.62; box-shadow: none; }
+.xmas-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; text-align: left; }
+.xmas-item { display: flex; gap: 8px; padding: 9px 10px; border-radius: 12px; background: var(--card); border: 2px solid var(--line); font-size: 14px; line-height: 1.45; text-align: left; }
+.xmas-item .xi-ico { font-size: 20px; line-height: 1.15; flex: none; }
+.xmas-item b { display: block; font-size: 14.5px; }
+.xmas-item small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.xmas-gift-hero { font-size: 62px; line-height: 1.1; margin: 4px 0 6px; display: inline-block; animation: xmasPop 0.5s ease; }
+@keyframes xmasPop { 0% { transform: scale(0.3) rotate(-12deg); opacity: 0; } 65% { transform: scale(1.18) rotate(4deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); } }
+.modal.xmas-modal { max-width: 420px; }
+.modal .xmas-chip { background: var(--card); border: 2px solid var(--line); color: var(--ink); }
+.modal .xmas-chip.done { background: var(--gold); color: #3b2204; border-color: var(--line); }
+.badge-emoji { font-size: 42px; line-height: 1.1; display: block; margin: 2px auto 4px; }
+.xmas-badge-card { border-color: #b3202c !important; background: linear-gradient(180deg, #fff3d6, #ffe1b8) !important; }
+.badge-card.locked .badge-emoji { filter: grayscale(1); opacity: 0.34; }
+@media (prefers-color-scheme: dark) {
+  .xmas-badge-card { background: linear-gradient(180deg, #4a3020, #3a2018) !important; }
+  .modal .xmas-chip { background: var(--card); color: var(--ink); }
+}
+
 /* ---------- 모달 / 토스트 ---------- */
 .modal-backdrop {
   position: fixed;
@@ -1171,7 +1211,8 @@ var BADGES = [
   { id: 'wrong-solver-5', name: '오답 5개 해결', desc: '오답 문제를 5개 해결했어요', img: 'ruler-protractor.png' },
   { id: 'wrong-solver-50', name: '오답 50개 마스터', desc: '오답 문제를 50개나 해결했어요!', img: 'shield-coin.png' },
   { id: 'level-30', name: '3단계 지도 정복', desc: '모험 지도 30칸까지 정복했어요!', img: 'airplane.png' },
-  { id: 'coupon-10', name: '전설의 단골왕', desc: '보상 쿠폰을 10장 이상 교환했어요!', img: 'red-gift-box.png' }
+  { id: 'coupon-10', name: '전설의 단골왕', desc: '보상 쿠폰을 10장 이상 교환했어요!', img: 'red-gift-box.png' },
+  { id: 'xmas2026', name: '2026 크리스마스', desc: '5과목 모두 3세트를 완료했어요!', emoji: '🎄' }
 ];
 var BADGE_MAP = {};
 BADGES.forEach(function (b) { BADGE_MAP[b.id] = b; });
@@ -4674,6 +4715,7 @@ function syncFromCloud(rerender) {
         } catch (e) {}
       });
       if (changed && rerender) render();
+      if (changed) xmasAutoCheck();
     }).catch(function () {}).finally(function () { _syncing = false; });
   } catch (e) { _syncing = false; }
 }
@@ -4688,7 +4730,8 @@ var K = {
   wrongLog: function (p) { return NS + 'p:' + p + ':wrongLog'; },
   badges: function (p) { return NS + 'p:' + p + ':badges'; },
   daily: function (p) { return NS + 'p:' + p + ':daily'; },
-  prog: function (p, s) { return NS + 'p:' + p + ':prog:' + s; }
+  prog: function (p, s) { return NS + 'p:' + p + ':prog:' + s; },
+  xmas: function (p) { return NS + 'p:' + p + ':xmas2026'; }
 };
 
 function readJSON(key, fallback) {
@@ -4727,6 +4770,278 @@ function todayStr() {
   return d.getFullYear() + '-' + m + '-' + dd;
 }
 function blankDaily() { return { date: todayStr(), answered: 0, correct: 0, bySubject: {}, seenIds: {}, retryFailed: false, daily25Bonus: false }; }
+
+/* ============================================================
+   2026 크리스마스 이벤트 (12/24 ~ 12/25, KST 기준)
+   ============================================================ */
+var XMAS_BADGE_ID = 'xmas2026';
+var XMAS_DEADLINE = new Date(2026, 11, 24, 20, 30, 59);
+function xmasActiveDate() {
+  var t = todayStr();
+  return (t === '2026-12-24' || t === '2026-12-25') ? t : null;
+}
+function xmasActive() { return !!xmasActiveDate(); }
+function blankXmas() { return { badgeEarnedAt: null, goldGift: false, goldAwardedAt: null, giftOpened: false, giftCoins: 0, giftOpenedAt: null }; }
+function loadXmas(p) {
+  var x = readJSON(K.xmas(p), null);
+  var out = blankXmas();
+  if (x && typeof x === 'object') {
+    out.badgeEarnedAt = x.badgeEarnedAt || null;
+    out.goldGift = !!x.goldGift;
+    out.goldAwardedAt = x.goldAwardedAt || null;
+    out.giftOpened = !!x.giftOpened;
+    out.giftCoins = typeof x.giftCoins === 'number' ? x.giftCoins : 0;
+    out.giftOpenedAt = x.giftOpenedAt || null;
+  }
+  return out;
+}
+function xmasSetsToday(p) {
+  var d = loadProfile(p);
+  var out = {};
+  SUBJECTS.forEach(function (s) {
+    var db = (d.daily.bySubject && d.daily.bySubject[s.id]) || {};
+    out[s.id] = Math.min(5, Math.floor((db.answered || 0) / 5));
+  });
+  return out;
+}
+function xmasAllDone(sets) {
+  return SUBJECTS.every(function (s) { return (sets[s.id] || 0) >= 3; });
+}
+function xmasRemainingMs() { return XMAS_DEADLINE.getTime() - Date.now(); }
+function xmasCountdownText() {
+  var left = xmasRemainingMs();
+  if (left <= 0) return '마감';
+  var sec = Math.floor(left / 1000);
+  var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  return pad(h) + ':' + pad(m) + ':' + pad(s);
+}
+function updateXmasCountdown() {
+  var el = document.getElementById('xmas-countdown');
+  if (el) el.textContent = xmasCountdownText();
+}
+function xmasChipsHtml(sets) {
+  return SUBJECTS.map(function (s) {
+    var n = sets[s.id] || 0;
+    return '<div class="xmas-chip' + (n >= 3 ? ' done' : '') + '">' + s.name + '<span>' + Math.min(3, n) + '/3</span></div>';
+  }).join('');
+}
+function xmasSeenKey(profile) { return 'wsq:xmas2026:seen:' + todayStr() + ':' + profile; }
+function xmasAnnounceSeen(profile) {
+  try { return sessionStorage.getItem(xmasSeenKey(profile)) === '1'; } catch (e) { return false; }
+}
+function markXmasAnnounceSeen(profile) {
+  try { sessionStorage.setItem(xmasSeenKey(profile), '1'); } catch (e) {}
+}
+
+// 오늘 실제로 완료한 세트(daily.bySubject)를 기준으로 한정 배지를 판정한다.
+// 12/24에 5과목 모두 3세트 이상이면 한정 배지 획득. 20:30:59까지였으면 황금 선물 업그레이드.
+function checkXmasBadge(p) {
+  if (p !== 'dowoon' && p !== 'seungwoon') return null;
+  if (todayStr() !== '2026-12-24') return null;
+  var x = loadXmas(p);
+  if (x.badgeEarnedAt) return null;
+  var sets = xmasSetsToday(p);
+  if (!xmasAllDone(sets)) return null;
+  var b = readJSON(K.badges(p), {});
+  if (!b || typeof b !== 'object') b = {};
+  var now = new Date();
+  if (!b[XMAS_BADGE_ID]) {
+    b[XMAS_BADGE_ID] = now.toISOString();
+    writeJSON(K.badges(p), b);
+  }
+  x.badgeEarnedAt = now.toISOString();
+  var inTime = now.getTime() <= XMAS_DEADLINE.getTime();
+  if (inTime) {
+    x.goldGift = true;
+    x.goldAwardedAt = now.toISOString();
+  }
+  writeJSON(K.xmas(p), x);
+  try { checkBadges(p, {}); } catch (e) {}
+  if (inTime) SFX.badge();
+  return { gold: inTime, sets: sets };
+}
+
+function xmasBadgeModalBody(gold) {
+  var html = '<div class="xmas-gift-hero" aria-hidden="true">🎄</div>' +
+    '<p><b>2026 크리스마스 한정 배지</b>를 받았어요!</p>' +
+    '<p class="modal-note">5과목 모두 3세트 완료를 해냈어요!</p>';
+  if (gold) {
+    html += '<div class="xmas-item" style="margin-top:10px;"><span class="xi-ico">⭐</span><div><b>황금 크리스마스 선물로 업그레이드!</b><small>20:30 전에 배지를 획득해서 내일(12/25) 선물이 200~300코인으로 바뀌었어요!</small></div></div>';
+  } else {
+    html += '<div class="xmas-item" style="margin-top:10px;"><span class="xi-ico">🎁</span><div><b>내일(12/25) 크리스마스 선물이 열려요!</b><small>일반 선물: 100~200코인 랜덤</small></div></div>';
+  }
+  return html;
+}
+function celebrateXmasBadge(earned) {
+  toast(earned.gold ? '🎄 한정 배지 획득! ⭐ 황금 크리스마스 선물 업그레이드!' : '🎄 한정 배지 2026 크리스마스 획득!');
+  app.pendingXmas = earned;
+  setTimeout(flushXmasCelebration, 450);
+}
+function flushXmasCelebration() {
+  if (!app.pendingXmas) return;
+  if (app.modal) return;
+  if (app.quiz) return;
+  var earned = app.pendingXmas;
+  app.pendingXmas = null;
+  openModal({
+    kind: 'xmas-badge',
+    title: earned.gold ? '🎄 한정 배지 + 황금 선물!' : '🎄 한정 배지 획득!',
+    body: xmasBadgeModalBody(earned.gold),
+    confirmLabel: '확인했어요',
+    hideCancel: true
+  });
+}
+
+function xmasAnnounceBody(p) {
+  var t = todayStr();
+  var html = '<div class="xmas-list">' +
+    '<div class="xmas-item"><span class="xi-ico">❄️</span><div><b>눈 내리는 크리스마스 테마</b><small>12/24 ~ 12/25 이틀 동안 눈이 내려요</small></div></div>' +
+    '<div class="xmas-item"><span class="xi-ico">🎄</span><div><b>한정 배지 · 2026 크리스마스</b><small>오늘(12/24) 5과목 모두 3세트를 완료하면 획득!</small></div></div>' +
+    '<div class="xmas-item"><span class="xi-ico">⭐</span><div><b>20:30까지 배지 획득 → 황금 선물!</b><small>8시 30분까지 한정 배지를 받으면 황금 크리스마스 선물로 업그레이드!</small></div></div>' +
+    '<div class="xmas-item"><span class="xi-ico">🎁</span><div><b>크리스마스 선물 (내일 12/25 오픈)</b><small>일반 100~200코인 / 황금 200~300코인 랜덤 획득!</small></div></div>' +
+  '</div>';
+  if (p !== 'dowoon' && p !== 'seungwoon') return html;
+  var x = loadXmas(p);
+  if (t === '2026-12-24') {
+    var sets = xmasSetsToday(p);
+    html += '<p class="modal-note" style="margin-top:12px;font-weight:800;">' + PROFILES[p].name + ' 오늘 진행 (5과목 3세트 목표)</p>' +
+      '<div class="xmas-strip">' + xmasChipsHtml(sets) + '</div>';
+    if (x.badgeEarnedAt) {
+      html += '<p class="modal-note">🎄 한정 배지 획득 완료!' + (x.goldGift ? ' ⭐ 황금 크리스마스 선물 업그레이드 완료!' : '') + '</p>';
+    } else if (xmasAllDone(sets)) {
+      html += '<p class="modal-note">5과목 모두 3세트 완료! 잠시 후 배지가 적용돼요.</p>';
+    } else {
+      html += '<p class="modal-note">⏰ 20:30까지 남은 시간: ' + xmasCountdownText() + '</p>';
+    }
+  } else if (t === '2026-12-25') {
+    var gold = x.goldGift;
+    html += '<div class="xmas-item" style="margin-top:12px;"><span class="xi-ico">' + (gold ? '⭐' : '🎁') + '</span><div><b>' +
+      (x.giftOpened ? ('이미 받았어요 (+' + x.giftCoins + '코인)') : (gold ? '황금 크리스마스 선물이 준비되어 있어요!' : '크리스마스 선물이 준비되어 있어요!')) +
+      '</b><small>' + (x.giftOpened ? '선물은 한 번만 열 수 있어요' : '홈 화면에서 선물 상자를 열어 보세요! (' + (gold ? '200~300코인' : '100~200코인') + ')') + '</small></div></div>';
+  }
+  return html;
+}
+function showXmasAnnounce(p) {
+  if (!xmasActive()) return;
+  var t = todayStr();
+  openModal({
+    kind: 'xmas-announce',
+    title: t === '2026-12-24' ? '🎄 크리스마스 이벤트 공지' : '🎁 크리스마스 선물 도착!',
+    body: xmasAnnounceBody(p),
+    confirmLabel: '확인했어요',
+    hideCancel: true,
+    onClose: function () { markXmasAnnounceSeen(p); }
+  });
+}
+function xmasAfterProfileChange(p) {
+  if (!xmasActive()) return;
+  var earned = checkXmasBadge(p);
+  render();
+  if (earned) celebrateXmasBadge(earned);
+  if (!xmasAnnounceSeen(p)) {
+    if (!app.modal || app.modal.kind === 'xmas-announce') showXmasAnnounce(p);
+  }
+}
+function xmasAutoCheck() {
+  if (!xmasActive() || app.needsProfilePick) return;
+  var earned = checkXmasBadge(app.profile);
+  if (earned) { render(); celebrateXmasBadge(earned); }
+}
+function xmasBannerHtml(p) {
+  var t = xmasActiveDate();
+  if (!t) return '';
+  var x = loadXmas(p);
+  if (t === '2026-12-24') {
+    var sets = xmasSetsToday(p);
+    var goldOn = x.goldGift;
+    var giftLine = goldOn
+      ? '⭐ 황금 크리스마스 선물 업그레이드 완료! (내일 12/25 오픈 · 200~300코인)'
+      : (x.badgeEarnedAt ? '🎁 크리스마스 선물 준비 완료! (내일 12/25 오픈 · 100~200코인)' : '🎁 크리스마스 선물 준비 중 (내일 12/25 오픈 · 일반 100~200코인)');
+    var badgeLine = x.badgeEarnedAt
+      ? '🎄 한정 배지 획득 완료!'
+      : '🎄 오늘 5과목 모두 3세트 완료 → 한정 배지 획득!';
+    return '<div class="xmas-banner' + (goldOn ? ' gold' : '') + '" role="region" aria-label="크리스마스 이벤트">' +
+      '<div class="xmas-banner-head"><span class="xmas-ico" aria-hidden="true">🎄</span><span>크리스마스 이브 이벤트</span></div>' +
+      '<div class="xmas-banner-sub">' + badgeLine + ' ⏰ 20:30까지 배지를 받으면 황금 선물로 업그레이드!</div>' +
+      '<div class="xmas-strip" aria-label="오늘 과목별 세트 진행">' + xmasChipsHtml(sets) + '</div>' +
+      '<div class="xmas-banner-row"><span class="xmas-banner-status">' + giftLine + '</span></div>' +
+      '<div class="xmas-banner-row">' +
+        '<span class="xmas-banner-status">⏳ 마감까지 <span id="xmas-countdown">' + xmasCountdownText() + '</span></span>' +
+        '<button class="xmas-banner-btn ghost" data-action="xmas-info">공지 보기</button>' +
+      '</div>' +
+    '</div>';
+  }
+  var gold = x.goldGift;
+  var giftName = gold ? '황금 크리스마스 선물' : '크리스마스 선물';
+  var rangeTxt = gold ? '200~300코인' : '100~200코인';
+  var openedTxt = '이미 받았어요 (+' + x.giftCoins + '코인)';
+  return '<div class="xmas-banner' + (gold ? ' gold' : '') + '" role="region" aria-label="크리스마스 선물">' +
+    '<div class="xmas-banner-head"><span class="xmas-ico" aria-hidden="true">' + (gold ? '⭐' : '🎁') + '</span><span>메리 크리스마스! ' + giftName + ' 도착</span></div>' +
+    '<div class="xmas-banner-sub">' + (x.giftOpened ? openedTxt + ' · 선물은 한 번만 열 수 있어요' : '선물 상자를 열면 ' + rangeTxt + ' 랜덤 획득! (딱 한 번만 열 수 있어요)') + '</div>' +
+    '<button class="xmas-gift-btn" data-action="open-gift"' + (x.giftOpened ? ' disabled' : '') + '><span aria-hidden="true">' + (gold ? '⭐' : '🎁') + '</span>' + (x.giftOpened ? openedTxt : giftName + ' 열기!') + '</button>' +
+    '<div class="xmas-banner-row"><span class="xmas-banner-status">' + (gold ? '20:30 전 배지 획득 보상 · ' : '') + rangeTxt + '</span><button class="xmas-banner-btn ghost" data-action="xmas-info">공지 보기</button></div>' +
+  '</div>';
+}
+function openXmasGift() {
+  var p = app.profile;
+  if (todayStr() !== '2026-12-25') {
+    toast('크리스마스 선물은 내일(12/25) 열 수 있어요!');
+    return;
+  }
+  var x = loadXmas(p);
+  if (x.giftOpened) {
+    toast('이미 받았어요 (+' + x.giftCoins + '코인)');
+    return;
+  }
+  var gold = !!x.goldGift;
+  var amount = gold ? (200 + Math.floor(Math.random() * 101)) : (100 + Math.floor(Math.random() * 101));
+  var stats = Object.assign(blankStats(), readJSON(K.stats(p), {}));
+  stats.coins = (stats.coins || 0) + amount;
+  writeJSON(K.stats(p), stats);
+  x.giftOpened = true;
+  x.giftCoins = amount;
+  x.giftOpenedAt = new Date().toISOString();
+  writeJSON(K.xmas(p), x);
+  SFX.badge();
+  setTimeout(function () { SFX.coin(); }, 350);
+  render();
+  openModal({
+    kind: 'xmas-gift',
+    title: gold ? '⭐ 황금 크리스마스 선물!' : '🎁 크리스마스 선물!',
+    body: '<div class="xmas-gift-hero" aria-hidden="true">' + (gold ? '⭐🎁' : '🎁') + '</div>' +
+      '<p style="font-size:20px;font-weight:800;color:var(--ink);">+' + amount + ' 코인 획득!</p>' +
+      '<p class="modal-note">' + PROFILES[p].name + '의 코인이 ' + stats.coins + '개가 되었어요.<br>' + (gold ? '황금 크리스마스 선물 (200~300코인)' : '크리스마스 선물 (100~200코인)') + '</p>',
+    confirmLabel: '고마워요!',
+    hideCancel: true
+  });
+}
+function mountXmasSnow() {
+  if (document.getElementById('xmas-snow')) return;
+  var el = document.createElement('div');
+  el.id = 'xmas-snow';
+  el.className = 'xmas-snow';
+  el.setAttribute('aria-hidden', 'true');
+  var glyphs = ['❄', '❅', '❆', '❄'];
+  var html = '';
+  for (var i = 0; i < 26; i++) {
+    var left = Math.round(Math.random() * 1000) / 10;
+    var size = 9 + Math.round(Math.random() * 16);
+    var dur = 7 + Math.round(Math.random() * 10);
+    var delay = -Math.round(Math.random() * dur);
+    var drift = Math.round(Math.random() * 80 - 40);
+    var op = 0.35 + Math.round(Math.random() * 50) / 100;
+    html += '<i style="left:' + left + '%;font-size:' + size + 'px;animation-duration:' + dur + 's;animation-delay:' + delay + 's;--drift:' + drift + 'px;opacity:' + op.toFixed(2) + ';">' + glyphs[i % glyphs.length] + '</i>';
+  }
+  el.innerHTML = html;
+  document.body.appendChild(el);
+}
+function initXmas() {
+  if (!xmasActive()) return;
+  mountXmasSnow();
+  setInterval(updateXmasCountdown, 1000);
+  if (!app.needsProfilePick) xmasAfterProfileChange(app.profile);
+}
 
 function loadProfile(p) {
   var stats = Object.assign(blankStats(), readJSON(K.stats(p), {}));
@@ -5011,7 +5326,8 @@ var app = {
   quiz: null,
   modal: null,
   openWrong: {},
-  lastRounds: {}
+  lastRounds: {},
+  pendingXmas: null
 };
 
 function $(id) { return document.getElementById(id); }
@@ -5178,6 +5494,7 @@ function renderHome() {
       : '진행: ' + Math.min(d.daily.answered, 25) + ' / 25문제 · 남은 오답 ' + d.wrong.length + '개 (오답 또 틀리면 탈락)');
 
   return '<section class="board" aria-label="학습 보드">' +
+    xmasBannerHtml(p) +
     '<div class="home-grid">' +
       '<div class="hero-col">' +
         '<section class="hero" aria-label="내 말">' +
@@ -5343,7 +5660,7 @@ function renderResult() {
     newBadges = '<div class="new-badges">' + qz.newBadges.map(function (id) {
       var b = BADGE_MAP[id];
       if (!b) return '';
-      return '<span class="new-badge"><img src="' + picSrc(b.img) + '" alt="">새 배지 · ' + b.name + '</span>';
+      return '<span class="new-badge">' + (b.emoji ? '<span aria-hidden="true">' + b.emoji + '</span>' : '<img src="' + picSrc(b.img) + '" alt="">') + '새 배지 · ' + b.name + '</span>';
     }).join('') + '</div>';
   }
 
@@ -5457,8 +5774,8 @@ function renderBadges() {
 
   var cards = BADGES.map(function (b) {
     var when = d.badges[b.id];
-    return '<div class="badge-card' + (when ? '' : ' locked') + '">' +
-      '<img src="' + picSrc(b.img) + '" alt="">' +
+    return '<div class="badge-card' + (when ? '' : ' locked') + (b.id === XMAS_BADGE_ID ? ' xmas-badge-card' : '') + '">' +
+      (b.emoji ? '<span class="badge-emoji" aria-hidden="true">' + b.emoji + '</span>' : '<img src="' + picSrc(b.img) + '" alt="">') +
       '<div class="badge-name">' + b.name + '</div>' +
       '<div class="badge-desc">' + b.desc + '</div>' +
       '<div class="badge-when">' + (when ? fmtDate(when) + ' 획득' : '아직 못 받았어요') + '</div>' +
@@ -5761,6 +6078,7 @@ function render() {
   } else {
     main.innerHTML = renderHome();
   }
+  if (app.pendingXmas && !app.modal) setTimeout(flushXmasCelebration, 60);
 }
 
 /* ============================================================
@@ -5780,21 +6098,25 @@ function openModal(cfg) {
   renderModal();
 }
 function closeModal() {
+  var prev = app.modal;
   app.modal = null;
   renderModal();
+  if (prev && prev.onClose) { try { prev.onClose(); } catch (e) {} }
+  if (app.pendingXmas) setTimeout(flushXmasCelebration, 250);
 }
 function renderModal() {
   var root = $('modal-root');
   if (!root) return;
   if (!app.modal) { root.innerHTML = ''; return; }
   var m = app.modal;
+  var xmasCls = (m.kind === 'xmas-announce' || m.kind === 'xmas-gift' || m.kind === 'xmas-badge') ? ' xmas-modal' : '';
   root.innerHTML = '<div class="modal-backdrop">' +
-    '<div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '">' +
+    '<div class="modal' + xmasCls + '" role="dialog" aria-modal="true" aria-label="' + esc(m.title) + '">' +
       '<h2 class="modal-title">' + esc(m.title) + '</h2>' +
       '<div class="modal-body">' + m.body + '</div>' +
       '<div class="modal-actions">' +
-        '<button class="btn btn-ghost" data-action="modal-cancel">' + esc(m.cancelLabel || '취소') + '</button>' +
-        '<button class="btn ' + (m.danger ? 'btn-danger' : 'btn-primary') + '" data-action="modal-confirm">' + esc(m.confirmLabel || '확인') + '</button>' +
+        (m.hideCancel ? '' : '<button class="btn btn-ghost" data-action="modal-cancel">' + esc(m.cancelLabel || '취소') + '</button>') +
+        '<button class="btn ' + (m.danger ? 'btn-danger' : 'btn-primary') + '" data-action="modal-confirm"' + (m.hideCancel ? ' style="grid-column:1 / -1;"' : '') + '>' + esc(m.confirmLabel || '확인') + '</button>' +
       '</div>' +
     '</div>' +
   '</div>';
@@ -6204,6 +6526,12 @@ function recordAnswer(ok) {
     });
   }
 
+  var xmasEarned = checkXmasBadge(p);
+  if (xmasEarned) {
+    if (qz.newBadges.indexOf(XMAS_BADGE_ID) < 0) qz.newBadges.push(XMAS_BADGE_ID);
+    celebrateXmasBadge(xmasEarned);
+  }
+
   return leveledUp;
 }
 
@@ -6302,6 +6630,12 @@ function finalizeRound() {
   } else {
     var fresh2 = checkBadges(p, { retrySolved: qz.resolved > 0 });
     if (fresh2.length) qz.newBadges = qz.newBadges.concat(fresh2);
+  }
+
+  var xmasFin = checkXmasBadge(p);
+  if (xmasFin) {
+    if (qz.newBadges.indexOf(XMAS_BADGE_ID) < 0) qz.newBadges.push(XMAS_BADGE_ID);
+    celebrateXmasBadge(xmasFin);
   }
 
   var seen = {};
@@ -6431,6 +6765,7 @@ function resetScope(scope) {
       removeKey(K.wrongLog(p));
       removeKey(K.badges(p));
       removeKey(K.daily(p));
+      removeKey(K.xmas(p));
     });
     if (scope === 'all') removeKey(K.coupons);
   }
@@ -6471,6 +6806,7 @@ function handleAction(action, el) {
     try { sessionStorage.setItem(K.active, app.profile); } catch (e) {}
     SFX.click();
     render();
+    xmasAfterProfileChange(app.profile);
   } else if (action === 'reopen-picker') {
     if (app.quiz && app.tab === 'quiz') return;
     app.needsProfilePick = true;
@@ -6513,6 +6849,7 @@ function handleAction(action, el) {
     try { sessionStorage.setItem(K.active, app.profile); } catch (e) {}
     SFX.click();
     render();
+    xmasAfterProfileChange(app.profile);
   } else if (action === 'toggle-mute') {
     app.muted = !app.muted;
     writeJSON(K.settings, { muted: app.muted });
@@ -6600,6 +6937,12 @@ function handleAction(action, el) {
     speakEn(el.getAttribute('data-say'));
   } else if (action === 'speak-ko') {
     speakKo(el.getAttribute('data-say'), (app.quiz && app.quiz.mode === 'retry' && app.quiz.retryLockUntil > 0) ? unlockRetryWait : null);
+  } else if (action === 'xmas-info') {
+    SFX.click();
+    if (xmasActive()) showXmasAnnounce(app.profile);
+  } else if (action === 'open-gift') {
+    SFX.click();
+    openXmasGift();
   }
 }
 
@@ -6639,6 +6982,7 @@ function init() {
   app.tab = 'home';
   render();
   syncFromCloud(true);
+  initXmas();
   setInterval(function () { syncFromCloud(true); }, 8000);
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) syncFromCloud(true);
