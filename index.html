@@ -4714,6 +4714,7 @@ function syncFromCloud(rerender) {
           }
         } catch (e) {}
       });
+      if (pruneStaleProgressRows(rows)) changed = true;
       if (changed && rerender) render();
       if (changed) xmasAutoCheck();
     }).catch(function () {}).finally(function () { _syncing = false; });
@@ -5590,8 +5591,9 @@ function renderQuiz() {
     var hintStr = makeRetryHint(q);
     var koSay = '문제. ' + q.q + '. ' + hintStr;
     if (retryLocked) {
+      var retryWaitNote = (CAN_SPEAK && !app.muted) ? '설명 끝나면 바로 열려요' : '잠시 뒤에 열려요';
       retryGuide = '<div class="feedback" style="background:#FFF7E6;border:1.5px solid #F6C36B;margin-bottom:12px;">' +
-        '<div class="fb-head"><span class="fb-verdict" style="color:#B45309;">⏳ 푸는 방법 먼저 보기 (<span id="retry-sec">' + retryLeft + '</span>초 · 설명 끝나면 바로 열려요)</span></div>' +
+        '<div class="fb-head"><span class="fb-verdict" style="color:#B45309;">⏳ 푸는 방법 먼저 보기 (<span id="retry-sec">' + retryLeft + '</span>초 · ' + retryWaitNote + ')</span></div>' +
         '<p class="fb-ex" style="margin-top:6px;"><b>푸는 방법</b>' + esc(hintStr) + '</p>' +
         (CAN_SPEAK ? '<div style="margin-top:8px;"><button class="speak-btn" data-action="speak-ko" data-say="' + esc(koSay) + '">' + speakerSvg(true) + '문제·힌트 듣기</button></div>' : '') +
         '</div>';
@@ -6294,9 +6296,37 @@ function pickFive(profile, subjectId) {
   return pickFromPoolNoRepeat(profile, subjectId, pool, 5);
 }
 
+function isResumableRound(saved, subjectId) {
+  if (!saved || saved.phase !== 'question' || !Array.isArray(saved.questions) || !saved.questions.length) return false;
+  if (saved.date !== todayStr()) return false;
+  for (var i = 0; i < saved.questions.length; i++) {
+    var sq = saved.questions[i];
+    if (!sq || sq.subject !== subjectId) return false;
+    if (!(sq.id && sq.id.indexOf('dyn_math_') === 0) && !QMAP[sq.id]) return false;
+  }
+  return true;
+}
+function pruneStaleProgressRows(rows) {
+  if (!Array.isArray(rows) || !rows.length) return false;
+  var cloudKeys = {};
+  rows.forEach(function (row) {
+    if (row && row.key && row.key.indexOf('wsq:v1:') === 0) cloudKeys[row.key] = true;
+  });
+  var changed = false;
+  try {
+    var drop = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('wsq:v1:p:') === 0 && k.indexOf(':prog:') > 0 && !cloudKeys[k]) drop.push(k);
+    }
+    for (var j = 0; j < drop.length; j++) { localStorage.removeItem(drop[j]); changed = true; }
+  } catch (e) {}
+  return changed;
+}
 function saveProgress() {
   var qz = app.quiz;
   if (qz && qz.mode === 'normal' && qz.phase === 'question') {
+    qz.date = todayStr();
     writeJSON(K.prog(qz.profile, qz.subjectId), qz);
   }
 }
@@ -6304,7 +6334,7 @@ function saveProgress() {
 function startRound(profile, subjectId, mode) {
   if (mode === 'normal') {
     var saved = readJSON(K.prog(profile, subjectId), null);
-    if (saved && saved.phase === 'question' && Array.isArray(saved.questions) && saved.questions.length) {
+    if (saved && isResumableRound(saved, subjectId)) {
       app.quiz = saved;
       app.tab = 'quiz';
       closeModal();
@@ -6312,6 +6342,7 @@ function startRound(profile, subjectId, mode) {
       try { window.scrollTo(0, 0); } catch (e) {}
       return;
     }
+    if (saved) removeKey(K.prog(profile, subjectId));
     var curDaily = loadProfile(profile).daily;
     var curSubjDaily = (curDaily.bySubject && curDaily.bySubject[subjectId]) || {};
     if (Math.floor((curSubjDaily.answered || 0) / 5) >= 5) {
